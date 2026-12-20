@@ -1,3 +1,4 @@
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -33,7 +34,6 @@ export class KabuRoom {
   constructor(state, env) {
     this.state = state;
     this.env = env;
-    this.clients = new Map();
   }
 
   async fetch(request) {
@@ -54,6 +54,8 @@ export class KabuRoom {
       type: "player_joined",
       playerId
     }, server);
+
+    console.log("KABU CONNECTED:", playerId);
 
     return new Response(null, {
       status: 101,
@@ -92,6 +94,8 @@ export class KabuRoom {
 
     const attachment = socket.deserializeAttachment();
 
+    console.log("KABU RECEIVED:", data.type, attachment?.playerId);
+
     this.broadcast({
       ...data,
       playerId: attachment?.playerId
@@ -101,6 +105,8 @@ export class KabuRoom {
   webSocketClose(socket) {
     const attachment = socket.deserializeAttachment();
 
+    console.log("KABU DISCONNECTED:", attachment?.playerId);
+
     this.broadcast({
       type: "player_left",
       playerId: attachment?.playerId
@@ -108,20 +114,32 @@ export class KabuRoom {
   }
 
   webSocketError(socket) {
+    console.log("KABU WEBSOCKET ERROR");
     socket.close(1011, "Connection error");
   }
 
   broadcast(data, excludedSocket) {
     const message = JSON.stringify(data);
+    const sockets = this.state.getWebSockets();
+    let sent = 0;
 
-    for (const socket of this.state.getWebSockets()) {
+    console.log("KABU BROADCAST:", {
+      type: data.type,
+      totalSockets: sockets.length
+    });
+
+    for (const socket of sockets) {
       if (socket !== excludedSocket) {
         try {
           socket.send(message);
-        } catch {
+          sent++;
+        } catch (error) {
+          console.log("KABU SEND ERROR:", String(error));
           socket.close();
         }
       }
     }
+
+    console.log("KABU SENT:", sent);
   }
 }
