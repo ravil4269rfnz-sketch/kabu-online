@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KABU Online Test</title>
+<style>
+body{margin:0;padding:20px;background:#081426;color:white;font:16px Arial}
+main{max-width:500px;margin:auto}
+h1{color:#e8bd63}
+input,button{box-sizing:border-box;width:100%;padding:14px;margin:7px 0;border-radius:9px;font-size:16px}
+input{background:#10233d;color:white;border:1px solid #777}
+button{background:#e8bd63;border:0;font-weight:bold}
+#log{background:#10233d;padding:12px;border-radius:9px;min-height:100px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>KABU · Онлайн</h1>
+<p>Тест подключения к игровой комнате</p>
+
+<input id="room" placeholder="Код комнаты" value="KABU123">
+<button id="create">Создать комнату</button>
+<button id="join">Подключиться</button>
+<button id="leave">Отключиться</button>
+
+<p id="status">Не подключено</p>
+<p id="players">Игроки: 0</p>
+
+<h3>Тестовый чат</h3>
+<input id="message" placeholder="Сообщение">
+<button id="send">Отправить</button>
+<div id="log"></div>
+</main>
+
+<script>
+const SERVER="wss://kabu-online-server.ravil4269rfnz.workers.dev";
+const $=id=>document.getElementById(id);
+let ws=null;
+let playerId=null;
+let count=0;
+
+function log(message){
+ const p=document.createElement("p");
+ p.textContent=message;
+ $("log").appendChild(p);
+}
+
+function connect(){
+ const room=$("room").value.trim();
+ if(!/^[a-zA-Z0-9_-]{3,32}$/.test(room)){
+  $("status").textContent="Неверный код комнаты";
+  return;
+ }
+ if(ws) ws.close();
+
+ $("status").textContent="Подключение...";
+ ws=new WebSocket(SERVER+"/room/"+room);
+
+ ws.onopen=()=>{
+  $("status").textContent="Подключено";
+  log("Соединение установлено");
+ };
+
+ ws.onmessage=e=>{
+  let data;
+  try{data=JSON.parse(e.data)}catch{return}
+
+  if(data.type==="connected"){
+   playerId=data.playerId;
+   count++;
+   $("players").textContent="Игроки: "+count;
+   log("Ты подключился. ID: "+playerId);
+  }
+
+  if(data.type==="player_joined"){
+   count++;
+   $("players").textContent="Игроки: "+count;
+   log("Новый игрок подключился");
+  }
+
+  if(data.type==="player_left"){
+   count=Math.max(0,count-1);
+   $("players").textContent="Игроки: "+count;
+   log("Игрок отключился");
+  }
+
+  if(data.type==="chat"){
+   log("Друг: "+data.text);
+  }
+
+  if(data.type==="error"){
+   log("Ошибка: "+data.message);
+  }
+ };
+
+ ws.onerror=()=>{
+  $("status").textContent="Ошибка соединения";
+ };
+
+ ws.onclose=()=>{
+  $("status").textContent="Отключено";
+  $("players").textContent="Игроки: 0";
+  playerId=null;
+ };
+}
+
+$("create").onclick=()=>{
+ $("room").value="KABU"+Math.random().toString(36).slice(2,7).toUpperCase();
+ connect();
+};
+
+$("join").onclick=connect;
+
+$("leave").onclick=()=>{
+ if(ws) ws.close();
+};
+
+$("send").onclick=()=>{
+ const text=$("message").value.trim();
+ if(!text||!ws||ws.readyState!==WebSocket.OPEN)return;
+ ws.send(JSON.stringify({type:"chat",text}));
+ log("Ты: "+text);
+ $("message").value="";
+};
+
+$("message").addEventListener("keydown",e=>{
+ if(e.key==="Enter")$("send").click();
+});
+</script>
+</body>
+</html>
