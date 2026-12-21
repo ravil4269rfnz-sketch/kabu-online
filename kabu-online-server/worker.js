@@ -10,6 +10,12 @@ function playerTag(playerId) {
   return (hash >>> 0).toString(16).padStart(8, "0");
 }
 
+export function roomPlayers(sockets) {
+  return sockets
+    .map(socket => socket.deserializeAttachment()?.playerId)
+    .filter(playerId => typeof playerId === "string");
+}
+
 function safeError(error) {
   return error instanceof Error ? error.name : "UnknownError";
 }
@@ -77,6 +83,10 @@ export class KabuRoom {
     server.serializeAttachment({ playerId });
 
     server.send(JSON.stringify({ type: "connected", playerId }));
+    server.send(JSON.stringify({
+      type: "room_state",
+      players: roomPlayers(this.state.getWebSockets())
+    }));
     this.broadcast({ type: "player_joined", playerId }, server);
 
     log("connected", {
