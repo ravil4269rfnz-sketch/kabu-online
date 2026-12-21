@@ -1,6 +1,7 @@
 name = "kabu-online-server"
 main = "worker.js"
 compatibility_date = "2026-12-20"
+compatibility_flags = []
 
 [[durable_objects.bindings]]
 name = "KABU_ROOM"
@@ -9,3 +10,18 @@ class_name = "KabuRoom"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["KabuRoom"]
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
+persist = true
+
+[observability.traces]
+enabled = false
+head_sampling_rate = 1
+persist = false
