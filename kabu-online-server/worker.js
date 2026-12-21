@@ -1,3 +1,29 @@
+const MAX_MESSAGE_BYTES = 16 * 1024;
+
+function playerTag(playerId) {
+  if (!playerId) return "unknown";
+  let hash = 2166136261;
+  for (let i = 0; i < playerId.length; i++) {
+    hash ^= playerId.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
+}
+
+function safeError(error) {
+  return error instanceof Error ? error.name : "UnknownError";
+}
+
+function log(event, details = {}) {
+  console.log("KABU", JSON.stringify({ event, ...details }));
+}
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8" }
+  });
+}
 
 export default {
   async fetch(request, env) {
@@ -8,22 +34,28 @@ export default {
     }
 
     if (url.pathname.startsWith("/room/")) {
-      if (request.headers.get("Upgrade") !== "websocket") {
-        return new Response("WebSocket connection required", {
-          status: 426
-        });
+      if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
+        return json({ error: "WebSocket connection required" }, 426);
       }
 
-      const roomId = url.pathname.split("/")[2];
-
-      if (!roomId || !/^[a-zA-Z0-9_-]{3,32}$/.test(roomId)) {
-        return new Response("Invalid room ID", { status: 400 });
+      const roomId = url.pathname.slice("/room/".length);
+      if (!/^[a-zA-Z0-9_-]{3,32}$/.test(roomId)) {
+        return json({ error: "Invalid room ID" }, 400);
       }
 
-      const id = env.KABU_ROOM.idFromName(roomId);
-      const room = env.KABU_ROOM.get(id);
+      if (!env.KABU_ROOM) {
+        log("binding_missing", { binding: "KABU_ROOM" });
+        return json({ error: "Room service is not configured" }, 503);
+      }
 
-      return room.fetch(request);
+      try {
+        const id = env.KABU_ROOM.idFromName(roomId);
+        const room = env.KABU_ROOM.get(id);
+        return await room.fetch(request);
+      } catch (error) {
+        log("room_route_error", { error: safeError(error) });
+        return json({ error: "Room connection failed" }, 500);
+      }
     }
 
     return new Response("Not found", { status: 404 });
@@ -39,82 +71,86 @@ export class KabuRoom {
   async fetch(request) {
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
+    const playerId = crypto.randomUUID();
 
     this.state.acceptWebSocket(server);
-
-    const playerId = crypto.randomUUID();
     server.serializeAttachment({ playerId });
 
-    server.send(JSON.stringify({
-      type: "connected",
-      playerId
-    }));
+    server.send(JSON.stringify({ type: "connected", playerId }));
+    this.broadcast({ type: "player_joined", playerId }, server);
 
-    this.broadcast({
-      type: "player_joined",
-      playerId
-    }, server);
-
-    console.log("KABU CONNECTED:", playerId);
-
-    return new Response(null, {
-      status: 101,
-      webSocket: client
+    log("connected", {
+      player: playerTag(playerId),
+      roomSockets: this.state.getWebSockets().length
     });
+
+    return new Response(null, { status: 101, webSocket: client });
   }
 
-  webSocketMessage(socket, message) {
-    let data;
-
+  async webSocketMessage(socket, message) {
+    let raw;
     try {
-      data = JSON.parse(message);
-    } catch {
-      socket.send(JSON.stringify({
-        type: "error",
-        message: "Invalid message"
-      }));
+      raw = typeof message === "string"
+        ? message
+        : new TextDecoder().decode(message);
+    } catch (error) {
+      log("message_decode_error", { error: safeError(error) });
+      socket.send(JSON.stringify({ type: "error", message: "Invalid message" }));
       return;
     }
 
-    const allowedTypes = [
-      "chat",
-      "game_action",
-      "ready",
-      "start_game",
-      "leave_room"
-    ];
+    const byteLength = new TextEncoder().encode(raw).length;
+    if (byteLength > MAX_MESSAGE_BYTES) {
+      log("message_rejected", { reason: "too_large", bytes: byteLength });
+      socket.send(JSON.stringify({ type: "error", message: "Message too large" }));
+      return;
+    }
 
-    if (!data || !allowedTypes.includes(data.type)) {
-      socket.send(JSON.stringify({
-        type: "error",
-        message: "Unknown message type"
-      }));
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      log("message_rejected", { reason: "invalid_json", bytes: byteLength });
+      socket.send(JSON.stringify({ type: "error", message: "Invalid message" }));
+      return;
+    }
+
+    const allowedTypes = ["chat", "game_action", "ready", "start_game", "leave_room"];
+    if (!data || typeof data !== "object" || Array.isArray(data) ||
+        typeof data.type !== "string" || !allowedTypes.includes(data.type)) {
+      log("message_rejected", { reason: "unknown_type", bytes: byteLength });
+      socket.send(JSON.stringify({ type: "error", message: "Unknown message type" }));
       return;
     }
 
     const attachment = socket.deserializeAttachment();
+    const playerId = attachment?.playerId;
 
-    console.log("KABU RECEIVED:", data.type, attachment?.playerId);
+    log("message_received", {
+      type: data.type,
+      player: playerTag(playerId),
+      bytes: byteLength,
+      roomSockets: this.state.getWebSockets().length
+    });
 
-    this.broadcast({
-      ...data,
-      playerId: attachment?.playerId
-    }, socket);
+    this.broadcast({ ...data, playerId }, socket);
   }
 
   webSocketClose(socket) {
     const attachment = socket.deserializeAttachment();
+    const playerId = attachment?.playerId;
 
-    console.log("KABU DISCONNECTED:", attachment?.playerId);
+    log("disconnected", {
+      player: playerTag(playerId),
+      roomSockets: this.state.getWebSockets().length
+    });
 
-    this.broadcast({
-      type: "player_left",
-      playerId: attachment?.playerId
-    }, socket);
+    this.broadcast({ type: "player_left", playerId }, socket);
   }
 
   webSocketError(socket) {
-    console.log("KABU WEBSOCKET ERROR");
+    const attachment = socket.deserializeAttachment();
+    log("websocket_error", { player: playerTag(attachment?.playerId) });
     socket.close(1011, "Connection error");
   }
 
@@ -122,24 +158,28 @@ export class KabuRoom {
     const message = JSON.stringify(data);
     const sockets = this.state.getWebSockets();
     let sent = 0;
-
-    console.log("KABU BROADCAST:", {
-      type: data.type,
-      totalSockets: sockets.length
-    });
+    let failed = 0;
 
     for (const socket of sockets) {
-      if (socket !== excludedSocket) {
-        try {
-          socket.send(message);
-          sent++;
-        } catch (error) {
-          console.log("KABU SEND ERROR:", String(error));
-          socket.close();
-        }
+      if (socket === excludedSocket) continue;
+      try {
+        socket.send(message);
+        sent++;
+      } catch (error) {
+        failed++;
+        log("send_error", {
+          player: playerTag(socket.deserializeAttachment()?.playerId),
+          error: safeError(error)
+        });
+        try { socket.close(); } catch {}
       }
     }
 
-    console.log("KABU SENT:", sent);
+    log("broadcast", {
+      type: data.type,
+      sockets: sockets.length,
+      sent,
+      failed
+    });
   }
 }
