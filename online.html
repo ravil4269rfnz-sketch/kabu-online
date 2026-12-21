@@ -30,17 +30,17 @@ a{color:var(--gold)}
 <button id="join" class="secondary">Подключиться по коду</button>
 <p id="status" class="status">Не подключено</p>
 <div class="muted" id="count">Игроки: 0</div><div id="players"></div>
-<div class="row"><button id="copy" class="secondary" disabled>Скопировать код</button><button id="ready" class="secondary" disabled>Я готов</button></div>
+<div class="row"><button id="copy" class="secondary" disabled>Скопировать код</button><button id="ready" class="secondary" disabled>Я готов</button></div><button id="start" disabled>Проверить готовность к старту</button>
 </section>
 <section class="panel"><h2>💬 Чат комнаты</h2><div id="log" aria-live="polite"></div><div class="row"><input id="message" placeholder="Сообщение..." maxlength="300"><button id="send" style="max-width:105px" disabled>Отправить</button></div></section>
 <p class="muted">Сейчас доступна онлайн-комната: подключение, список игроков и чат. Синхронизация самой карточной партии — следующий этап.</p>
 </main>
 <script>
 const SERVER="wss://kabu-online-server.ravil4269rfnz.workers.dev";
-const $=id=>document.getElementById(id);let ws=null,heartbeat=null,playerId=null,ready=false,roomCode="";
+const $=id=>document.getElementById(id);let ws=null,heartbeat=null,playerId=null,ready=false,isHost=false,roomCode="";
 function log(s){const p=document.createElement("p");p.textContent=s;$("log").appendChild(p);$("log").scrollTop=$("log").scrollHeight}
-function showPlayers(ids){$("count").textContent="Игроки: "+ids.length;$("players").replaceChildren();ids.forEach((id,i)=>{const el=document.createElement("span");el.className="player";el.textContent=(id===playerId?"Ты":("Игрок "+(i+1)));$("players").appendChild(el)})}
-function disconnect(){clearInterval(heartbeat);heartbeat=null;if(ws){const old=ws;ws=null;old.close()}playerId=null;ready=false;$("status").textContent="Не подключено";$("count").textContent="Игроки: 0";$("players").replaceChildren();$("leave").disabled=true;$("copy").disabled=true;$("ready").disabled=true;$("send").disabled=true}
+function showPlayers(list){$("count").textContent="Игроки: "+list.length;$("players").replaceChildren();list.forEach((item,i)=>{const id=typeof item==="string"?item:item.id;const el=document.createElement("span");el.className="player";const mine=id===playerId;el.textContent=(mine?"Ты":("Игрок "+(i+1)))+(item&&typeof item==="object"?(item.host?" · Хозяин":item.ready?" · Готов":" · Ожидает"):"");if(mine&&item&&typeof item==="object"){ready=!!item.ready;isHost=!!item.host}$("players").appendChild(el)});$("start").disabled=!isHost||list.length<2||!list.every(x=>typeof x==="object"&&x.ready);$("start").textContent=isHost?"Проверить готовность к старту":"Ожидаем хозяина комнаты";}
+function disconnect(){clearInterval(heartbeat);heartbeat=null;if(ws){const old=ws;ws=null;old.close()}playerId=null;ready=false;isHost=false;$("start").disabled=true;$("status").textContent="Не подключено";$("count").textContent="Игроки: 0";$("players").replaceChildren();$("leave").disabled=true;$("copy").disabled=true;$("ready").disabled=true;$("send").disabled=true}
 function connect(){const code=$("room").value.trim().toUpperCase();if(!/^[A-Z0-9_-]{3,32}$/.test(code)){$("status").textContent="Проверь код комнаты (3–32 символа)";return}disconnect();roomCode=code;$("room").value=code;$("status").textContent="Подключаемся…";const current=new WebSocket(SERVER+"/room/"+encodeURIComponent(code));ws=current;
 current.onopen=()=>{if(ws!==current)return;$("status").textContent="Подключено · "+roomCode;$("leave").disabled=false;$("copy").disabled=false;$("ready").disabled=false;$("send").disabled=false;const ping=()=>{if(ws===current&&current.readyState===WebSocket.OPEN)current.send(JSON.stringify({type:"heartbeat"}))};ping();heartbeat=setInterval(ping,10000);log("Соединение с комнатой установлено.")};
 current.onmessage=e=>{if(ws!==current)return;let d;try{d=JSON.parse(e.data)}catch{return}
@@ -49,7 +49,7 @@ if(d.type==="presence")showPlayers(d.players||[]);
 if(d.type==="player_joined")log("К комнате присоединился игрок.");
 if(d.type==="player_left")log("Игрок отключился.");
 if(d.type==="chat")log("Друг: "+String(d.text||""));
-if(d.type==="ready")log("Один из игроков готов.");
+if(d.type==="ready")log("Игрок изменил готовность.");\nif(d.type==="host_changed")log("Создатель комнаты сменился.");\nif(d.type==="game_lobby_ready")log("Все готовы! Комната подтверждена для начала партии. Сама карточная игра ещё подключается.");
 if(d.type==="start_game")log("Хозяин комнаты отправил команду начать игру.");
 if(d.type==="error")log("Ошибка: "+String(d.message||"неизвестная ошибка"));
 };
@@ -60,7 +60,7 @@ function send(type,extra={}){if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.
 $("create").onclick=()=>{$("room").value="KABU"+Math.random().toString(36).slice(2,7).toUpperCase();$("log").replaceChildren();connect()};
 $("join").onclick=connect;$("leave").onclick=disconnect;
 $("copy").onclick=()=>{if(roomCode){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(roomCode).then(()=>log("Код комнаты скопирован."),()=>log("Не удалось скопировать код."));else log("Код комнаты: "+roomCode)}};
-$("ready").onclick=()=>{ready=!ready;$("ready").textContent=ready?"Готов ✓":"Я готов";send("ready",{ready})};
+$("ready").onclick=()=>{ready=!ready;$("ready").textContent=ready?"Готов ✓":"Я готов";send("ready",{ready})};\n$("start").onclick=()=>send("start_game");
 function sendChat(){const v=$("message").value.trim();if(!v)return;send("chat",{text:v});log("Ты: "+v);$("message").value=""}
 $("send").onclick=sendChat;$("message").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
 window.addEventListener("pagehide",()=>{clearInterval(heartbeat);if(ws)ws.close()});
