@@ -40,21 +40,21 @@ export class KabuRoom {
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
 
-    // Capture existing players before accepting the new socket.
-    const existingPlayers = this.state.getWebSockets().map(socket => {
-      const attachment = socket.deserializeAttachment();
-      return attachment?.playerId;
-    }).filter(Boolean);
-
     this.state.acceptWebSocket(server);
 
     const playerId = crypto.randomUUID();
     server.serializeAttachment({ playerId });
 
+    // Build the room snapshot only after accepting the new socket.
+    const players = this.state.getWebSockets().map(socket => {
+      const attachment = socket.deserializeAttachment();
+      return attachment?.playerId;
+    }).filter(Boolean);
+
     server.send(JSON.stringify({
       type: "connected",
       playerId,
-      players: [...existingPlayers, playerId]
+      players
     }));
 
     this.broadcast({
