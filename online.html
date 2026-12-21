@@ -49,7 +49,9 @@ if(d.type==="presence")showPlayers(d.players||[]);
 if(d.type==="player_joined")log("К комнате присоединился игрок.");
 if(d.type==="player_left")log("Игрок отключился.");
 if(d.type==="chat")log("Друг: "+String(d.text||""));
-if(d.type==="ready")log("Игрок изменил готовность.");\nif(d.type==="host_changed")log("Создатель комнаты сменился.");\nif(d.type==="game_lobby_ready")log("Все готовы! Комната подтверждена для начала партии. Сама карточная игра ещё подключается.");
+if(d.type==="ready")log("Игрок изменил готовность.");
+if(d.type==="host_changed")log("Создатель комнаты сменился.");
+if(d.type==="game_lobby_ready")log("Все готовы! Комната подтверждена для начала партии. Сама карточная игра ещё подключается.");
 if(d.type==="start_game")log("Хозяин комнаты отправил команду начать игру.");
 if(d.type==="error")log("Ошибка: "+String(d.message||"неизвестная ошибка"));
 };
@@ -60,7 +62,8 @@ function send(type,extra={}){if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.
 $("create").onclick=()=>{$("room").value="KABU"+Math.random().toString(36).slice(2,7).toUpperCase();$("log").replaceChildren();connect()};
 $("join").onclick=connect;$("leave").onclick=disconnect;
 $("copy").onclick=()=>{if(roomCode){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(roomCode).then(()=>log("Код комнаты скопирован."),()=>log("Не удалось скопировать код."));else log("Код комнаты: "+roomCode)}};
-$("ready").onclick=()=>{ready=!ready;$("ready").textContent=ready?"Готов ✓":"Я готов";send("ready",{ready})};\n$("start").onclick=()=>send("start_game");
+$("ready").onclick=()=>{ready=!ready;$("ready").textContent=ready?"Готов ✓":"Я готов";send("ready",{ready})};
+$("start").onclick=()=>send("start_game");
 function sendChat(){const v=$("message").value.trim();if(!v)return;send("chat",{text:v});log("Ты: "+v);$("message").value=""}
 $("send").onclick=sendChat;$("message").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
 window.addEventListener("pagehide",()=>{clearInterval(heartbeat);if(ws)ws.close()});
