@@ -138,7 +138,33 @@ export class KabuRoom {
         socket.send(JSON.stringify({ type: "error", message: "Для начала игры нужно минимум два игрока, и все должны нажать «Я готов»." }));
         return;
       }
-      this.broadcast({ type: "game_lobby_ready", playerCount: active.length });
+      const existing = await this.state.storage.get("game");
+      if (existing?.status === "playing") {
+        this.sendGameSnapshots();
+        return;
+      }
+      const suits = ["♠", "♥", "♦", "♣"];
+      const ranks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+      const deck = [];
+      for (const suit of suits) for (const rank of ranks) deck.push({ r: rank, s: suit });
+      deck.push({ r: "★", s: "JOKER" }, { r: "★", s: "JOKER" });
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      const gamePlayers = active.map((s, index) => {
+        const a = s.deserializeAttachment();
+        return { id: a.playerId, name: "Игрок " + (index + 1), cards: deck.splice(0, 4), score: 0, known: [2, 3], connected: true };
+      });
+      const topDiscard = deck.pop();
+      const game = {
+        status: "playing", round: 1, turn: 0, phase: "draw",
+        players: gamePlayers, deck, discard: [topDiscard],
+        createdAt: Date.now()
+      };
+      await this.state.storage.put("game", game);
+      this.sendGameSnapshots();
+      this.broadcast({ type: "game_started", playerCount: gamePlayers.length, round: 1, turn: gamePlayers[0].id });
       return;
     }
 
@@ -146,6 +172,31 @@ export class KabuRoom {
       ...data,
       playerId: attachment.playerId
     }, socket);
+  }
+
+  async sendGameSnapshots() {
+    const game = await this.state.storage.get("game");
+    if (!game) return;
+    for (const socket of this.state.getWebSockets()) {
+      if (socket.readyState !== WebSocket.OPEN) continue;
+      const a = socket.deserializeAttachment();
+      const own = game.players.find(p => p.id === a?.playerId);
+      if (!own) continue;
+      const opponents = game.players.filter(p => p.id !== own.id).map(p => ({
+        id: p.id, name: p.name, cardCount: p.cards.length, score: p.score
+      }));
+      socket.send(JSON.stringify({
+        type: "game_state",
+        status: game.status,
+        round: game.round,
+        turn: game.players[game.turn]?.id || null,
+        phase: game.phase,
+        own: { id: own.id, name: own.name, cards: own.cards, known: own.known, score: own.score },
+        opponents,
+        discardTop: game.discard[game.discard.length - 1] || null,
+        deckCount: game.deck.length
+      }));
+    }
   }
 
   webSocketClose(socket) {
