@@ -16,7 +16,21 @@ button:disabled{opacity:.45}
 .row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
 #players{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.player{background:#1b3855;border:1px solid #ffffff24;padding:8px 11px;border-radius:20px;font-size:13px}
 #log{min-height:90px;max-height:220px;overflow:auto;background:#081a2d;border-radius:10px;padding:9px;font-size:13px}
-#log p{margin:5px 0;overflow-wrap:anywhere}.status{color:var(--gold);font-weight:700}
+#log p{margin:5px 0;overflow-wrap:anywhere}
+#onlineTable{position:relative;display:grid;grid-template-rows:auto auto auto;gap:12px;padding:18px 10px;border:8px solid #684522;outline:2px solid #d2a45c;border-radius:34px;background:radial-gradient(ellipse at 50% 42%,#25866a 0,#14543f 58%,#0b392f 100%);box-shadow:inset 0 0 0 3px #b98445,inset 0 0 28px #031c17,0 8px 18px #0005}
+#onlineTable:before{content:"K A B U";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:950;letter-spacing:8px;font-size:20px;color:#ffffff20;pointer-events:none}
+#opponentCards{position:relative;z-index:1;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.opponent-seat{min-width:105px;text-align:center;padding:8px;border:1px solid #ffffff40;border-radius:12px;background:#10233ddd;font-size:12px}
+.opponent-seat b{display:block;color:#f4cc78}
+#tablePiles{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:28px;min-height:96px}
+.table-pile{text-align:center;color:#f2dcae;font-size:10px;letter-spacing:1px}
+.table-card{width:56px;height:78px;margin:5px auto 0;border:2px solid #f1cd7b;border-radius:10px;background:linear-gradient(145deg,#fff,#dce5ef);color:#17243a;display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 6px 14px #0008}
+.table-card.back{background:repeating-linear-gradient(45deg,#173f68,#173f68 5px,#20527e 5px,#20527e 10px);color:white}
+#myCards{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,68px);grid-template-rows:repeat(2,92px);justify-content:center;gap:9px 14px}
+#myCards .online-card{width:68px;height:92px;border-radius:11px;background:linear-gradient(145deg,#fff,#dce5ef);border:2px solid #fff;color:#17243a;display:grid;place-items:center;font-weight:900;font-size:24px;box-shadow:0 6px 14px #0008}
+#myCards .online-card.back{background:repeating-linear-gradient(45deg,#173f68,#173f68 5px,#20527e 5px,#20527e 10px);border-color:#f1cd7b;color:white}
+#gamePanel .muted{text-align:center}
+@media(max-width:390px){#onlineTable{padding:14px 6px;gap:9px;border-width:6px}#myCards{grid-template-columns:repeat(2,60px);grid-template-rows:repeat(2,82px);gap:7px 10px}#myCards .online-card{width:60px;height:82px;font-size:21px}.table-card{width:48px;height:68px}#tablePiles{gap:18px}}.status{color:var(--gold);font-weight:700}
 a{color:var(--gold)}
 </style></head>
 <body><main>
@@ -32,7 +46,7 @@ a{color:var(--gold)}
 <div class="muted" id="count">Игроки: 0</div><div id="players"></div>
 <div class="row"><button id="copy" class="secondary" disabled>Скопировать код</button><button id="ready" class="secondary" disabled>Я готов</button></div><button id="start" disabled>Проверить готовность к старту</button>
 </section>
-<section class="panel" id="gamePanel" hidden><h2>🃏 Карточная партия</h2><p id="gameMeta" class="status"></p><div id="myCards" class="row"></div><p class="muted">Твои карты: две нижние открыты для запоминания. Карты соперников скрыты.</p><div id="opponentCards"></div><p id="discardInfo" class="muted"></p></section>
+<section class="panel" id="gamePanel" hidden><h2>🃏 Карточная партия</h2><p id="gameMeta" class="status"></p><div id="onlineTable"><div id="opponentCards"></div><div id="tablePiles"><div class="table-pile">КОЛОДА<div class="table-card back">K</div><small id="deckCount"></small></div><div class="table-pile">СБРОС<div id="discardCard" class="table-card">—</div></div></div><div id="myCards"></div></div><p class="muted">Твои карты расположены 2 × 2. Две нижние карты открыты для запоминания. Карты соперников скрыты.</p><p id="discardInfo" class="muted"></p></section>
 <section class="panel"><h2>💬 Чат комнаты</h2><div id="log" aria-live="polite"></div><div class="row"><input id="message" placeholder="Сообщение..." maxlength="300"><button id="send" style="max-width:105px" disabled>Отправить</button></div></section>
 <p class="muted">Онлайн-раздача подключена: сервер хранит колоду и раздаёт каждому игроку только его карты. Управление ходами будет добавлено следующим этапом.</p>
 </main>
@@ -54,7 +68,7 @@ if(d.type==="chat")log("Друг: "+String(d.text||""));
 if(d.type==="ready")log("Игрок изменил готовность.");
 if(d.type==="host_changed")log("Создатель комнаты сменился.");
 if(d.type==="game_started")log("Партия началась! Сервер раздал карты каждому игроку.");
-if(d.type==="game_state"){const g=$("gamePanel");g.hidden=false;$("gameMeta").textContent="Раунд "+d.round+" · "+(d.turn===playerId?"Твой ход":"Ход соперника");$("myCards").replaceChildren();(d.own.cards||[]).forEach((card,i)=>{const el=document.createElement("div");el.style.cssText="flex:1;min-width:0;text-align:center;padding:16px 3px;border-radius:12px;background:#f4f0e6;color:#172235;font-weight:900;font-size:18px";el.textContent=(d.own.known||[]).includes(i)?card.r+(card.s==="JOKER"?"":card.s):"🂠";$("myCards").appendChild(el)});$("opponentCards").textContent=(d.opponents||[]).map((p,i)=>"Игрок "+(i+1)+": "+p.cardCount+" карты · "+p.score+" очков").join("  |  ");$("discardInfo").textContent="Сброс: "+(d.discardTop?(d.discardTop.r+(d.discardTop.s==="JOKER"?"":d.discardTop.s)):"пусто")+" · В колоде: "+d.deckCount+" карт";}
+if(d.type==="game_state"){const g=$("gamePanel");g.hidden=false;$("gameMeta").textContent="Раунд "+d.round+" · "+(d.turn===playerId?"Твой ход":"Ход соперника");$("myCards").replaceChildren();(d.own.cards||[]).forEach((card,i)=>{const el=document.createElement("div");el.className="online-card"+((d.own.known||[]).includes(i)?"":" back");el.textContent=(d.own.known||[]).includes(i)?card.r+(card.s==="JOKER"?"":card.s):"🂠";if(["♥","♦"].includes(card.s))el.style.color="#c93648";$("myCards").appendChild(el)});$("opponentCards").replaceChildren();(d.opponents||[]).forEach((p,i)=>{const seat=document.createElement("div");seat.className="opponent-seat";const name=document.createElement("b");name.textContent=p.name||("Игрок "+(i+1));seat.append(name,document.createTextNode(p.cardCount+" карты · "+p.score+" очков"));$("opponentCards").appendChild(seat)});$("deckCount").textContent=d.deckCount+" карты";const discard=$("discardCard");discard.textContent=d.discardTop?(d.discardTop.r+(d.discardTop.s==="JOKER"?"":d.discardTop.s)):"—";discard.className="table-card"+(d.discardTop&&["♥","♦"].includes(d.discardTop.s)?" red":"");$("discardInfo").textContent="Раунд "+d.round+" · "+(d.phase||"");}
 if(d.type==="game_lobby_ready")log("Все готовы к началу партии.");
 if(d.type==="start_game")log("Хозяин комнаты отправил команду начать игру.");
 if(d.type==="error")log("Ошибка: "+String(d.message||"неизвестная ошибка"));
