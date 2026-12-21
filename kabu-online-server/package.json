@@ -1,0 +1,14 @@
+{
+  "name": "kabu-online-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node verify.mjs",
+    "dev": "wrangler dev",
+    "deploy": "npm run verify && wrangler deploy",
+    "tail": "wrangler tail kabu-online-server --format pretty"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
