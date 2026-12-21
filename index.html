@@ -375,9 +375,9 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
 <div class="start-menu">
 <h3>ВЫБЕРИ ФОРМАТ ИГРЫ</h3>
 <div class="start-formats">
-<button class="start-format chosen" id="startComputer"><b>🤖 С компьютером</b><span>Доступно сейчас · 2–6 игроков</span></button>
+<button class="start-format chosen" id="startComputer"><b>🤖 Офлайн: с компьютером</b><span>Доступно сейчас · 2–6 игроков</span></button>
 <button class="start-format" disabled><b>👥 С друзьями</b><span>На одном устройстве · скоро</span></button>
-<button class="start-format" disabled><b>🌐 Онлайн с друзьями</b><span>Приватная комната · скоро</span></button>
+<button class="start-format" id="startOnline"><b>🌐 Онлайн с друзьями</b><span>Создать комнату или подключиться по коду</span></button>
 <button class="start-format" disabled><b>⚡ Быстрая онлайн</b><span>Случайные соперники · скоро</span></button>
 </div>
 <div class="intro-player-select"><label for="introCount">КОЛИЧЕСТВО ИГРОКОВ</label><select id="introCount" aria-label="Количество игроков"><option value="2">2 игрока</option><option value="3" selected>3 игрока</option><option value="4">4 игрока</option><option value="5">5 игроков</option><option value="6">6 игроков</option></select><span>Ты + от 1 до 5 компьютерных соперников</span></div>
@@ -486,6 +486,7 @@ $('introCount').addEventListener('change',e=>{$('count').value=e.target.value});
 $('introEnter').addEventListener('click',()=>{$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none'},950)});
 $('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
 $('startComputer').addEventListener('click',()=>{$('startComputer').classList.add('chosen');$('modeComputer').click()});
+$('startOnline').addEventListener('click',()=>{location.href='online.html'});
 $('introMute').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});$('soundToggle').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});setSoundButton();
 // Try background playback on launch; mobile browsers may require the first screen tap.
 window.addEventListener('load',()=>{startAmbientMusic()},{once:true});
