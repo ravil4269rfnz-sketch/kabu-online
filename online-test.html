@@ -69,9 +69,13 @@ function connect(){
 
   if(data.type==="connected"){
    playerId=data.playerId;
-   count++;
+   count=Array.isArray(data.players)?data.players.length:1;
    $("players").textContent="Игроки: "+count;
    log("Ты подключился. ID: "+playerId);
+   if(Array.isArray(data.players)){
+    log("В комнате сейчас игроков: "+data.players.length);
+    if(data.players.length>1) log("Другие игроки уже в комнате.");
+   }
   }
 
   if(data.type==="player_joined"){
