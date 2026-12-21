@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426"><title>KABU · Онлайн-комната</title>
+<style>
+:root{--gold:#e8bd63;--muted:#aebed0}*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;padding:18px;background:radial-gradient(ellipse at top,#193858 0,#081426 70%);color:#f4f7fb;font:16px system-ui,sans-serif}
+main{max-width:560px;margin:0 auto}.panel{background:#10233ddd;border:1px solid #ffffff24;border-radius:18px;padding:17px;margin:12px 0}
+h1{color:var(--gold);letter-spacing:5px;margin:5px 0}h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+input,button{width:100%;padding:13px;border-radius:11px;font:inherit;margin-top:8px}
+input{background:#081a2d;color:white;border:1px solid #ffffff35}
+button{border:0;background:var(--gold);color:#172235;font-weight:800}
+button.secondary{background:#1b3855;color:white;border:1px solid #ffffff30}
+button:disabled{opacity:.45}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+#players{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.player{background:#1b3855;border:1px solid #ffffff24;padding:8px 11px;border-radius:20px;font-size:13px}
+#log{min-height:90px;max-height:220px;overflow:auto;background:#081a2d;border-radius:10px;padding:9px;font-size:13px}
+#log p{margin:5px 0;overflow-wrap:anywhere}.status{color:var(--gold);font-weight:700}
+a{color:var(--gold)}
+</style></head>
+<body><main>
+<header class="row" style="align-items:center"><div><h1>KABU</h1><div class="muted">ЗАПОМИНАЙ. РИСКУЙ. ВЫИГРЫВАЙ.</div></div><button class="secondary" style="width:auto" onclick="location.href='index.html'">← В игру</button></header>
+<section class="panel">
+<h2>🌐 Игровая комната</h2>
+<div class="muted">Создай комнату и отправь её код другу. Подключитесь с разных телефонов.</div>
+<div class="row"><button id="create">Создать комнату</button><button id="leave" class="secondary" disabled>Отключиться</button></div>
+<label class="muted" for="room">Код комнаты</label>
+<input id="room" maxlength="32" placeholder="Например, KABU123" autocomplete="off">
+<button id="join" class="secondary">Подключиться по коду</button>
+<p id="status" class="status">Не подключено</p>
+<div class="muted" id="count">Игроки: 0</div><div id="players"></div>
+<div class="row"><button id="copy" class="secondary" disabled>Скопировать код</button><button id="ready" class="secondary" disabled>Я готов</button></div>
+</section>
+<section class="panel"><h2>💬 Чат комнаты</h2><div id="log" aria-live="polite"></div><div class="row"><input id="message" placeholder="Сообщение..." maxlength="300"><button id="send" style="max-width:105px" disabled>Отправить</button></div></section>
+<p class="muted">Сейчас доступна онлайн-комната: подключение, список игроков и чат. Синхронизация самой карточной партии — следующий этап.</p>
+</main>
+<script>
+const SERVER="wss://kabu-online-server.ravil4269rfnz.workers.dev";
+const $=id=>document.getElementById(id);let ws=null,heartbeat=null,playerId=null,ready=false,roomCode="";
+function log(s){const p=document.createElement("p");p.textContent=s;$("log").appendChild(p);$("log").scrollTop=$("log").scrollHeight}
+function showPlayers(ids){$("count").textContent="Игроки: "+ids.length;$("players").replaceChildren();ids.forEach((id,i)=>{const el=document.createElement("span");el.className="player";el.textContent=(id===playerId?"Ты":("Игрок "+(i+1)));$("players").appendChild(el)})}
+function disconnect(){clearInterval(heartbeat);heartbeat=null;if(ws){const old=ws;ws=null;old.close()}playerId=null;ready=false;$("status").textContent="Не подключено";$("count").textContent="Игроки: 0";$("players").replaceChildren();$("leave").disabled=true;$("copy").disabled=true;$("ready").disabled=true;$("send").disabled=true}
+function connect(){const code=$("room").value.trim().toUpperCase();if(!/^[A-Z0-9_-]{3,32}$/.test(code)){$("status").textContent="Проверь код комнаты (3–32 символа)";return}disconnect();roomCode=code;$("room").value=code;$("status").textContent="Подключаемся…";const current=new WebSocket(SERVER+"/room/"+encodeURIComponent(code));ws=current;
+current.onopen=()=>{if(ws!==current)return;$("status").textContent="Подключено · "+roomCode;$("leave").disabled=false;$("copy").disabled=false;$("ready").disabled=false;$("send").disabled=false;const ping=()=>{if(ws===current&&current.readyState===WebSocket.OPEN)current.send(JSON.stringify({type:"heartbeat"}))};ping();heartbeat=setInterval(ping,10000);log("Соединение с комнатой установлено.")};
+current.onmessage=e=>{if(ws!==current)return;let d;try{d=JSON.parse(e.data)}catch{return}
+if(d.type==="connected"){playerId=d.playerId;showPlayers(d.players||[]);log("Ты вошёл в комнату.");}
+if(d.type==="presence")showPlayers(d.players||[]);
+if(d.type==="player_joined")log("К комнате присоединился игрок.");
+if(d.type==="player_left")log("Игрок отключился.");
+if(d.type==="chat")log("Друг: "+String(d.text||""));
+if(d.type==="ready")log("Один из игроков готов.");
+if(d.type==="start_game")log("Хозяин комнаты отправил команду начать игру.");
+if(d.type==="error")log("Ошибка: "+String(d.message||"неизвестная ошибка"));
+};
+current.onerror=()=>{if(ws===current)$("status").textContent="Не удалось подключиться"};
+current.onclose=()=>{if(ws!==current)return;clearInterval(heartbeat);heartbeat=null;ws=null;$("status").textContent="Соединение закрыто";$("leave").disabled=true;$("ready").disabled=true;$("send").disabled=true;log("Соединение завершено.")};
+}
+function send(type,extra={}){if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({type,...extra}))}
+$("create").onclick=()=>{$("room").value="KABU"+Math.random().toString(36).slice(2,7).toUpperCase();$("log").replaceChildren();connect()};
+$("join").onclick=connect;$("leave").onclick=disconnect;
+$("copy").onclick=()=>{if(roomCode){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(roomCode).then(()=>log("Код комнаты скопирован."),()=>log("Не удалось скопировать код."));else log("Код комнаты: "+roomCode)}};
+$("ready").onclick=()=>{ready=!ready;$("ready").textContent=ready?"Готов ✓":"Я готов";send("ready",{ready})};
+function sendChat(){const v=$("message").value.trim();if(!v)return;send("chat",{text:v});log("Ты: "+v);$("message").value=""}
+$("send").onclick=sendChat;$("message").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
+window.addEventListener("pagehide",()=>{clearInterval(heartbeat);if(ws)ws.close()});
+</script></body></html>
