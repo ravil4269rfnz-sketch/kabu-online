@@ -131,6 +131,7 @@ export class KabuRoom {
     }
 
     if (data.type === "start_game") {
+      try { socket.send(JSON.stringify({ type: "start_game_received" })); } catch (sendError) { console.log("KABU START RECEIPT SEND ERROR:", String(sendError)); }
       try {
         const hostId = await this.state.storage.get("hostId");
         const active = this.state.getWebSockets().filter(s => s.readyState === WebSocket.OPEN);
