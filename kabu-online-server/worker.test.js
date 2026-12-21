@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { KabuRoom } from "./worker.js";
+import { KabuRoom, roomPlayers } from "./worker.js";
 
 function makeSocket(playerId) {
   const sent = [];
@@ -66,4 +66,25 @@ test("rejects oversized messages", () => {
 
   assert.equal(sender.sent[0].type, "error");
   assert.equal(sender.sent[0].message, "Message too large");
+});
+
+test("room snapshot lists all currently connected players", () => {
+  const first = makeSocket("player-a");
+  const second = makeSocket("player-b");
+  const third = makeSocket("player-c");
+
+  assert.deepEqual(roomPlayers([first, second, third]), [
+    "player-a",
+    "player-b",
+    "player-c"
+  ]);
+});
+
+test("room snapshot ignores sockets without a valid player ID", () => {
+  const valid = makeSocket("player-a");
+  const invalid = {
+    deserializeAttachment() { return {}; }
+  };
+
+  assert.deepEqual(roomPlayers([valid, invalid]), ["player-a"]);
 });
