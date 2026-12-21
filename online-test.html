@@ -79,15 +79,16 @@ function connect(){
   }
 
   if(data.type==="player_joined"){
-   count++;
-   $("players").textContent="Игроки: "+count;
    log("Новый игрок подключился");
   }
 
   if(data.type==="player_left"){
-   count=Math.max(0,count-1);
-   $("players").textContent="Игроки: "+count;
    log("Игрок отключился");
+  }
+
+  if(data.type==="presence" && Array.isArray(data.players)){
+   count=data.players.length;
+   $("players").textContent="Игроки: "+count;
   }
 
   if(data.type==="chat"){
