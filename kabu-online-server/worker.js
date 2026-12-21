@@ -151,10 +151,21 @@ export class KabuRoom {
           return;
         }
         const existing = await this.state.storage.get("game");
-        if (existing?.status === "playing") {
+        const activeIds = active.map(s => s.deserializeAttachment()?.playerId).filter(Boolean);
+        const existingMatchesRoom = existing?.status === "playing"
+          && Array.isArray(existing.players)
+          && existing.players.length === activeIds.length
+          && activeIds.every(id => existing.players.some(p => p.id === id));
+        if (existingMatchesRoom) {
           await this.sendGameSnapshots();
           socket.send(JSON.stringify({ type: "start_game_ack", status: "already_playing" }));
           return;
+        }
+        // A room may contain an old saved game after players reconnect with new socket IDs.
+        // In that case the old private hands cannot be matched to the current players, so deal afresh.
+        if (existing?.status === "playing") {
+          console.log("KABU: stale game detected; dealing a fresh hand for current players", activeIds);
+          await this.state.storage.delete("game");
         }
         const suits = ["♠", "♥", "♦", "♣"];
         const ranks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
