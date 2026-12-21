@@ -40,6 +40,7 @@ const $=id=>document.getElementById(id);
 let ws=null;
 let playerId=null;
 let count=0;
+let heartbeat=null;
 
 function log(message){
  const p=document.createElement("p");
@@ -53,17 +54,23 @@ function connect(){
   $("status").textContent="Неверный код комнаты";
   return;
  }
- if(ws) ws.close();
+ if(ws) { const old=ws; ws=null; old.close(); }
+ clearInterval(heartbeat);
 
  $("status").textContent="Подключение...";
  ws=new WebSocket(SERVER+"/room/"+room);
+ const current=ws;
 
  ws.onopen=()=>{
+  if(ws!==current)return;
+  const ping=()=>{if(ws===current && current.readyState===WebSocket.OPEN)current.send(JSON.stringify({type:"heartbeat"}));};
+  ping(); heartbeat=setInterval(ping,10000);
   $("status").textContent="Подключено";
   log("Соединение установлено");
  };
 
  ws.onmessage=e=>{
+  if(ws!==current)return;
   let data;
   try{data=JSON.parse(e.data)}catch{return}
 
@@ -101,10 +108,13 @@ function connect(){
  };
 
  ws.onerror=()=>{
+  if(ws!==current)return;
   $("status").textContent="Ошибка соединения";
  };
 
  ws.onclose=()=>{
+  if(ws!==current)return;
+  clearInterval(heartbeat); ws=null;
   $("status").textContent="Отключено";
   $("players").textContent="Игроки: 0";
   playerId=null;
