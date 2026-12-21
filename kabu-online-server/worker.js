@@ -140,7 +140,7 @@ export class KabuRoom {
       }
       const existing = await this.state.storage.get("game");
       if (existing?.status === "playing") {
-        this.sendGameSnapshots();
+        await this.sendGameSnapshots();
         return;
       }
       const suits = ["♠", "♥", "♦", "♣"];
@@ -163,7 +163,7 @@ export class KabuRoom {
         createdAt: Date.now()
       };
       await this.state.storage.put("game", game);
-      this.sendGameSnapshots();
+      await this.sendGameSnapshots();
       this.broadcast({ type: "game_started", playerCount: gamePlayers.length, round: 1, turn: gamePlayers[0].id });
       return;
     }
