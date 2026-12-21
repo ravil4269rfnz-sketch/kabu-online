@@ -105,6 +105,7 @@ export class KabuRoom {
     const allowedTypes = [
       "chat",
       "game_action",
+      "request_game_state",
       "ready",
       "start_game",
       "leave_room"
@@ -122,6 +123,11 @@ export class KabuRoom {
     if (!attachment?.playerId) return;
 
     console.log("KABU RECEIVED:", data.type, attachment.playerId);
+
+    if (data.type === "request_game_state") {
+      await this.sendGameSnapshots();
+      return;
+    }
 
     if (data.type === "ready") {
       socket.serializeAttachment({ ...attachment, ready: !!data.ready, lastSeen: Date.now() });
