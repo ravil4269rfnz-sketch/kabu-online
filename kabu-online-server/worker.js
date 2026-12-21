@@ -131,44 +131,52 @@ export class KabuRoom {
     }
 
     if (data.type === "start_game") {
-      const hostId = await this.state.storage.get("hostId");
-      const active = this.state.getWebSockets().filter(s => s.readyState === WebSocket.OPEN);
-      const allReady = active.length >= 2 && active.every(s => s.deserializeAttachment()?.ready);
-      if (attachment.playerId !== hostId) {
-        socket.send(JSON.stringify({ type: "error", message: "Начать игру может только создатель комнаты." }));
-        return;
-      }
-      if (!allReady) {
-        socket.send(JSON.stringify({ type: "error", message: "Для начала игры нужно минимум два игрока, и все должны нажать «Я готов»." }));
-        return;
-      }
-      const existing = await this.state.storage.get("game");
-      if (existing?.status === "playing") {
+      try {
+        const hostId = await this.state.storage.get("hostId");
+        const active = this.state.getWebSockets().filter(s => s.readyState === WebSocket.OPEN);
+        const allReady = active.length >= 2 && active.every(s => s.deserializeAttachment()?.ready);
+        if (attachment.playerId !== hostId) {
+          socket.send(JSON.stringify({ type: "error", message: "Начать игру может только создатель комнаты." }));
+          return;
+        }
+        if (!allReady) {
+          socket.send(JSON.stringify({ type: "error", message: "Для начала игры нужно минимум два игрока, и все должны нажать «Я готов»." }));
+          return;
+        }
+        const existing = await this.state.storage.get("game");
+        if (existing?.status === "playing") {
+          await this.sendGameSnapshots();
+          socket.send(JSON.stringify({ type: "start_game_ack", status: "already_playing" }));
+          return;
+        }
+        const suits = ["♠", "♥", "♦", "♣"];
+        const ranks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+        const deck = [];
+        for (const suit of suits) for (const rank of ranks) deck.push({ r: rank, s: suit });
+        deck.push({ r: "★", s: "JOKER" }, { r: "★", s: "JOKER" });
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        const gamePlayers = active.map((s, index) => {
+          const a = s.deserializeAttachment();
+          if (!a?.playerId) throw new Error("У подключённого игрока отсутствует playerId.");
+          return { id: a.playerId, name: "Игрок " + (index + 1), cards: deck.splice(0, 4), score: 0, known: [2, 3], connected: true };
+        });
+        const topDiscard = deck.pop();
+        const game = {
+          status: "playing", round: 1, turn: 0, phase: "draw",
+          players: gamePlayers, deck, discard: [topDiscard],
+          createdAt: Date.now()
+        };
+        await this.state.storage.put("game", game);
         await this.sendGameSnapshots();
-        return;
+        this.broadcast({ type: "game_started", playerCount: gamePlayers.length, round: 1, turn: gamePlayers[0].id });
+        socket.send(JSON.stringify({ type: "start_game_ack", status: "started", playerCount: gamePlayers.length }));
+      } catch (error) {
+        console.log("KABU START GAME ERROR:", error?.stack || String(error));
+        try { socket.send(JSON.stringify({ type: "error", message: "Сервер не смог начать раздачу: " + String(error?.message || error) })); } catch {}
       }
-      const suits = ["♠", "♥", "♦", "♣"];
-      const ranks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
-      const deck = [];
-      for (const suit of suits) for (const rank of ranks) deck.push({ r: rank, s: suit });
-      deck.push({ r: "★", s: "JOKER" }, { r: "★", s: "JOKER" });
-      for (let i = deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
-      }
-      const gamePlayers = active.map((s, index) => {
-        const a = s.deserializeAttachment();
-        return { id: a.playerId, name: "Игрок " + (index + 1), cards: deck.splice(0, 4), score: 0, known: [2, 3], connected: true };
-      });
-      const topDiscard = deck.pop();
-      const game = {
-        status: "playing", round: 1, turn: 0, phase: "draw",
-        players: gamePlayers, deck, discard: [topDiscard],
-        createdAt: Date.now()
-      };
-      await this.state.storage.put("game", game);
-      await this.sendGameSnapshots();
-      this.broadcast({ type: "game_started", playerCount: gamePlayers.length, round: 1, turn: gamePlayers[0].id });
       return;
     }
 
