@@ -129,6 +129,83 @@ export class KabuRoom {
       return;
     }
 
+    if (data.type === "game_action") {
+      const game = await this.state.storage.get("game");
+      if (!game || game.status !== "playing") {
+        socket.send(JSON.stringify({type:"error",message:"Партия ещё не началась."}));
+        return;
+      }
+      const current = game.players[game.turn];
+      if (!current || current.id !== attachment.playerId) {
+        socket.send(JSON.stringify({type:"error",message:"Сейчас ход другого игрока."}));
+        return;
+      }
+      if (data.action === "draw_deck" || data.action === "take_discard") {
+        if (game.phase !== "draw" || current.drawnCard) {
+          socket.send(JSON.stringify({type:"error",message:"Сначала заверши текущее действие."}));
+          return;
+        }
+        let card;
+        if (data.action === "draw_deck") {
+          if (!game.deck.length) {
+            if (game.discard.length <= 1) {
+              socket.send(JSON.stringify({type:"error",message:"Колода пуста."}));
+              return;
+            }
+            const top = game.discard.pop();
+            game.deck = game.discard.splice(0);
+            game.discard = [top];
+            for (let i=game.deck.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [game.deck[i],game.deck[j]]=[game.deck[j],game.deck[i]]; }
+          }
+          card = game.deck.pop();
+        } else {
+          if (!game.discard.length) {
+            socket.send(JSON.stringify({type:"error",message:"Сброс пока пуст."}));
+            return;
+          }
+          card = game.discard.pop();
+        }
+        current.drawnCard = card;
+        game.phase = "discard";
+        await this.state.storage.put("game",game);
+        await this.sendGameSnapshots();
+        return;
+      }
+      if (data.action === "discard_drawn") {
+        if (game.phase !== "discard" || !current.drawnCard) {
+          socket.send(JSON.stringify({type:"error",message:"Сначала возьми карту."}));
+          return;
+        }
+        game.discard.push(current.drawnCard);
+        delete current.drawnCard;
+        current.known = Array.from(new Set([...(current.known||[])]));
+        game.phase = "draw";
+        game.turn = (game.turn + 1) % game.players.length;
+        await this.state.storage.put("game",game);
+        await this.sendGameSnapshots();
+        return;
+      }
+      if (data.action === "swap_drawn") {
+        const index = Number(data.cardIndex);
+        if (game.phase !== "discard" || !current.drawnCard || !Number.isInteger(index) || index<0 || index>=current.cards.length) {
+          socket.send(JSON.stringify({type:"error",message:"Выбери одну из своих четырёх карт для обмена."}));
+          return;
+        }
+        const old = current.cards[index];
+        current.cards[index] = current.drawnCard;
+        current.known = Array.from(new Set([...(current.known||[]).filter(i=>i!==index),index]));
+        game.discard.push(old);
+        delete current.drawnCard;
+        game.phase = "draw";
+        game.turn = (game.turn + 1) % game.players.length;
+        await this.state.storage.put("game",game);
+        await this.sendGameSnapshots();
+        return;
+      }
+      socket.send(JSON.stringify({type:"error",message:"Неизвестное игровое действие."}));
+      return;
+    }
+
     if (data.type === "ready") {
       socket.serializeAttachment({ ...attachment, ready: !!data.ready, lastSeen: Date.now() });
       this.broadcastPresence();
@@ -221,7 +298,7 @@ export class KabuRoom {
         round: game.round,
         turn: game.players[game.turn]?.id || null,
         phase: game.phase,
-        own: { id: own.id, name: own.name, cards: own.cards, known: own.known, score: own.score },
+        own: { id: own.id, name: own.name, cards: own.cards, known: own.known, score: own.score, drawnCard: own.drawnCard || null },
         opponents,
         discardTop: game.discard[game.discard.length - 1] || null,
         deckCount: game.deck.length
