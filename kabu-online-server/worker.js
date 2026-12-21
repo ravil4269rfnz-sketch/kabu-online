@@ -62,6 +62,7 @@ export class KabuRoom {
       playerId
     }, server);
 
+    this.broadcastPresence();
     console.log("KABU CONNECTED:", playerId);
 
     return new Response(null, {
@@ -103,6 +104,7 @@ export class KabuRoom {
 
     console.log("KABU RECEIVED:", data.type, attachment?.playerId);
 
+    this.broadcastPresence();
     this.broadcast({
       ...data,
       playerId: attachment?.playerId
@@ -118,11 +120,24 @@ export class KabuRoom {
       type: "player_left",
       playerId: attachment?.playerId
     }, socket);
+    this.broadcastPresence(attachment?.playerId);
   }
 
   webSocketError(socket) {
     console.log("KABU WEBSOCKET ERROR");
     socket.close(1011, "Connection error");
+  }
+
+  broadcastPresence(excludedId) {
+    const sockets = this.state.getWebSockets().filter(s => {
+      const id = s.deserializeAttachment()?.playerId;
+      return id && id !== excludedId && s.readyState === WebSocket.OPEN;
+    });
+    const players = sockets.map(s => s.deserializeAttachment().playerId);
+    const message = JSON.stringify({type: "presence", players});
+    for (const s of sockets) {
+      try { s.send(message); } catch (e) { console.log("Presence send failed", String(e)); }
+    }
   }
 
   broadcast(data, excludedSocket) {
