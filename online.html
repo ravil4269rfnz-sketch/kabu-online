@@ -32,6 +32,32 @@ button:disabled{opacity:.45}
 #gamePanel .muted{text-align:center}
 @media(max-width:390px){#onlineTable{padding:14px 6px;gap:9px;border-width:6px}#myCards{grid-template-columns:repeat(2,60px);grid-template-rows:repeat(2,82px);gap:7px 10px}#myCards .online-card{width:60px;height:82px;font-size:21px}.table-card{width:48px;height:68px}#tablePiles{gap:18px}}.status{color:var(--gold);font-weight:700}
 a{color:var(--gold)}
+
+/* KABU premium online table — visual language matches the main game */
+body{padding:12px 10px 24px;background:radial-gradient(ellipse at 50% -10%,#274d6c 0,#101e32 48%,#050b15 100%);background-attachment:fixed}
+main{max-width:980px}
+.panel{border:1px solid #d6b56a55;border-radius:20px;background:linear-gradient(145deg,#142b43ed,#091727f5);box-shadow:0 14px 35px #0007,inset 0 1px #ffffff12;padding:14px}
+h1{font-size:28px;text-shadow:0 0 18px #d6ad5d55}
+#gamePanel{padding:12px}
+#onlineTable{min-height:300px;gap:18px;padding:20px 12px;border:10px solid #57391f;outline:2px solid #e5bd70;border-radius:48%/24%;background:radial-gradient(ellipse at 50% 42%,#25866a 0,#126047 55%,#073b30 100%);box-shadow:inset 0 0 0 3px #d2a45c,inset 0 0 45px #001e17,0 14px 28px #0009}
+#onlineTable:before{font-size:clamp(22px,5vw,34px);letter-spacing:10px;color:#ffffff20}
+#opponentCards{gap:10px}
+.opponent-seat{min-width:105px;padding:9px 12px;border-radius:14px;background:linear-gradient(145deg,#203d59f5,#0b1c30f5);border:1px solid #e5d3a45c;box-shadow:0 8px 20px #001b;color:#eaf1f8}
+.opponent-seat b{color:#ffdc91}
+#tablePiles{gap:clamp(24px,8vw,80px);min-height:125px}
+.table-pile{color:#d7c69d;font-weight:800;letter-spacing:.12em}
+.table-card{width:clamp(62px,17vw,86px);height:clamp(88px,24vw,120px);border-radius:13px;border-color:#fff;font-size:clamp(24px,6vw,32px);box-shadow:0 9px 20px #0009,inset 0 1px #fff}
+.table-card.back{background:linear-gradient(145deg,#194d78,#0a2441);border:2px solid #f1cd7b;box-shadow:0 0 0 3px #d6aa5630,0 9px 20px #0009,inset 0 0 0 4px #ffffff12}
+#myCards{grid-template-columns:repeat(2,minmax(76px,100px));grid-template-rows:repeat(2,minmax(108px,138px));gap:12px 18px;padding:12px 0}
+#myCards .online-card{width:100%;height:100%;max-width:100px;border-radius:13px;font-size:29px;box-shadow:0 9px 18px #0008,inset 0 1px #fff}
+#myCards .online-card.back{background:linear-gradient(145deg,#1d5684,#0a2745);border:2px solid #f4d17e;box-shadow:0 0 0 3px #e3b95c26,0 9px 18px #0009,inset 0 0 0 4px #ffffff12}
+button{border-radius:13px;box-shadow:0 4px 10px #0003;transition:transform .12s,filter .12s}
+button:active{transform:translateY(2px) scale(.98);filter:brightness(1.15)}
+button.secondary{background:linear-gradient(145deg,#244664,#132b45);border:1px solid #ffffff25}
+input{border-radius:13px}
+.status{color:#f4cc78}
+#log{border:1px solid #d9b96835;background:#081a2d;border-radius:13px}
+@media(max-width:520px){body{padding:8px}main{width:100%}.panel{padding:11px}#onlineTable{min-height:270px;padding:14px 5px;gap:12px;border-width:7px;border-radius:40%/18%}#myCards{grid-template-columns:repeat(2,76px);grid-template-rows:repeat(2,104px);gap:9px 12px}#myCards .online-card{width:76px;height:104px;font-size:25px}.table-card{width:55px;height:78px}#tablePiles{gap:25px;min-height:105px}}
 </style></head>
 <body><main>
 <header class="row" style="align-items:center"><div><h1>KABU</h1><div class="muted">ЗАПОМИНАЙ. РИСКУЙ. ВЫИГРЫВАЙ.</div></div><button class="secondary" style="width:auto" onclick="location.href='index.html'">← В игру</button></header>
@@ -48,7 +74,7 @@ a{color:var(--gold)}
 </section>
 <section class="panel" id="gamePanel" hidden><h2>🃏 Карточная партия</h2><p id="gameMeta" class="status"></p><div id="onlineTable"><div id="opponentCards"></div><div id="tablePiles"><div class="table-pile">КОЛОДА<div class="table-card back">K</div><small id="deckCount"></small></div><div class="table-pile">СБРОС<div id="discardCard" class="table-card">—</div></div></div><div id="myCards"></div></div><p class="muted">Твои карты расположены 2 × 2. Две нижние карты открыты для запоминания. Карты соперников скрыты.</p><p id="discardInfo" class="muted"></p></section>
 <section class="panel"><h2>💬 Чат комнаты</h2><div id="log" aria-live="polite"></div><div class="row"><input id="message" placeholder="Сообщение..." maxlength="300"><button id="send" style="max-width:105px" disabled>Отправить</button></div></section>
-<p class="muted">Онлайн-раздача подключена: сервер хранит колоду и раздаёт каждому игроку только его карты. Управление ходами будет добавлено следующим этапом.</p>
+<p class="muted">Онлайн-комната: подключение игроков, чат и приватная раздача карт. Сетевые действия и управление ходами ещё подключаются.</p>
 </main>
 <script>
 const SERVER="wss://kabu-online-server.ravil4269rfnz.workers.dev";
