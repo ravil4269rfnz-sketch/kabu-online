@@ -43,7 +43,13 @@ export class KabuRoom {
     this.state.acceptWebSocket(server);
 
     const playerId = crypto.randomUUID();
-    server.serializeAttachment({ playerId, lastSeen: Date.now() });
+    let hostId = await this.state.storage.get("hostId");
+    const isHost = !hostId;
+    if (isHost) {
+      hostId = playerId;
+      await this.state.storage.put("hostId", hostId);
+    }
+    server.serializeAttachment({ playerId, lastSeen: Date.now(), ready: false, joinedAt: Date.now(), isHost });
     await this.state.storage.setAlarm(Date.now() + 15000);
 
     // Build the room snapshot only after accepting the new socket.
@@ -72,7 +78,7 @@ export class KabuRoom {
     });
   }
 
-  webSocketMessage(socket, message) {
+  async webSocketMessage(socket, message) {
     let data;
 
     try {
@@ -109,13 +115,36 @@ export class KabuRoom {
     }
 
     const attachment = socket.deserializeAttachment();
+    if (!attachment?.playerId) return;
 
-    console.log("KABU RECEIVED:", data.type, attachment?.playerId);
+    console.log("KABU RECEIVED:", data.type, attachment.playerId);
 
-    this.broadcastPresence();
+    if (data.type === "ready") {
+      socket.serializeAttachment({ ...attachment, ready: !!data.ready, lastSeen: Date.now() });
+      this.broadcastPresence();
+      this.broadcast({ type: "ready", playerId: attachment.playerId, ready: !!data.ready }, socket);
+      return;
+    }
+
+    if (data.type === "start_game") {
+      const hostId = await this.state.storage.get("hostId");
+      const active = this.state.getWebSockets().filter(s => s.readyState === WebSocket.OPEN);
+      const allReady = active.length >= 2 && active.every(s => s.deserializeAttachment()?.ready);
+      if (attachment.playerId !== hostId) {
+        socket.send(JSON.stringify({ type: "error", message: "Начать игру может только создатель комнаты." }));
+        return;
+      }
+      if (!allReady) {
+        socket.send(JSON.stringify({ type: "error", message: "Для начала игры нужно минимум два игрока, и все должны нажать «Я готов»." }));
+        return;
+      }
+      this.broadcast({ type: "game_lobby_ready", playerCount: active.length });
+      return;
+    }
+
     this.broadcast({
       ...data,
-      playerId: attachment?.playerId
+      playerId: attachment.playerId
     }, socket);
   }
 
@@ -129,6 +158,7 @@ export class KabuRoom {
       playerId: attachment?.playerId
     }, socket);
     this.broadcastPresence(attachment?.playerId);
+    this.reassignHost();
   }
 
   webSocketError(socket) {
@@ -155,11 +185,32 @@ export class KabuRoom {
       const id = s.deserializeAttachment()?.playerId;
       return id && id !== excludedId && s.readyState === WebSocket.OPEN && Date.now() - (s.deserializeAttachment()?.lastSeen || 0) <= 45000;
     });
-    const players = sockets.map(s => s.deserializeAttachment().playerId);
+    const players = sockets.map(s => {
+      const a = s.deserializeAttachment() || {};
+      return { id: a.playerId, ready: !!a.ready, host: !!a.isHost };
+    });
     const message = JSON.stringify({type: "presence", players});
     for (const s of sockets) {
       try { s.send(message); } catch (e) { console.log("Presence send failed", String(e)); }
     }
+  }
+
+  async reassignHost() {
+    const sockets = this.state.getWebSockets().filter(s => s.readyState === WebSocket.OPEN);
+    const currentHost = await this.state.storage.get("hostId");
+    if (sockets.some(s => s.deserializeAttachment()?.playerId === currentHost)) return;
+    const next = sockets.sort((a, b) =>
+      (a.deserializeAttachment()?.joinedAt || 0) - (b.deserializeAttachment()?.joinedAt || 0)
+    )[0];
+    if (!next) {
+      await this.state.storage.delete("hostId");
+      return;
+    }
+    const a = next.deserializeAttachment();
+    next.serializeAttachment({ ...a, isHost: true });
+    await this.state.storage.put("hostId", a.playerId);
+    this.broadcast({ type: "host_changed", playerId: a.playerId });
+    this.broadcastPresence();
   }
 
   broadcast(data, excludedSocket) {
