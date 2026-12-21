@@ -8,7 +8,8 @@ This folder contains the Cloudflare Worker and Durable Object WebSocket relay.
 - `/room/{roomId}` upgrades a WebSocket connection and routes it to a Durable Object.
 - Room IDs must contain 3–32 letters, digits, underscores, or hyphens.
 - Supported message types are `chat`, `game_action`, `ready`, `start_game`, and `leave_room`.
-- Messages are relayed to the other connected sockets in the same room.
+- A newly connected player receives a `room_state` snapshot containing the current player IDs.
+- Join, leave, and supported chat/game messages are relayed to the other connected sockets in the same room.
 - Diagnostic logs avoid writing raw player IDs or message contents.
 
 **Important:** this Worker is a WebSocket room relay, not a complete authoritative KABU game engine. Game rules, turn validation, scoring, persistence, and reconnect recovery are not implemented here.
