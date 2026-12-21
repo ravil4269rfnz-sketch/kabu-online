@@ -1,0 +1,26 @@
+name: KABU server checks
+
+on:
+  push:
+    branches:
+      - recovery/kabu-server-diagnostics
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify Worker configuration and syntax
+        working-directory: kabu-online-server
+        run: node verify.mjs
+      - name: Run server tests
+        working-directory: kabu-online-server
+        run: node --test
