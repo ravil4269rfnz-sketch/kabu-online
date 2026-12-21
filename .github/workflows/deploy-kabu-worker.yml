@@ -1,11 +1,17 @@
 name: Deploy KABU Worker
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "kabu-online-server/**"
+      - ".github/workflows/deploy-kabu-worker.yml"
   workflow_dispatch:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/recovery/kabu-server-diagnostics'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
