@@ -43,7 +43,8 @@ export class KabuRoom {
     this.state.acceptWebSocket(server);
 
     const playerId = crypto.randomUUID();
-    server.serializeAttachment({ playerId });
+    server.serializeAttachment({ playerId, lastSeen: Date.now() });
+    await this.state.storage.setAlarm(Date.now() + 15000);
 
     // Build the room snapshot only after accepting the new socket.
     const players = this.state.getWebSockets().map(socket => {
@@ -81,6 +82,13 @@ export class KabuRoom {
         type: "error",
         message: "Invalid message"
       }));
+      return;
+    }
+
+    if (data?.type === "heartbeat") {
+      const a = socket.deserializeAttachment();
+      if (a) socket.serializeAttachment({ ...a, lastSeen: Date.now() });
+      this.broadcastPresence();
       return;
     }
 
@@ -128,10 +136,24 @@ export class KabuRoom {
     socket.close(1011, "Connection error");
   }
 
+  async alarm() {
+    const now = Date.now();
+    for (const socket of this.state.getWebSockets()) {
+      const a = socket.deserializeAttachment();
+      if (!a?.lastSeen || now - a.lastSeen > 45000) {
+        try { socket.close(1000, "Inactive"); } catch {}
+      }
+    }
+    this.broadcastPresence();
+    if (this.state.getWebSockets().some(s => s.readyState === WebSocket.OPEN)) {
+      await this.state.storage.setAlarm(now + 15000);
+    }
+  }
+
   broadcastPresence(excludedId) {
     const sockets = this.state.getWebSockets().filter(s => {
       const id = s.deserializeAttachment()?.playerId;
-      return id && id !== excludedId && s.readyState === WebSocket.OPEN;
+      return id && id !== excludedId && s.readyState === WebSocket.OPEN && Date.now() - (s.deserializeAttachment()?.lastSeen || 0) <= 45000;
     });
     const players = sockets.map(s => s.deserializeAttachment().playerId);
     const message = JSON.stringify({type: "presence", players});
