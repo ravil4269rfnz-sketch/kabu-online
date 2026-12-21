@@ -54,8 +54,12 @@ export class KabuRoom {
 
     // Build the room snapshot only after accepting the new socket.
     const players = this.state.getWebSockets().map(socket => {
-      const attachment = socket.deserializeAttachment();
-      return attachment?.playerId;
+      const attachment = socket.deserializeAttachment() || {};
+      return attachment?.playerId ? {
+        id: attachment.playerId,
+        ready: !!attachment.ready,
+        host: !!attachment.isHost
+      } : null;
     }).filter(Boolean);
 
     server.send(JSON.stringify({
