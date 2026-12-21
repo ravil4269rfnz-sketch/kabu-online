@@ -10,7 +10,7 @@ const checks = [
   ["Durable Object class", /class_name\s*=\s*"KabuRoom"/.test(config)],
   ["Worker exports KabuRoom", /export class KabuRoom/.test(worker)],
   ["WebSocket route exists", /url\.pathname\.startsWith\("\/room\/"\)/.test(worker)],
-  ["Root health endpoint exists", /url\\.pathname\\s*===\\s*"\\/"/.test(worker)]
+  ["Root health endpoint exists", /url\.pathname\s*===\s*"\/"/.test(worker)]
 ];
 
 const syntax = spawnSync(process.execPath, ["--check", "worker.js"], {
