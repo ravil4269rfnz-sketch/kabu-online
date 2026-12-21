@@ -32,8 +32,9 @@ a{color:var(--gold)}
 <div class="muted" id="count">Игроки: 0</div><div id="players"></div>
 <div class="row"><button id="copy" class="secondary" disabled>Скопировать код</button><button id="ready" class="secondary" disabled>Я готов</button></div><button id="start" disabled>Проверить готовность к старту</button>
 </section>
+<section class="panel" id="gamePanel" hidden><h2>🃏 Карточная партия</h2><p id="gameMeta" class="status"></p><div id="myCards" class="row"></div><p class="muted">Твои карты: две нижние открыты для запоминания. Карты соперников скрыты.</p><div id="opponentCards"></div><p id="discardInfo" class="muted"></p></section>
 <section class="panel"><h2>💬 Чат комнаты</h2><div id="log" aria-live="polite"></div><div class="row"><input id="message" placeholder="Сообщение..." maxlength="300"><button id="send" style="max-width:105px" disabled>Отправить</button></div></section>
-<p class="muted">Сейчас доступна онлайн-комната: подключение, список игроков и чат. Синхронизация самой карточной партии — следующий этап.</p>
+<p class="muted">Онлайн-раздача подключена: сервер хранит колоду и раздаёт каждому игроку только его карты. Управление ходами будет добавлено следующим этапом.</p>
 </main>
 <script>
 const SERVER="wss://kabu-online-server.ravil4269rfnz.workers.dev";
@@ -51,7 +52,9 @@ if(d.type==="player_left")log("Игрок отключился.");
 if(d.type==="chat")log("Друг: "+String(d.text||""));
 if(d.type==="ready")log("Игрок изменил готовность.");
 if(d.type==="host_changed")log("Создатель комнаты сменился.");
-if(d.type==="game_lobby_ready")log("Все готовы! Комната подтверждена для начала партии. Сама карточная игра ещё подключается.");
+if(d.type==="game_started")log("Партия началась! Сервер раздал карты каждому игроку.");
+if(d.type==="game_state"){const g=$("gamePanel");g.hidden=false;$("gameMeta").textContent="Раунд "+d.round+" · "+(d.turn===playerId?"Твой ход":"Ход соперника");$("myCards").replaceChildren();(d.own.cards||[]).forEach((card,i)=>{const el=document.createElement("div");el.style.cssText="flex:1;min-width:0;text-align:center;padding:16px 3px;border-radius:12px;background:#f4f0e6;color:#172235;font-weight:900;font-size:18px";el.textContent=(d.own.known||[]).includes(i)?card.r+(card.s==="JOKER"?"":card.s):"🂠";$("myCards").appendChild(el)});$("opponentCards").textContent=(d.opponents||[]).map((p,i)=>"Игрок "+(i+1)+": "+p.cardCount+" карты · "+p.score+" очков").join("  |  ");$("discardInfo").textContent="Сброс: "+(d.discardTop?(d.discardTop.r+(d.discardTop.s==="JOKER"?"":d.discardTop.s)):"пусто")+" · В колоде: "+d.deckCount+" карт";}
+if(d.type==="game_lobby_ready")log("Все готовы к началу партии.");
 if(d.type==="start_game")log("Хозяин комнаты отправил команду начать игру.");
 if(d.type==="error")log("Ошибка: "+String(d.message||"неизвестная ошибка"));
 };
