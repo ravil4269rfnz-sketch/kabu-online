@@ -370,35 +370,48 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
 .credits-mark{color:#d9bd7d;font-family:Georgia,serif;font-size:16px;letter-spacing:4px}
 .credits-mark small{font-family:Arial,sans-serif;font-size:8px;letter-spacing:1.5px;color:#9d927a}
 
-/* KABU luxury main-menu backdrop only */
+
+/* Final KABU menu: use the exact generated casino artwork */
 #introSplash{
- background:#070906 url("menu-background.svg") center center/cover no-repeat!important;
+ background:#050604 url("menu-background.webp") center center/cover no-repeat!important;
+ align-items:flex-start!important;
 }
-#introSplash:before,#introSplash:after{display:none!important}
-#introSplash:after{
- content:"";display:block!important;position:absolute;inset:0;width:auto;height:auto;max-width:none;max-height:none;
- border:0;border-radius:0;box-shadow:none;animation:none;
- background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.12) 38%,rgba(0,0,0,.42) 100%);
- pointer-events:none;
+#introSplash:before,#introSplash:after{display:none!important;content:none!important}
+#introSplash .intro-content{
+ width:min(96vw,560px);max-height:100dvh;overflow-y:auto;
+ padding:clamp(8px,1.5vh,16px) 13px 18px;
+ background:linear-gradient(180deg,rgba(3,5,4,.34),rgba(3,5,4,.08) 48%,rgba(3,5,4,.45));
+ scrollbar-width:thin;
 }
-#introSplash .intro-content{width:min(94vw,560px);max-height:96dvh;padding:clamp(10px,2.2vh,22px) 16px 18px;overflow-y:auto;scrollbar-width:thin}
-#introSplash .intro-title{color:#f8d98f;text-shadow:0 2px 3px #120b04,0 0 18px #e8b95d,0 7px 0 #70451d}
-#introSplash .intro-sub{color:#f3d99f;text-shadow:0 2px 8px #000;letter-spacing:clamp(1px,1vw,4px)}
-#introSplash .start-menu h3{color:#f8dc9d;text-shadow:0 2px 5px #000}
+#introSplash .intro-kicker{display:none}
+#introSplash .intro-title{
+ font-size:clamp(48px,12vw,76px);letter-spacing:clamp(7px,2vw,13px);
+ color:#f5d58d;text-shadow:0 2px 3px #140b04,0 0 16px #e8b95d,0 6px 0 #70451d;
+}
+#introSplash .intro-line{margin:8px auto 10px}
+#introSplash .intro-sub{font-size:clamp(10px,2.5vw,13px);margin-bottom:10px;color:#ffe6ad;text-shadow:0 2px 6px #000}
+#introSplash .start-menu{
+ margin:8px auto 10px;padding:10px;border:1px solid #cda65eaa;border-radius:15px;
+ background:rgba(2,15,10,.76);backdrop-filter:blur(6px);box-shadow:0 8px 24px #0009;
+}
+#introSplash .start-menu h3{color:#f5d58d;text-shadow:0 2px 5px #000;margin:9px 0 6px}
 #introSplash .start-format{
- border:1px solid #d8b56d;background:linear-gradient(145deg,rgba(9,66,47,.96),rgba(2,28,21,.97));
- color:#fff0c6;box-shadow:inset 0 1px 0 #fff5c455,0 5px 14px #0009;border-radius:12px
+ min-height:52px;border:1px solid #d8b56d;background:linear-gradient(145deg,rgba(13,78,55,.97),rgba(2,32,23,.98));
+ color:#fff0c6;box-shadow:inset 0 1px 0 #fff5c455,0 4px 12px #0008;border-radius:10px;
 }
-#introSplash .start-format span{color:#d9d0b7}
-#introSplash .start-format.chosen{border:2px solid #ffe19a;background:linear-gradient(145deg,#176448,#073426);box-shadow:0 0 0 2px #8b612c,0 0 22px #f0ca6a55}
-#introSplash .start-rules{background:rgba(4,18,13,.88);border:1px solid #cba45f;color:#eee4cc;backdrop-filter:blur(5px)}
-#introSplash .intro-player-select{color:#f6dfa9}
-#introSplash .intro-player-select select{background:#092b20;color:#ffe6ae;border:1px solid #d6b46d}
+#introSplash .start-format span{color:#e1d3b5}
+#introSplash .start-format.chosen{border:2px solid #ffe19a;background:linear-gradient(145deg,#176448,#073426);box-shadow:0 0 0 1px #8b612c,0 0 16px #f0ca6a55}
+#introSplash .start-rules{background:rgba(3,14,10,.9);border:1px solid #b98d4c;color:#eee4cc}
+#introSplash .rules-launch{background:rgba(4,28,20,.92);border:1px solid #d5ae65;color:#ffe1a0;box-shadow:0 4px 12px #0009}
+#introSplash #introEnter{background:linear-gradient(110deg,#f8df9f,#bd8737);color:#142016;border:1px solid #ffe7a9;box-shadow:0 0 22px #d8ac5860}
+#introSplash .kabu-credits{background:rgba(3,12,8,.72);border:1px solid #b98d4c66;border-radius:14px;padding:12px;margin-top:12px}
 @media(max-height:740px){
- #introSplash .intro-content{padding-top:8px;padding-bottom:10px}
- #introSplash .start-menu{margin-top:6px;margin-bottom:8px}
- #introSplash .start-menu h3{margin:7px 0 5px}
- #introSplash .start-format{min-height:48px;padding:7px 8px}
+ #introSplash .intro-content{padding-top:6px;padding-bottom:10px}
+ #introSplash .start-menu{margin:5px auto 7px;padding:7px}
+ #introSplash .start-menu h3{margin:6px 0 4px}
+ #introSplash .start-format{min-height:44px;padding:6px 7px}
+ #introSplash .start-rules{font-size:9px;line-height:1.35;padding:7px 9px}
+ #introSplash .rules-launch{margin-bottom:5px}
 }
 
 </style></head>
