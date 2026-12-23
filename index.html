@@ -369,6 +369,38 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
 .kabu-credits p{margin:10px 0 12px;color:#c6c0ae;font-size:11px;line-height:1.65;letter-spacing:.3px}
 .credits-mark{color:#d9bd7d;font-family:Georgia,serif;font-size:16px;letter-spacing:4px}
 .credits-mark small{font-family:Arial,sans-serif;font-size:8px;letter-spacing:1.5px;color:#9d927a}
+
+/* KABU luxury main-menu backdrop only */
+#introSplash{
+ background:#070906 url("menu-background.svg") center center/cover no-repeat!important;
+}
+#introSplash:before,#introSplash:after{display:none!important}
+#introSplash:after{
+ content:"";display:block!important;position:absolute;inset:0;width:auto;height:auto;max-width:none;max-height:none;
+ border:0;border-radius:0;box-shadow:none;animation:none;
+ background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.12) 38%,rgba(0,0,0,.42) 100%);
+ pointer-events:none;
+}
+#introSplash .intro-content{width:min(94vw,560px);max-height:96dvh;padding:clamp(10px,2.2vh,22px) 16px 18px;overflow-y:auto;scrollbar-width:thin}
+#introSplash .intro-title{color:#f8d98f;text-shadow:0 2px 3px #120b04,0 0 18px #e8b95d,0 7px 0 #70451d}
+#introSplash .intro-sub{color:#f3d99f;text-shadow:0 2px 8px #000;letter-spacing:clamp(1px,1vw,4px)}
+#introSplash .start-menu h3{color:#f8dc9d;text-shadow:0 2px 5px #000}
+#introSplash .start-format{
+ border:1px solid #d8b56d;background:linear-gradient(145deg,rgba(9,66,47,.96),rgba(2,28,21,.97));
+ color:#fff0c6;box-shadow:inset 0 1px 0 #fff5c455,0 5px 14px #0009;border-radius:12px
+}
+#introSplash .start-format span{color:#d9d0b7}
+#introSplash .start-format.chosen{border:2px solid #ffe19a;background:linear-gradient(145deg,#176448,#073426);box-shadow:0 0 0 2px #8b612c,0 0 22px #f0ca6a55}
+#introSplash .start-rules{background:rgba(4,18,13,.88);border:1px solid #cba45f;color:#eee4cc;backdrop-filter:blur(5px)}
+#introSplash .intro-player-select{color:#f6dfa9}
+#introSplash .intro-player-select select{background:#092b20;color:#ffe6ae;border:1px solid #d6b46d}
+@media(max-height:740px){
+ #introSplash .intro-content{padding-top:8px;padding-bottom:10px}
+ #introSplash .start-menu{margin-top:6px;margin-bottom:8px}
+ #introSplash .start-menu h3{margin:7px 0 5px}
+ #introSplash .start-format{min-height:48px;padding:7px 8px}
+}
+
 </style></head>
 <body>
 <div id="introSplash" aria-label="Заставка KABU"><div class="intro-content"><div class="intro-kicker">THE CARD GAME</div><div class="intro-title">KABU</div><div class="intro-line"></div><div class="intro-sub">ЗАПОМИНАЙ. РИСКУЙ. ВЫИГРЫВАЙ.</div>
