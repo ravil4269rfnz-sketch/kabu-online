@@ -414,6 +414,118 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
  #introSplash .rules-launch{margin-bottom:5px}
 }
 
+
+/* KABU: complete main-menu treatment to match the generated gold casino artwork */
+#introSplash{
+ position:fixed!important;inset:0!important;z-index:9999!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+ padding:0!important;overflow:hidden!important;
+ background:#050805 url("./menu-background.webp") center center/cover no-repeat!important;
+}
+#introSplash:before,#introSplash:after{content:none!important;display:none!important}
+#introSplash .intro-content{
+ box-sizing:border-box!important;width:100%!important;max-width:620px!important;
+ height:72dvh!important;max-height:760px!important;min-height:440px!important;
+ overflow-y:auto!important;overscroll-behavior:contain!important;
+ padding:18px clamp(12px,4vw,24px) max(18px,env(safe-area-inset-bottom))!important;
+ margin:0 auto!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ background:linear-gradient(180deg,rgba(2,8,6,.08) 0%,rgba(2,10,7,.72) 12%,rgba(2,10,7,.94) 100%)!important;
+ border-top:1px solid rgba(230,190,112,.65)!important;
+ box-shadow:0 -12px 38px rgba(0,0,0,.58)!important;
+ scrollbar-width:thin;
+}
+#introSplash .intro-kicker,#introSplash .intro-title,#introSplash .intro-line,
+#introSplash .intro-sub,#introSplash .kabu-credits{display:none!important}
+#introSplash .start-menu{
+ order:1!important;width:100%!important;box-sizing:border-box!important;
+ margin:0 auto 10px!important;padding:14px!important;
+ border:1px solid rgba(224,184,105,.8)!important;border-radius:17px!important;
+ background:linear-gradient(145deg,rgba(4,25,18,.94),rgba(8,13,10,.94))!important;
+ box-shadow:inset 0 1px 0 rgba(255,231,176,.2),0 8px 28px rgba(0,0,0,.55)!important;
+ backdrop-filter:blur(8px)!important;
+}
+#introSplash .start-menu h3{
+ color:#f5d796!important;text-align:center!important;letter-spacing:1.4px!important;
+ font-family:Georgia,serif!important;text-shadow:0 2px 5px #000!important;
+ margin:8px 0 11px!important;
+}
+#introSplash .start-formats{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+#introSplash .start-format{
+ box-sizing:border-box!important;width:100%!important;min-height:66px!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;gap:5px!important;
+ padding:10px 8px!important;border-radius:12px!important;
+ border:1px solid #b98b4c!important;
+ color:#ffedc6!important;
+ background:linear-gradient(145deg,rgba(16,78,55,.98),rgba(3,34,25,.98))!important;
+ box-shadow:inset 0 1px 0 rgba(255,240,201,.22),0 4px 12px #0009!important;
+ text-align:center!important;
+}
+#introSplash .start-format b{font-family:Georgia,serif!important;font-size:clamp(11px,3vw,14px)!important;color:#ffe6ae!important}
+#introSplash .start-format span{font-size:10px!important;line-height:1.25!important;color:#d7c7a5!important}
+#introSplash .start-format.chosen{
+ border:2px solid #f4d18a!important;
+ background:linear-gradient(145deg,#1b7452,#073c2c)!important;
+ box-shadow:0 0 0 1px #805a2d,0 0 18px #e9bd6c55,inset 0 1px 0 #fff6d4!important;
+}
+#introSplash .start-format:disabled{opacity:.58!important;filter:saturate(.65)!important}
+#introSplash .intro-player-select{
+ display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;
+ gap:5px 12px!important;margin:13px 0 5px!important;padding:11px!important;
+ border:1px solid rgba(212,173,102,.55)!important;border-radius:11px!important;
+ background:rgba(0,0,0,.3)!important;
+}
+#introSplash .intro-player-select label{color:#e9c985!important;font-size:11px!important;letter-spacing:1px!important}
+#introSplash .intro-player-select select{
+ min-width:120px!important;padding:9px 12px!important;border-radius:8px!important;
+ color:#ffedc8!important;background:#102e23!important;border:1px solid #c69b59!important;
+}
+#introSplash .intro-player-select span{grid-column:1/-1!important;color:#c9b995!important;font-size:10px!important}
+#introSplash .start-rules{
+ color:#e8dfc9!important;background:rgba(0,0,0,.38)!important;
+ border:1px solid rgba(190,148,79,.55)!important;border-radius:11px!important;
+ padding:11px!important;font-size:11px!important;line-height:1.45!important;
+}
+#introSplash .start-rules b{color:#f2d28f!important}
+#introSplash .start-rules li{margin:4px 0!important}
+#introSplash .rules-launch,#introSplash #introEnter,#introSplash #introMute{
+ box-sizing:border-box!important;width:100%!important;min-height:43px!important;
+ margin:5px 0!important;padding:11px 12px!important;border-radius:11px!important;
+ font-family:Georgia,serif!important;font-weight:700!important;letter-spacing:.7px!important;
+}
+#introSplash .rules-launch{
+ order:2!important;color:#f4d99e!important;
+ border:1px solid #b98b4c!important;
+ background:linear-gradient(145deg,rgba(13,61,44,.97),rgba(3,26,19,.98))!important;
+ box-shadow:inset 0 1px 0 #fff2c544,0 4px 10px #0008!important;
+}
+#introSplash #introEnter{
+ order:3!important;color:#241707!important;
+ border:1px solid #ffe8b1!important;
+ background:linear-gradient(180deg,#ffe6a8 0%,#d5a451 55%,#a96e2d 100%)!important;
+ box-shadow:inset 0 1px 0 #fff9d9,0 0 20px #e4b65b55,0 5px 12px #0009!important;
+ font-size:15px!important;
+}
+#introSplash #introMute{
+ order:4!important;color:#e7d3a9!important;
+ border:1px solid rgba(192,151,83,.55)!important;
+ background:rgba(4,23,17,.88)!important;
+}
+#introSplash .start-menu{order:0!important}
+@media(max-width:390px){
+ #introSplash .intro-content{height:75dvh!important;min-height:410px!important;padding-left:10px!important;padding-right:10px!important}
+ #introSplash .start-menu{padding:10px!important}
+ #introSplash .start-formats{gap:7px!important}
+ #introSplash .start-format{min-height:60px!important;padding:8px 5px!important}
+}
+@media(max-height:700px){
+ #introSplash .intro-content{height:78dvh!important;min-height:0!important;padding-top:9px!important}
+ #introSplash .start-menu{padding:9px!important}
+ #introSplash .start-menu h3{margin:5px 0 7px!important}
+ #introSplash .start-format{min-height:53px!important}
+ #introSplash .start-rules{font-size:10px!important;line-height:1.3!important;padding:8px!important}
+}
+
 </style></head>
 <body>
 <div id="introSplash" aria-label="Заставка KABU"><div class="intro-content"><div class="intro-kicker">THE CARD GAME</div><div class="intro-title">KABU</div><div class="intro-line"></div><div class="intro-sub">ЗАПОМИНАЙ. РИСКУЙ. ВЫИГРЫВАЙ.</div>
