@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#080907"/><stop offset=".48" stop-color="#21140d"/><stop offset="1" stop-color="#050806"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#e9bd68" stop-opacity=".35"/><stop offset="1" stop-color="#e9bd68" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0b0"/><stop offset=".22" stop-color="#b9873c"/><stop offset=".48" stop-color="#f8dc8c"/><stop offset=".72" stop-color="#80501e"/><stop offset="1" stop-color="#e8c477"/></linearGradient>
+ <linearGradient id="felt" x2="0" y2="1"><stop stop-color="#176448"/><stop offset=".35" stop-color="#07503b"/><stop offset="1" stop-color="#01271e"/></linearGradient>
+ <linearGradient id="curtain" x2="1" y2="0"><stop stop-color="#080604"/><stop offset=".35" stop-color="#55251c"/><stop offset=".7" stop-color="#260f0d"/><stop offset="1" stop-color="#050403"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="35"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="10"/></filter>
+ <pattern id="grain" width="90" height="90" patternUnits="userSpaceOnUse"><circle cx="12" cy="18" r="1.3" fill="#e8c477" opacity=".22"/><circle cx="68" cy="55" r="1" fill="#fff0b0" opacity=".18"/></pattern>
+</defs>
+<rect width="900" height="1600" fill="url(#wall)"/>
+<ellipse cx="450" cy="280" rx="330" ry="370" fill="url(#glow)"/>
+<path d="M0 0H145L285 470H0ZM900 0H755L615 470H900Z" fill="#050403" stroke="#8a602d" stroke-width="8" opacity=".9"/>
+<path d="M0 90L180 460M900 90L720 460" stroke="url(#gold)" stroke-width="5" opacity=".35"/>
+<g fill="none" stroke="url(#gold)" opacity=".5"><path d="M24 0V700M876 0V700" stroke-width="8"/><path d="M48 0V700M852 0V700" stroke-width="2"/><path d="M0 490Q450 560 900 490M0 520Q450 590 900 520" stroke-width="4"/></g>
+<path d="M0 300Q80 370 150 260L180 800H0ZM900 300Q820 370 750 260L720 800H900Z" fill="url(#curtain)"/>
+<g stroke="#b47a39" stroke-width="5" fill="none" opacity=".65"><path d="M30 270Q110 440 130 740M870 270Q790 440 770 740"/><path d="M0 700Q90 760 180 700M900 700Q810 760 720 700"/></g>
+<g fill="#f6d58a" opacity=".8"><circle cx="105" cy="430" r="18"/><circle cx="795" cy="430" r="18"/></g>
+<g fill="#f5c66b" opacity=".35" filter="url(#blur)"><circle cx="105" cy="430" r="60"/><circle cx="795" cy="430" r="60"/></g>
+<!-- chandelier -->
+<g transform="translate(450 30)" stroke="url(#gold)" fill="none" stroke-width="8"><path d="M0 0V65M-160 0Q-145 110 0 125Q145 110 160 0M-110 5Q-90 85 0 95Q90 85 110 5"/><path d="M-150 30L-205 95L-150 120M150 30L205 95L150 120M-95 95L-120 170L-60 150M95 95L120 170L60 150"/><path d="M-205 95Q-250 150 -190 175M205 95Q250 150 190 175"/></g>
+<g fill="#f4d48a" opacity=".85"><circle cx="245" cy="145" r="10"/><circle cx="655" cy="145" r="10"/><circle cx="450" cy="185" r="14"/></g>
+<!-- crest -->
+<g transform="translate(450 520)">
+ <path d="M0 -265L36 -218L98 -238L122 -180L190 -180L180 -110L245 -75L205 -20L232 55L170 90L165 165L92 172L0 235L-92 172L-165 165L-170 90L-232 55L-205 -20L-245 -75L-180 -110L-190 -180L-122 -180L-98 -238L-36 -218Z" fill="#090b09" stroke="url(#gold)" stroke-width="13"/>
+ <path d="M0 -235L30 -190L88 -208L112 -155L170 -153L160 -95L215 -60L180 -12L205 48L150 78L145 145L80 150L0 207L-80 150L-145 145L-150 78L-205 48L-180 -12L-215 -60L-160 -95L-170 -153L-112 -155L-88 -208L-30 -190Z" fill="#11130e" stroke="#8f652e" stroke-width="5"/>
+ <path d="M-280 0Q-355 -120 -295 -215Q-250 -150 -245 -75M280 0Q355 -120 295 -215Q250 -150 245 -75" fill="none" stroke="url(#gold)" stroke-width="12"/>
+ <g fill="url(#gold)" stroke="#573718" stroke-width="2"><path d="M-275 -10Q-340 -90 -315 -135Q-270 -105 -270 -55Q-310 -100 -330 -80Q-310 -25 -275 -10Z"/><path d="M275 -10Q340 -90 315 -135Q270 -105 270 -55Q310 -100 330 -80Q310 -25 275 -10Z"/></g>
+ <text x="0" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="230" font-weight="bold" fill="url(#gold)" stroke="#543416" stroke-width="5">K</text>
+ <path d="M-160 205Q-95 260 0 280Q95 260 160 205" fill="none" stroke="url(#gold)" stroke-width="10"/>
+</g>
+<!-- room lower wall -->
+<path d="M0 760H900V1030H0Z" fill="#0b0906" opacity=".88"/>
+<g fill="none" stroke="url(#gold)" opacity=".3"><path d="M40 770V1015H250V770M650 770V1015H860V770" stroke-width="7"/><path d="M65 795V985H225V795M675 795V985H835V795" stroke-width="2"/></g>
+<g fill="#f5d18a"><circle cx="120" cy="840" r="12"/><circle cx="780" cy="840" r="12"/></g>
+<!-- poker table -->
+<path d="M-80 1080Q450 850 980 1080V1700H-80Z" fill="#090704" stroke="url(#gold)" stroke-width="20"/>
+<path d="M-30 1110Q450 900 930 1110V1700H-30Z" fill="url(#felt)" stroke="#6b431f" stroke-width="12"/>
+<path d="M-5 1130Q450 950 905 1130" fill="none" stroke="#e9c879" stroke-width="4" opacity=".65"/>
+<path d="M20 1150Q450 980 880 1150" fill="none" stroke="#b47a39" stroke-width="2" opacity=".5"/>
+<!-- chips -->
+<g transform="translate(80 1320)" fill="#16130c" stroke="url(#gold)" stroke-width="5"><ellipse cx="0" cy="0" rx="48" ry="15"/><path d="M-48 0V90Q0 120 48 90V0" /><path d="M-48 28Q0 58 48 28M-48 58Q0 88 48 58" fill="none"/><ellipse cx="0" cy="90" rx="48" ry="15"/></g>
+<g transform="translate(820 1320)" fill="#16130c" stroke="url(#gold)" stroke-width="5"><ellipse cx="0" cy="0" rx="48" ry="15"/><path d="M-48 0V90Q0 120 48 90V0" /><path d="M-48 28Q0 58 48 28M-48 58Q0 88 48 58" fill="none"/><ellipse cx="0" cy="90" rx="48" ry="15"/></g>
+<!-- scattered cards -->
+<g transform="translate(95 1510) rotate(-12)"><rect width="105" height="150" rx="9" fill="#eee8d9" stroke="#b38b4a" stroke-width="4"/><text x="15" y="45" fill="#a52a26" font-size="38" font-family="Georgia">A</text><text x="52" y="105" fill="#a52a26" font-size="62">♦</text></g>
+<g transform="translate(705 1510) rotate(12)"><rect width="105" height="150" rx="9" fill="#eee8d9" stroke="#b38b4a" stroke-width="4"/><text x="15" y="45" fill="#111" font-size="38" font-family="Georgia">K</text><text x="52" y="105" fill="#111" font-size="62">♠</text></g>
+<rect width="900" height="1600" fill="url(#grain)" opacity=".5"/>
+</svg>
