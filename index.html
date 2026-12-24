@@ -414,7 +414,10 @@ body.game-active #hand .slot .card{width:100%!important;height:100%!important;ma
 #introSplash .menu-art-stage>.stats-hit{left:51%!important;top:78.3%!important;width:42%!important;height:7.1%!important}
 #introSplash .menu-art-stage>.settings-hit{left:8%!important;top:86.6%!important;width:41%!important;height:6.7%!important}
 #introSplash .menu-art-stage>.music-hit{left:51%!important;top:86.6%!important;width:41%!important;height:6.7%!important}
-.menu-hit:focus-visible{opacity:.3;outline:2px solid #ffe08a!important;background:#ffe08a!important}
+/* Clear tactile press feedback for every transparent menu hit target */
+#introSplash .menu-art-stage>.menu-hit:active{opacity:1!important;background:rgba(255,218,130,.28)!important;box-shadow:inset 0 0 0 3px rgba(255,226,157,.95),inset 0 0 22px rgba(255,195,76,.62),0 0 18px rgba(255,205,105,.72)!important;filter:brightness(1.28)!important;transform:scale(.975)!important;transition:transform .06s,filter .06s,box-shadow .06s!important}
+#introSplash .menu-art-stage>.menu-hit:focus{outline:none!important}
+#introSplash .menu-art-stage>.menu-hit:focus-visible{opacity:.22;outline:2px solid #ffe08a!important;background:rgba(255,218,130,.18)!important}
 @media(orientation:landscape){.menu-art-stage{width:min(100vw,56.29dvh);height:auto;aspect-ratio:720/1279}}
 </style></head>
 <body>
@@ -422,7 +425,7 @@ body.game-active #hand .slot .card{width:100%!important;height:100%!important;ma
  <div class="menu-art-stage">
   <img class="menu-art" src="menu-screen.jpg" alt="Главное меню KABU">
   <button id="introEnter" class="menu-hit play-hit" aria-label="Играть"></button>
-  <button class="menu-hit mode-friends-hit chosen" id="startFriends" aria-label="Локальная игра, 2–4 игрока"></button>
+  <button class="menu-hit mode-friends-hit" id="startFriends" aria-label="Локальная игра, 2–4 игрока"></button>
   <button class="menu-hit mode-computer-hit" id="startComputer" aria-label="Против компьютера"></button>
   <button class="menu-hit mode-online-hit" id="startOnline" aria-label="Онлайн игра"></button>
   <button id="openRules" class="menu-hit rules-hit" aria-label="Правила"></button>
@@ -525,9 +528,9 @@ $('closeRules').addEventListener('click',closeRulesBook);$('rulesDone').addEvent
 $('introCount').addEventListener('change',e=>{$('count').value=e.target.value});
 $('introEnter').addEventListener('click',()=>{$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none'},950)});
 $('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
-$('startComputer').addEventListener('click',()=>{document.querySelectorAll('.menu-mode').forEach(x=>x.classList.remove('chosen'));$('startComputer').classList.add('chosen');$('modeComputer').click()});
-$('startFriends').addEventListener('click',()=>{document.querySelectorAll('.menu-mode').forEach(x=>x.classList.remove('chosen'));$('startFriends').classList.add('chosen');$('introCount').value='4';$('count').value='4';$('modeComputer').click()});
-$('startOnline').addEventListener('click',()=>{document.querySelectorAll('.menu-mode').forEach(x=>x.classList.remove('chosen'));$('startOnline').classList.add('chosen');showModal('Онлайн с друзьями','Онлайн-режим пока подключается. Сейчас доступна игра против компьютера.',[{label:'Понятно',gold:true,run:()=>{}}])});
+$('startComputer').addEventListener('click',()=>{document.querySelectorAll('.menu-mode').forEach(x=>x.classList.remove('chosen'));$('modeComputer').click()});
+$('startFriends').addEventListener('click',()=>{document.querySelectorAll('.menu-mode').forEach(x=>x.classList.remove('chosen'));$('introCount').value='4';$('count').value='4';$('modeComputer').click()});
+$('startOnline').addEventListener('click',()=>{document.querySelectorAll('.menu-mode').forEach(x=>x.classList.remove('chosen'));showModal('Онлайн с друзьями','Онлайн-режим пока подключается. Сейчас доступна игра против компьютера.',[{label:'Понятно',gold:true,run:()=>{}}])});
 $('menuSettings').addEventListener('click',()=>{$('openSettings').click()});
 $('introMute').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});$('soundToggle').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});setSoundButton();
 // Try background playback on launch; mobile browsers may require the first screen tap.
