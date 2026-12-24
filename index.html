@@ -1260,6 +1260,68 @@ body.game-active #history{display:none!important}
  body.game-active #handPanel{padding-top:5px!important}
 }
 
+
+/* KABU table room: structural layout based on the supplied VIP reference */
+#tableRoom{display:contents}
+@media(max-width:900px){
+ body.game-active{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;background:#160d08!important}
+ body.game-active header{display:none!important}
+ body.game-active main{display:block!important;position:relative!important;width:100%!important;height:100dvh!important;min-height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:
+ linear-gradient(180deg,#24150d 0%,#392317 16%,#160d08 100%)!important}
+ body.game-active main>section.panel:first-child{display:none!important}
+ body.game-active #tableRoom{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+ body.game-active #scorePanel{position:absolute!important;inset:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+ body.game-active #scorePanel>.row{position:absolute!important;z-index:20!important;top:12px!important;left:50%!important;transform:translateX(-50%)!important;width:max-content!important;max-width:70%!important;padding:7px 18px!important;border:3px ridge #d4ad69!important;border-radius:8px!important;background:linear-gradient(#513822,#21140c)!important;box-shadow:0 4px 10px #000b!important}
+ body.game-active #openScore{background:none!important;border:0!important;padding:0!important;color:#f5d99a!important;font:900 11px Georgia,serif!important}
+ body.game-active #round{color:#f0d18b!important;font:800 9px Georgia,serif!important}
+ body.game-active #players.table-seats{position:absolute!important;left:2%!important;top:21%!important;width:96%!important;height:62%!important;min-height:0!important;margin:0!important;border:14px solid #3b2114!important;outline:3px solid #c49a58!important;border-radius:50%/43%!important;background:radial-gradient(ellipse at center,#08704e 0%,#07553d 67%,#043b2d 100%)!important;box-shadow:inset 0 0 0 3px #e4bf78,inset 0 0 0 8px #57351f,inset 0 0 35px #001b13,0 0 0 6px #1a100b,0 10px 25px #000b!important}
+ body.game-active #players.table-seats:before{content:""!important;position:absolute!important;inset:10px!important;border:2px solid #d2aa68!important;border-radius:50%/43%!important;opacity:.75!important}
+ body.game-active #players .player{position:absolute!important;width:clamp(90px,25%,120px)!important;min-width:0!important;padding:5px 4px!important;border:2px ridge #d8b66f!important;border-radius:12px!important;background:linear-gradient(#493222,#1a100b)!important;box-shadow:0 4px 10px #000b!important;text-align:center!important;z-index:5!important}
+ body.game-active #players .player:nth-child(1){left:50%!important;top:91%!important}
+ body.game-active #players .player:nth-child(2){left:8%!important;top:43%!important}
+ body.game-active #players .player:nth-child(3){left:92%!important;top:43%!important}
+ body.game-active #players .player:nth-child(4){left:50%!important;top:7%!important}
+ body.game-active #players .player:nth-child(5){left:25%!important;top:8%!important}
+ body.game-active #players .player:nth-child(6){left:75%!important;top:8%!important}
+ body.game-active #players .player.active{border:3px solid #ffe3a0!important;box-shadow:0 0 0 3px #edc76b55,0 4px 12px #000b!important}
+ body.game-active #players .player-avatar{display:grid!important;place-items:center!important;width:48px!important;height:48px!important;margin:-27px auto 3px!important;border:3px solid #d8b46d!important;border-radius:50%!important;background:radial-gradient(circle at 35% 25%,#8a6949,#20140d 75%)!important;box-shadow:0 2px 8px #000!important;font-size:25px!important}
+ body.game-active #players .player b{display:block!important;color:#fff0cf!important;font:900 10px Georgia,serif!important}
+ body.game-active #players .player small{color:#f2d18b!important;font:800 9px Georgia,serif!important}
+ body.game-active #players .player-personality{display:none!important}
+ body.game-active #players .seat-cards{display:grid!important;grid-template-columns:repeat(2,13px)!important;grid-template-rows:repeat(2,18px)!important;justify-content:center!important;gap:2px!important;margin:3px auto 0!important}
+ body.game-active #players .seat-card{width:13px!important;height:18px!important;border:1px solid #e0bb73!important;border-radius:2px!important;background:repeating-linear-gradient(45deg,#987440 0 2px,#2d1e13 2px 4px)!important}
+ body.game-active #deckPanel{position:absolute!important;z-index:10!important;left:50%!important;top:48%!important;transform:translate(-50%,-50%)!important;width:66%!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+ body.game-active #deckPanel .table{display:flex!important;justify-content:center!important;gap:26px!important;padding:0!important}
+ body.game-active #deckPanel .pile{display:grid!important;justify-items:center!important;gap:3px!important}
+ body.game-active #deckPanel .pile .muted{color:#f2d392!important;font:900 8px Georgia,serif!important;text-shadow:0 2px 3px #000}
+ body.game-active #deckPanel .pile .card{width:48px!important;height:67px!important;border:3px ridge #d9b56e!important;border-radius:6px!important;box-shadow:0 4px 8px #000b!important}
+ body.game-active #deckPanel #msg{margin-top:5px!important;text-align:center!important;color:#fff0ca!important;font-size:9px!important;text-shadow:0 2px 3px #000}
+ body.game-active #handPanel{position:absolute!important;z-index:18!important;left:0!important;right:0!important;bottom:0!important;margin:0!important;padding:7px 10px max(10px,env(safe-area-inset-bottom))!important;border:0!important;border-top:5px ridge #c99e5b!important;border-radius:0!important;background:linear-gradient(#51341f,#25160d 28%,#120b07)!important;box-shadow:0 -6px 18px #000c!important}
+ body.game-active #handPanel>.row{display:flex!important;justify-content:space-between!important;margin:0 4px 3px!important}
+ body.game-active #handTitle{display:block!important;margin:0!important;color:#f3d393!important;font:900 10px Georgia,serif!important}
+ body.game-active #handScore{color:#f3d393!important;font-size:9px!important}
+ body.game-active #handPanel .hint{display:none!important}
+ body.game-active #hand{display:grid!important;grid-template-columns:repeat(4,42px)!important;grid-template-rows:58px!important;justify-content:center!important;gap:6px!important;min-height:0!important;padding:3px 0 6px!important}
+ body.game-active #hand .slot,body.game-active #hand .slot .card{width:42px!important;height:58px!important}
+ body.game-active #hand .slot .card{border:2px ridge #d8b56e!important;border-radius:5px!important;box-shadow:0 3px 7px #000b!important}
+ body.game-active #drawArea{margin:2px 0!important;padding:3px!important;gap:6px!important}
+ body.game-active #drawArea .draw-note{font-size:8px!important;color:#f1d495!important}
+ body.game-active #drawArea .card{width:34px!important;height:46px!important}
+ body.game-active #handPanel .btns{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin-top:4px!important}
+ body.game-active #handPanel .btns button{min-width:0!important;min-height:35px!important;padding:5px 2px!important;border:2px ridge #c59b5b!important;border-radius:8px!important;background:linear-gradient(#176047,#082b20)!important;color:#ffe6ac!important;font:900 9px Georgia,serif!important}
+ body.game-active #handPanel #kabu{background:linear-gradient(#ffe8a4,#b77c2e)!important;color:#28180a!important;font-size:12px!important}
+ body.game-active #handPanel #infiltrate{background:linear-gradient(#70402b,#30170e)!important}
+ body.game-active #handPanel #restart,body.game-active #handPanel #peek{display:none!important}
+ body.game-active #history{display:none!important}
+ body.game-active #gameBackMenu{z-index:40!important;top:8px!important;left:8px!important}
+}
+@media(max-width:390px) and (max-height:760px){
+ body.game-active #players.table-seats{top:19%!important;height:60%!important}
+ body.game-active #hand{grid-template-columns:repeat(4,37px)!important;grid-template-rows:51px!important}
+ body.game-active #hand .slot,body.game-active #hand .slot .card{width:37px!important;height:51px!important}
+ body.game-active #players .player{width:86px!important}
+ body.game-active #deckPanel .pile .card{width:42px!important;height:58px!important}
+}
 </style></head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
@@ -1302,10 +1364,9 @@ body.game-active #history{display:none!important}
 <div class="mode-row"><label class="muted" for="difficulty">Сложность компьютера</label><select id="difficulty"><option value="easy">Лёгкая</option><option value="normal" selected>Средняя</option><option value="hard">Сложная</option></select></div>
 <div class="mode-row"><div><h2 style="margin:0">Новая партия</h2><div class="muted">Выбери количество участников</div></div><div class="row"><label class="muted">Игроки</label><select id="count"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><button class="gold" id="new">Начать</button></div></div>
 </section>
-<section class="panel" id="scorePanel"><div class="row"><button class="gold score-open" id="openScore" type="button">📊 СЧЁТ · нажми, чтобы посмотреть</button><span class="muted" id="round">Раунд 1</span></div><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section>
-<section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="pile"><span class="muted">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
+<section id="tableRoom" aria-label="Игровой стол KABU"><section class="panel" id="scorePanel"><div class="row"><button class="gold score-open" id="openScore" type="button">📊 СЧЁТ · нажми, чтобы посмотреть</button><span class="muted" id="round">Раунд 1</span></div><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section><section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="pile"><span class="muted">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
 <section class="panel" id="handPanel"><div class="row"><h2 id="handTitle">Твои карты</h2><span class="muted" id="handScore">Очки: —</span></div><div class="hint" id="hint">Твой ход: возьми карту из колоды или открытого сброса. Новая карта из колоды видна только тебе. Затем выбери одну свою карту для замены или сбрось новую карту.</div><div class="hand" id="hand"></div><div class="draw-area" id="drawArea"><div class="draw-note">ТВОЯ ВЗЯТАЯ КАРТА — ВИДНА ТОЛЬКО ТЕБЕ</div><div class="card" id="drawnCard">—</div><button class="gold" id="discardDrawnBtn">Сбросить взятую карту</button></div><div class="btns"><button id="restart">Новая игра</button><button id="peek">Посмотреть нижние 2</button><button id="draw">Взять из колоды</button><button id="take">Взять сброс</button><button class="gold" id="kabu">Объявить KABU</button><button id="infiltrate">Вклиниться</button><button id="skipInfiltrate" disabled>Пропустить</button></div></section>
-<section class="panel guide-panel"><h2>Вклинивание — как это работает</h2><div class="rulebox"><b>Когда можно?</b><p>Сразу после сброса карты, пока она остаётся верхней картой открытого сброса.</p><b>Чем?</b><p>Только картой того же достоинства. Можно использовать свою карту или карту соперника.</p><b>Что происходит?</b><p>Своей картой: меняешь её на открытую карту сброса. Картой соперника: забираешь его подходящую карту и отдаёшь ему одну свою. Первым успевший получает преимущество; второй уже не может вклиниться в ту же карту.</p><b>Ошибка</b><p>Получаешь дополнительную закрытую штрафную карту. Она остаётся сверх основных четырёх и сбрасывается только успешным вклиниванием.</p></div></section><section class="panel guide-panel"><h2>Как работает тестовая версия</h2><div class="hint">Реализованы: колода 54 карты, 4 карты каждому, очки, просмотр своих/чужих карт, чёрный король с добровольным обменом, валет/дама с добровольным слепым обменом, ход из колоды или сброса, KABU и штраф +20. После сброса появляется отдельная кнопка «Вклиниться»: затем выбери игрока и конкретную карту. Совпадение по достоинству успешно; ошибка добавляет закрытую штрафную карту. Ходы ботов замедлены, чтобы успевать читать сообщения и выбирать действия. Онлайн подключим отдельным этапом.</div></section>
+</section><section class="panel guide-panel"><h2>Вклинивание — как это работает</h2><div class="rulebox"><b>Когда можно?</b><p>Сразу после сброса карты, пока она остаётся верхней картой открытого сброса.</p><b>Чем?</b><p>Только картой того же достоинства. Можно использовать свою карту или карту соперника.</p><b>Что происходит?</b><p>Своей картой: меняешь её на открытую карту сброса. Картой соперника: забираешь его подходящую карту и отдаёшь ему одну свою. Первым успевший получает преимущество; второй уже не может вклиниться в ту же карту.</p><b>Ошибка</b><p>Получаешь дополнительную закрытую штрафную карту. Она остаётся сверх основных четырёх и сбрасывается только успешным вклиниванием.</p></div></section><section class="panel guide-panel"><h2>Как работает тестовая версия</h2><div class="hint">Реализованы: колода 54 карты, 4 карты каждому, очки, просмотр своих/чужих карт, чёрный король с добровольным обменом, валет/дама с добровольным слепым обменом, ход из колоды или сброса, KABU и штраф +20. После сброса появляется отдельная кнопка «Вклиниться»: затем выбери игрока и конкретную карту. Совпадение по достоинству успешно; ошибка добавляет закрытую штрафную карту. Ходы ботов замедлены, чтобы успевать читать сообщения и выбирать действия. Онлайн подключим отдельным этапом.</div></section>
 </main>
 <div id="particleLayer"></div>
 <div id="socialDock"><button id="openChat" type="button">💬 Чат</button><button id="openSettings" type="button">⚙️ Эффекты</button></div>
