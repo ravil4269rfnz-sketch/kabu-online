@@ -895,6 +895,140 @@ body.game-active #drawArea{background:linear-gradient(145deg,#123b30,#0a211a)!im
 @media(min-width:701px){
  body.game-active main{max-width:760px!important}
 }
+
+
+/* KABU PREMIUM LIVE TABLE — final mobile scene override */
+body.game-active{
+  margin:0!important;width:100%!important;height:100dvh!important;min-height:100dvh!important;
+  overflow:hidden!important;color:#f8edcf!important;
+  background:radial-gradient(ellipse at 50% 42%,#3a2a1c 0%,#17110c 52%,#050403 100%)!important;
+}
+body.game-active main{
+  display:block!important;position:relative!important;width:100%!important;max-width:760px!important;
+  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  margin:0 auto!important;padding:43px 5px 5px!important;overflow:hidden!important;
+}
+body.game-active main>section:first-child{display:none!important}
+body.game-active #scorePanel{
+  position:relative!important;width:100%!important;height:calc(100dvh - 48px)!important;
+  min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+body.game-active #scorePanel>.row{
+  position:absolute!important;z-index:40!important;left:50%!important;top:0!important;
+  transform:translateX(-50%)!important;width:min(82%,330px)!important;height:30px!important;
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  padding:2px 8px!important;margin:0!important;border:1px solid #d9b66e!important;
+  border-radius:8px!important;background:linear-gradient(180deg,#49351f,#17100a)!important;
+  box-shadow:0 3px 10px #000a,inset 0 1px #fff4!important;
+}
+body.game-active #scorePanel .score-open{font:800 9px Georgia,serif!important;padding:3px 6px!important;min-height:22px!important;color:#f9e5b3!important;background:transparent!important;border:0!important}
+body.game-active #scorePanel #round{font:700 9px Georgia,serif!important;color:#f5d99d!important;white-space:nowrap!important}
+body.game-active #players.table-seats{
+  position:absolute!important;left:1%!important;right:1%!important;top:38px!important;bottom:205px!important;
+  width:98%!important;height:auto!important;min-height:0!important;margin:0!important;overflow:visible!important;
+  border:11px solid #4b2d19!important;outline:2px solid #d9b56a!important;
+  border-radius:49%/44%!important;
+  background:radial-gradient(ellipse at 50% 45%,#28775b 0%,#176047 48%,#0b382b 83%,#08271e 100%)!important;
+  box-shadow:inset 0 0 0 3px #d5ad63,inset 0 0 0 7px #6b4728,inset 0 0 38px #00170f,0 10px 24px #000d!important;
+}
+body.game-active #players.table-seats:before{
+  content:"KABU  ·  VIP TABLE"!important;position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;display:block!important;white-space:nowrap!important;
+  font:700 11px Georgia,serif!important;letter-spacing:.27em!important;color:#f8dfaa!important;opacity:.25!important;
+}
+body.game-active #players .player{
+  position:absolute!important;z-index:2!important;width:clamp(78px,25%,112px)!important;min-width:0!important;
+  padding:5px 3px 6px!important;transform:translate(-50%,-50%)!important;
+  border:1px solid #d7b66e!important;border-radius:11px!important;
+  background:linear-gradient(145deg,#493526 0%,#21170f 75%)!important;
+  box-shadow:0 5px 13px #000c,inset 0 1px #fff4!important;text-align:center!important;
+}
+body.game-active #players .player.active{
+  border:2px solid #ffe39a!important;background:linear-gradient(145deg,#70502c,#2a1b10)!important;
+  box-shadow:0 0 0 3px #e7c36a35,0 6px 17px #000e,inset 0 1px #fff7!important;
+}
+body.game-active #players .player-avatar{
+  display:grid!important;place-items:center!important;width:27px!important;height:27px!important;
+  margin:-16px auto 2px!important;border:2px solid #f0d18a!important;border-radius:50%!important;
+  background:radial-gradient(circle at 35% 25%,#80613c,#21170f 72%)!important;
+  box-shadow:0 2px 7px #000!important;font-size:15px!important;
+}
+body.game-active #players .player b{display:block!important;font:700 9px Georgia,serif!important;color:#fff2d2!important;white-space:nowrap!important}
+body.game-active #players .player small{display:block!important;font:700 8px system-ui!important;color:#f5d18a!important}
+body.game-active #players .seat-cards{
+  display:grid!important;grid-template-columns:repeat(2,17px)!important;grid-template-rows:repeat(2,23px)!important;
+  gap:2px!important;justify-content:center!important;margin:4px auto 0!important;
+}
+body.game-active #players .seat-card{
+  display:grid!important;place-items:center!important;width:17px!important;height:23px!important;
+  border:1px solid #f0d18a!important;border-radius:3px!important;
+  background:repeating-linear-gradient(135deg,#4c2d18 0 3px,#bd9652 3px 5px)!important;
+  box-shadow:inset 0 0 0 1px #fff3,0 1px 3px #0009!important;color:transparent!important;
+}
+body.game-active #deckPanel{
+  position:absolute!important;z-index:12!important;left:50%!important;top:48%!important;
+  transform:translate(-50%,-50%)!important;width:min(54%,215px)!important;margin:0!important;
+  padding:7px 8px!important;border:2px solid #d5b16a!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#49331f,#17110b)!important;
+  box-shadow:0 8px 20px #000c,inset 0 0 0 1px #fff3!important;
+}
+body.game-active #deckPanel:before{content:"КОЛОДА  И  СБРОС";display:block;text-align:center;margin:0 0 5px;color:#f6dca0;font:700 8px Georgia,serif;letter-spacing:.18em}
+body.game-active #deckPanel .table{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;padding:0!important}
+body.game-active #deckPanel .pile{display:flex!important;align-items:center!important;gap:3px!important}
+body.game-active #deckPanel .pile .muted{font:700 7px Georgia,serif!important;color:#f4dfb0!important;text-align:center!important}
+body.game-active #deckPanel .pile .card{width:clamp(39px,11vw,49px)!important;height:clamp(55px,15vw,69px)!important;border:2px solid #f0d18a!important;border-radius:6px!important}
+body.game-active #deckPanel .msg{display:none!important}
+body.game-active #handPanel{
+  position:absolute!important;z-index:25!important;left:2%!important;right:2%!important;bottom:2px!important;
+  width:96%!important;margin:0!important;padding:6px 7px 7px!important;
+  border:2px solid #cda85f!important;border-radius:14px!important;
+  background:linear-gradient(180deg,#342416f5,#100b07fa)!important;
+  box-shadow:0 7px 22px #000e,inset 0 1px #fff4!important;
+}
+body.game-active #handPanel>.row{display:flex!important;align-items:center!important;margin:0!important;padding:0 3px!important}
+body.game-active #handPanel #handTitle{font:700 9px Georgia,serif!important;color:#f7dda2!important;letter-spacing:.13em!important}
+body.game-active #handScore{font:700 8px system-ui!important;color:#f2d394!important}
+body.game-active #handPanel .hint{display:none!important}
+body.game-active #hand{
+  display:grid!important;grid-template-columns:repeat(2,58px)!important;grid-template-rows:repeat(2,78px)!important;
+  justify-content:center!important;align-items:center!important;gap:5px 9px!important;min-height:0!important;padding:5px 0!important;
+}
+body.game-active #hand .slot{width:100%!important;height:100%!important;min-width:0!important}
+body.game-active #hand .slot .card{
+  width:100%!important;height:100%!important;max-width:58px!important;border:2px solid #f0d18a!important;
+  border-radius:7px!important;box-shadow:0 4px 10px #000b,inset 0 1px #fff!important;
+}
+body.game-active #handPanel .btns{
+  display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important;margin-top:5px!important;
+}
+body.game-active #handPanel .btns button{
+  min-width:0!important;min-height:34px!important;padding:4px 2px!important;border:1px solid #d0ad67!important;
+  border-radius:7px!important;background:linear-gradient(145deg,#24553f,#0c2a20)!important;
+  color:#fff0c9!important;font:800 8px/1.1 Georgia,serif!important;white-space:normal!important;
+}
+body.game-active #handPanel #draw,body.game-active #handPanel #take{grid-column:span 3!important}
+body.game-active #handPanel #skipInfiltrate,body.game-active #handPanel #kabu,body.game-active #handPanel #infiltrate{grid-column:span 2!important}
+body.game-active #handPanel #kabu{background:linear-gradient(145deg,#ffe7a5,#c18b36)!important;color:#24180b!important;border-color:#ffe8ae!important}
+body.game-active #handPanel #restart,body.game-active #handPanel #peek{display:none!important}
+body.game-active #drawArea{padding:4px!important;margin:4px 0!important;gap:5px!important}
+body.game-active #drawArea .draw-note{font-size:7px!important}
+body.game-active #drawArea .card{width:39px!important;height:54px!important}
+body.game-active #gameBackMenu{position:fixed!important;z-index:100!important;top:5px!important;left:6px!important;min-height:29px!important;padding:5px 9px!important;font:800 9px Georgia,serif!important;border:1px solid #d8b66e!important;background:linear-gradient(145deg,#49351f,#17100a)!important;color:#f9e4b4!important}
+body.game-active #history{display:none!important}
+@media(max-width:390px){
+ body.game-active #players.table-seats{left:0!important;right:0!important;width:100%!important;bottom:205px!important}
+ body.game-active #players .player{width:clamp(72px,24%,91px)!important;padding:4px 2px 5px!important}
+ body.game-active #players .player-avatar{width:24px!important;height:24px!important}
+ body.game-active #hand{grid-template-columns:repeat(2,55px)!important;grid-template-rows:repeat(2,73px)!important}
+ body.game-active #hand .slot .card{max-width:55px!important}
+ body.game-active #handPanel .btns button{font-size:7px!important;min-height:32px!important}
+}
+@media(min-width:600px){
+ body.game-active #players .player{width:clamp(105px,20%,140px)!important}
+ body.game-active #hand{grid-template-columns:repeat(2,70px)!important;grid-template-rows:repeat(2,95px)!important}
+ body.game-active #hand .slot .card{max-width:70px!important}
+}
 </style></head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
