@@ -1204,7 +1204,7 @@ body.game-active #history{display:none!important}
   background:repeating-linear-gradient(45deg,#9b7944 0,#9b7944 2px,#302015 2px,#302015 4px)!important;
   box-shadow:0 2px 3px #0009!important;
  }
- body.game-active main>#deckPanel{
+ body.game-active #tableRoom>#deckPanel{
   position:absolute!important;z-index:8!important;left:50%!important;top:49%!important;transform:translate(-50%,-50%)!important;
   width:min(74%,330px)!important;margin:0!important;padding:8px 10px!important;
   border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
@@ -1214,7 +1214,7 @@ body.game-active #history{display:none!important}
  body.game-active #deckPanel .pile .muted:first-child{font:900 9px Georgia,serif!important;color:#f0d18f!important;text-shadow:0 2px 3px #000}
  body.game-active #deckPanel .pile .card{width:55px!important;height:76px!important;border:3px ridge #d6b16b!important;border-radius:7px!important;box-shadow:0 5px 9px #000b!important;font-size:20px!important}
  body.game-active #deckPanel #msg{margin-top:6px!important;text-align:center!important;color:#ffedc5!important;font-size:10px!important;text-shadow:0 2px 3px #000}
- body.game-active main>#handPanel{
+ body.game-active #tableRoom>#handPanel{
   position:absolute!important;z-index:15!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;
   margin:0!important;padding:9px 12px max(12px,env(safe-area-inset-bottom))!important;
   border:0!important;border-top:5px ridge #c69a55!important;border-radius:0!important;
@@ -1595,7 +1595,7 @@ function kabuAnimateInitialDeal(){
  };
  deal();
 }
-function start(){const board=$('scorePanel'),piles=$('deckPanel'),handPanel=$('handPanel');if(board&&piles&&piles.parentElement!==board)board.appendChild(piles);if(board&&handPanel&&handPanel.parentElement!==board)board.appendChild(handPanel);document.body.classList.add('game-active','dealing');gameResultSaved=false;closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;peeked=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Дилер раздаёт карты. После раздачи посмотри две нижние карты.';render();kabuAnimateInitialDeal();}
+function start(){document.body.classList.add('game-active','dealing');gameResultSaved=false;closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;peeked=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Дилер раздаёт карты. После раздачи посмотри две нижние карты.';render();kabuAnimateInitialDeal();}
 function render(){
  $('round').textContent='Раунд '+round;$('deckN').textContent=deck.length+' карт';
  let d=discard.length?discard[discard.length-1]:null;
