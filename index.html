@@ -581,6 +581,21 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
 @media(max-aspect-ratio: 9/16){
  #introSplash{background-size:100% 100%!important}
 }
+
+/* Mobile viewport fix: preserve the complete 9:16 menu artwork instead of stretching/cropping it. */
+#introSplash{
+ position:fixed!important;inset:0!important;width:100%!important;
+ height:100vh!important;height:100svh!important;height:100dvh!important;
+ min-height:0!important;overflow:hidden!important;background:#030604!important;
+}
+#introSplash .intro-content{
+ position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+ width:min(100vw,56.25dvh)!important;height:min(100dvh,177.7778vw)!important;
+ aspect-ratio:9/16!important;inset:auto!important;
+ transform:translate(-50%,-50%)!important;
+ background:#030604 url("./menu-art.webp") center/100% 100% no-repeat!important;
+ overflow:hidden!important;
+}
 </style></head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
