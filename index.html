@@ -517,7 +517,10 @@ $('closeRules').addEventListener('click',closeRulesBook);$('rulesDone').addEvent
 $('introCount').addEventListener('change',e=>{$('count').value=e.target.value});
 $('introEnter').addEventListener('click',()=>{$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none'},950)});
 $('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
-$('startComputer').addEventListener('click',()=>{$('startComputer').classList.add('chosen');$('modeComputer').click()});
+$('startComputer').addEventListener('click',()=>{document.querySelectorAll('.menu-mode').forEach(x=>x.classList.remove('chosen'));$('startComputer').classList.add('chosen');$('modeComputer').click()});
+$('startFriends').addEventListener('click',()=>{document.querySelectorAll('.menu-mode').forEach(x=>x.classList.remove('chosen'));$('startFriends').classList.add('chosen');$('introCount').value='4';$('count').value='4';$('modeComputer').click()});
+$('startOnline').addEventListener('click',()=>{document.querySelectorAll('.menu-mode').forEach(x=>x.classList.remove('chosen'));$('startOnline').classList.add('chosen');showModal('Онлайн с друзьями','Онлайн-режим пока подключается. Сейчас доступна игра против компьютера.',[{label:'Понятно',gold:true,run:()=>{}}])});
+$('menuSettings').addEventListener('click',()=>{$('openSettings').click()});
 $('introMute').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});$('soundToggle').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});setSoundButton();
 // Try background playback on launch; mobile browsers may require the first screen tap.
 window.addEventListener('load',()=>{startAmbientMusic()},{once:true});
