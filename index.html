@@ -403,18 +403,18 @@ body.game-active #hand .slot .card{width:100%!important;height:100%!important;ma
 /* Exact screenshot menu: portrait artwork with transparent, responsive hit areas */
 #introSplash{background:#080604!important;padding:0!important}
 #introSplash:before,#introSplash:after{display:none!important}
-.menu-art-stage{position:relative;width:min(100vw,56.29dvh);height:auto;max-height:100dvh;aspect-ratio:720/1279;flex:none;overflow:hidden}
+.menu-art-stage{position:relative;isolation:isolate;width:min(100vw,56.29dvh);height:auto;max-height:100dvh;aspect-ratio:720/1279;flex:none;overflow:hidden}
 .menu-art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none;user-select:none}
-.menu-hit{position:absolute;z-index:5;display:block!important;margin:0!important;padding:0!important;min-width:0!important;width:initial;height:initial;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important;opacity:.001;cursor:pointer;pointer-events:auto!important;appearance:none!important;-webkit-appearance:none!important;-webkit-tap-highlight-color:transparent}
+#introSplash .menu-art-stage>.menu-hit{position:absolute!important;z-index:9999!important;display:block!important;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important;opacity:.001;cursor:pointer;pointer-events:auto!important;touch-action:manipulation!important;appearance:none!important;-webkit-appearance:none!important;-webkit-tap-highlight-color:transparent}
+#introSplash .menu-art-stage>.play-hit{left:14%!important;top:53.1%!important;width:72%!important;height:9.1%!important}
+#introSplash .menu-art-stage>.mode-friends-hit{left:18.5%!important;top:67.2%!important;width:20%!important;height:8.2%!important}
+#introSplash .menu-art-stage>.mode-computer-hit{left:40%!important;top:67.2%!important;width:20%!important;height:8.2%!important}
+#introSplash .menu-art-stage>.mode-online-hit{left:61.5%!important;top:67.2%!important;width:20%!important;height:8.2%!important}
+#introSplash .menu-art-stage>.rules-hit{left:7%!important;top:78.3%!important;width:42%!important;height:7.1%!important}
+#introSplash .menu-art-stage>.stats-hit{left:51%!important;top:78.3%!important;width:42%!important;height:7.1%!important}
+#introSplash .menu-art-stage>.settings-hit{left:8%!important;top:86.6%!important;width:41%!important;height:6.7%!important}
+#introSplash .menu-art-stage>.music-hit{left:51%!important;top:86.6%!important;width:41%!important;height:6.7%!important}
 .menu-hit:focus-visible{opacity:.3;outline:2px solid #ffe08a!important;background:#ffe08a!important}
-.play-hit{left:14%;top:53.1%;width:72%;height:9.1%}
-.mode-friends-hit{left:18.5%;top:67.2%;width:20%;height:8.2%}
-.mode-computer-hit{left:40%;top:67.2%;width:20%;height:8.2%}
-.mode-online-hit{left:61.5%;top:67.2%;width:20%;height:8.2%}
-.rules-hit{left:7%;top:78.3%;width:42%;height:7.1%}
-.stats-hit{left:51%;top:78.3%;width:42%;height:7.1%}
-.settings-hit{left:8%;top:86.6%;width:41%;height:6.7%}
-.music-hit{left:51%;top:86.6%;width:41%;height:6.7%}
 @media(orientation:landscape){.menu-art-stage{width:min(100vw,56.29dvh);height:auto;aspect-ratio:720/1279}}
 </style></head>
 <body>
