@@ -406,6 +406,15 @@ body.game-active #hand .slot .card{width:100%!important;height:100%!important;ma
 .menu-art-stage{position:relative;isolation:isolate;width:min(100vw,56.29dvh);height:auto;max-height:100dvh;aspect-ratio:720/1279;flex:none;overflow:hidden}
 .menu-art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none;user-select:none}
 #introSplash .menu-art-stage>.menu-hit{position:absolute!important;z-index:9999!important;display:block!important;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important;opacity:.001;cursor:pointer;pointer-events:auto!important;touch-action:manipulation!important;appearance:none!important;-webkit-appearance:none!important;-webkit-tap-highlight-color:transparent}
+/* Persistent return button for setup and gameplay screens. */
+#gameBackMenu{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;left:10px!important;z-index:100010!important;
+ display:flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px!important;
+ border:1px solid #d9b56d!important;border-radius:9px!important;
+ background:linear-gradient(145deg,#243e55,#101e2d)!important;color:#f5d995!important;
+ font-size:11px!important;font-weight:800!important;letter-spacing:.4px;box-shadow:0 4px 16px #0008!important;
+}
+#introSplash:not(.dismiss)~#gameBackMenu{display:none!important}
 /* Larger touch targets aligned to the menu artwork; keep the artwork unchanged. */
 #introSplash .menu-art-stage>.play-hit{left:8%!important;top:50.5%!important;width:84%!important;height:13%!important}
 #introSplash .menu-art-stage>.mode-friends-hit{left:10%!important;top:64.5%!important;width:30%!important;height:14%!important}
@@ -455,6 +464,7 @@ body.game-active #hand .slot .card{width:100%!important;height:100%!important;ma
 </div><button id="rulesDone" class="gold rules-done">ПОНЯТНО, НАЧАТЬ ИГРУ</button></div></div>
 <button id="soundToggle" type="button">♫ Звук: вкл.</button>
 <header><div class="logo">KABU</div><div class="tag">KABU · v4.8</div><button id="backToStart" class="back-menu" type="button">← В меню</button></header>
+<button id="gameBackMenu" type="button" aria-label="Вернуться в главное меню">← В МЕНЮ</button>
 <main>
 <section class="panel">
 <h2>Режим игры</h2>
@@ -534,7 +544,17 @@ function closeRulesBook(){$('rulesBook').classList.remove('show');$('rulesBook')
 $('closeRules').addEventListener('click',closeRulesBook);$('rulesDone').addEventListener('click',closeRulesBook);
 $('introCount').addEventListener('change',e=>{$('count').value=e.target.value});
 $('introEnter').addEventListener('click',()=>{$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none'},950)});
-$('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
+$('gameBackMenu').addEventListener('click',()=>{
+ if(document.body.classList.contains('game-active') && players.length && !confirm('Вернуться в главное меню? Текущая партия будет прервана.')) return;
+ closeModal();
+ $('settingsPanel').classList.remove('show');
+ $('chatPanel').classList.remove('show');
+ document.body.classList.remove('game-active');
+ $('introSplash').style.display='flex';
+ $('introSplash').classList.remove('dismiss');
+ window.scrollTo({top:0,behavior:'instant'});
+ startAmbientMusic();
+});$('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
 $('startComputer').addEventListener('click',()=>{document.querySelectorAll('.menu-option,.mode-option').forEach(x=>x.classList.remove('selected','chosen'));$('modeComputer').classList.add('selected');$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';window.scrollTo({top:0,behavior:'smooth'});$('modeComputer').focus({preventScroll:true})},300)});
 $('startFriends').addEventListener('click', () => {
  showModal('Локальная игра · выбор игроков', 'Выбери количество участников от 2 до 6. Выбор сохранится в настройках партии.', [2,3,4,5,6].map(n => ({
