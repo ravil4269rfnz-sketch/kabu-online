@@ -582,6 +582,54 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
 }
 html,body{width:100%;min-height:100%;margin:0}
 body{overflow-x:hidden}
+
+/* FINAL MOBILE MENU FIX: one full-screen artwork, no competing 72dvh layout */
+html,body{width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;overflow:hidden!important}
+#introSplash{
+ position:fixed!important;inset:0!important;
+ width:100vw!important;height:100vh!important;min-height:100vh!important;max-height:none!important;
+ padding:0!important;margin:0!important;overflow:hidden!important;
+ display:block!important;z-index:99999!important;
+ background-color:#050805!important;
+ background-image:url("./menu-background.webp")!important;
+ background-position:center center!important;background-repeat:no-repeat!important;
+ background-size:100% 100%!important;
+}
+#introSplash .intro-content{
+ position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+ max-width:none!important;margin:0!important;padding:0!important;
+ display:block!important;overflow:hidden!important;
+ background:transparent!important;transform:none!important;
+}
+#introSplash .menu-hotspot{
+ position:absolute!important;display:block!important;
+ min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:transparent!important;opacity:1!important;
+ z-index:5!important;touch-action:manipulation!important;
+}
+#introSplash .play{left:13.5%!important;top:52.5%!important;width:73%!important;height:9.7%!important}
+#introSplash .mode{top:67.1%!important;height:8.9%!important;width:21.8%!important}
+#introSplash .mode-one{left:18%!important}
+#introSplash .mode-two{left:39.2%!important}
+#introSplash .mode-three{left:60.7%!important}
+#introSplash .rules{left:7%!important;top:78%!important;width:41%!important;height:7%!important}
+#introSplash .stats{left:51%!important;top:78%!important;width:42%!important;height:7%!important}
+#introSplash .settings{left:7%!important;top:86.2%!important;width:41%!important;height:7%!important}
+#introSplash .music{left:51%!important;top:86.2%!important;width:42%!important;height:7%!important}
+#introSplash .menu-hotspot:focus-visible{outline:3px solid #ffe39a!important;outline-offset:-3px!important;background:#ffe39a22!important}
+#introSplash .menu-hotspot:active{background:#ffe39a20!important}
+#introSplash [hidden]{display:none!important}
+@supports(height:100dvh){
+ html,body{height:100dvh!important}
+ #introSplash{height:100dvh!important;min-height:100dvh!important}
+ #introSplash .intro-content{height:100dvh!important}
+}
+@supports(height:100svh){
+ #introSplash{min-height:100svh!important}
+}
+
 </style></head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
@@ -589,7 +637,7 @@ body{overflow-x:hidden}
   <button id="introEnter" class="menu-hotspot play" aria-label="Играть"></button>
   <button id="startComputer" class="menu-hotspot mode start-format mode-one chosen" aria-label="2–4 игрока"></button>
   <button id="startFriends" class="menu-hotspot mode start-format mode-two" aria-label="Против компьютера"></button>
-  <button id="startOnline" class="menu-hotspot mode start-format mode-three" aria-label="Онлайн"></button>
+  <button id="startOnline" class="menu-hotspot mode start-format mode-three" aria-label="Играть с друзьями — онлайн"></button>
   <button id="openRules" class="menu-hotspot rules" aria-label="Правила"></button>
   <button id="openStatsMenu" class="menu-hotspot stats" aria-label="Статистика"></button>
   <button id="menuSettings" class="menu-hotspot settings" aria-label="Настройки"></button>
