@@ -1095,6 +1095,52 @@ body.game-active #players .player:nth-child(1) .seat-cards{display:none!importan
   grid-template-columns:repeat(2,18px)!important;grid-template-rows:repeat(2,25px)!important;
  }
 }
+
+/* KABU premium table prototype — visual layer only; game logic and main menu untouched */
+@media (max-width:700px){
+  body{background:radial-gradient(ellipse at 50% 34%,#174d3d 0,#08251f 58%,#090f16 100%);padding-bottom:18px}
+  header{background:linear-gradient(180deg,#17100c,#2b1b11);border-bottom:2px solid #a77b3d;padding:9px 13px}
+  header .logo{color:#e9c477;text-shadow:0 2px 5px #000;letter-spacing:4px}
+  main{width:100%;max-width:520px;padding:8px;gap:9px}
+  main>.panel{background:linear-gradient(145deg,#182a27ee,#0c1918f2);border:1px solid #b78b4c;border-radius:16px;box-shadow:0 5px 16px #0009}
+  #scorePanel{position:relative;min-height:440px;padding:10px 8px 8px;overflow:hidden;background:
+    radial-gradient(ellipse at center,#176047 0,#0d4937 57%,#082d24 78%,#3b2416 79%,#160f0c 100%)!important;
+    border:7px solid #5d3b23;border-radius:48% / 15%;box-shadow:inset 0 0 0 3px #c39a55,inset 0 0 35px #000b,0 8px 20px #000b}
+  #scorePanel:before{content:"VIP CLUB  •  KABU";position:absolute;top:9px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#f0d18d;font-weight:900;letter-spacing:2px;font-size:12px;text-shadow:0 2px 4px #000}
+  #scorePanel>.row{position:relative;z-index:5;justify-content:space-between;margin:24px 4px 0}
+  #openScore{font-size:10px;padding:6px 9px;background:linear-gradient(#72502b,#24190f);border:1px solid #d3ad67;color:#ffe2a1;border-radius:20px}
+  #round{color:#f2d59a}
+  #players.table-seats{position:absolute;left:0;right:0;top:42px;bottom:0;height:auto;display:block!important;margin:0;padding:0}
+  #players .player{position:absolute!important;transform:translate(-50%,-50%);display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-width:82px;width:29%;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:center;overflow:visible;z-index:2}
+  #players .player.active{filter:drop-shadow(0 0 7px #f3cf72)}
+  #players .player-avatar{position:relative!important;left:auto!important;top:auto!important;z-index:4;width:58px;height:58px;border:3px solid #e2bd70;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#8b6745,#21140e 72%);box-shadow:0 3px 10px #000b,inset 0 0 0 2px #563a20;font-size:27px;line-height:1;margin:0 auto 2px}
+  #players .player b{position:relative;z-index:3;display:block;width:100%;padding:4px 3px;background:linear-gradient(100deg,#21170f,#54402a,#21170f);border:1px solid #c6a15e;border-radius:7px;color:#fff1d1;font-size:10px;line-height:1.15;white-space:nowrap;box-shadow:0 3px 5px #0008}
+  #players .player small,#players .player-personality{position:relative;z-index:3;color:#f7d58b;font-size:9px;line-height:1.2;text-shadow:0 1px 3px #000}
+  #players .seat-cards{position:relative;z-index:1;display:grid!important;grid-template-columns:repeat(2,24px);grid-template-rows:repeat(2,34px);gap:3px;margin:4px auto 0;padding:0}
+  #players .seat-card{width:24px;height:34px;border-radius:4px;border:1px solid #d8b36d;background:repeating-linear-gradient(45deg,#4b351d,#4b351d 3px,#8c6b35 3px,#8c6b35 6px);box-shadow:0 2px 4px #0009;color:transparent}
+  #players .seat-card.target{outline:2px solid #6fe5d6}
+  #history{position:absolute;left:8px;right:8px;bottom:5px;z-index:6;max-height:42px;overflow:auto;font-size:9px;color:#f3e0b8;background:#071b16aa;border-radius:7px;padding:3px 6px}
+  #deckPanel{padding:12px 9px;background:linear-gradient(135deg,#26180f,#51351d 48%,#20140e)!important;border:2px solid #b18a4d!important}
+  #deckPanel .table{gap:18px;padding:2px 0}
+  #deckPanel .pile{color:#f1d69b}
+  #deckPanel .pile>.muted{color:#e7c98e;font-size:9px;font-weight:800;letter-spacing:1px}
+  #deckPanel .card{width:58px;height:78px;border:2px solid #d8b66e;border-radius:7px;background:linear-gradient(145deg,#fffdf1,#d7c8a8);box-shadow:0 5px 9px #000a}
+  #deckPanel .card.back{background:repeating-linear-gradient(45deg,#49351e,#49351e 4px,#9a7841 4px,#9a7841 7px);color:#f5d58e}
+  #msg{margin-top:8px;border:1px solid #9e7945;background:#10251ddd;color:#f7e2b5;border-radius:9px;padding:8px;font-size:11px}
+  #handPanel{padding:12px 10px;background:linear-gradient(145deg,#21170f,#4a301b 45%,#1c130d)!important;border:2px solid #b18a4d!important}
+  #handPanel h2{color:#f3d99e;font-size:14px}
+  #handPanel .hint{font-size:10px;color:#e6d2ad;line-height:1.35}
+  #hand{grid-template-columns:repeat(2,68px);grid-template-rows:repeat(2,90px);gap:7px 13px;min-height:188px;padding:8px 0}
+  #hand .card{width:68px;height:90px;border:2px solid #e0c17e;border-radius:6px;background:linear-gradient(145deg,#fffdf4,#d7c9ad);box-shadow:0 4px 8px #000a}
+  #hand .card.back{background:repeating-linear-gradient(45deg,#49351e,#49351e 4px,#94713d 4px,#94713d 7px)}
+  #handPanel .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #handPanel button{min-height:42px;padding:8px 5px;border-radius:9px;border:1px solid #c29a59;background:linear-gradient(#57402a,#24180f);color:#f6e1b5;font-size:11px;font-weight:800;box-shadow:0 3px 5px #0008}
+  #handPanel button.gold,#handPanel #kabu{background:linear-gradient(#f3d78c,#a9782e);color:#29190a;border:2px solid #ffe5a2;font-size:13px}
+  #handPanel #infiltrate{background:linear-gradient(#8d3e28,#3b1711);color:#ffe0bd}
+  #socialDock{bottom:8px;right:8px}
+  #socialDock button{background:#2a1c12;border:1px solid #c59d5b;color:#f4d99f}
+  .guide-panel{font-size:11px}
+}
 </style></head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
