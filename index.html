@@ -419,6 +419,10 @@ body.game-active #hand .slot .card{width:100%!important;height:100%!important;ma
 #introSplash .menu-art-stage>.menu-hit:focus{outline:none!important}
 #introSplash .menu-art-stage>.menu-hit:focus-visible{opacity:.22;outline:2px solid #ffe08a!important;background:rgba(255,218,130,.18)!important}
 @media(orientation:landscape){.menu-art-stage{width:min(100vw,56.29dvh);height:auto;aspect-ratio:720/1279}}
+
+/* Neutralize the baked-in glow on the 2–4 players artwork button so all three mode buttons look equal. */
+#introSplash .menu-art-stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url("menu-screen.jpg") center/100% 100% no-repeat;clip-path:inset(67.2% 61.5% 24.6% 18.5%);filter:brightness(.68) saturate(.72)}
+#introSplash .menu-art-stage>.menu-hit{z-index:9999!important}
 </style></head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
@@ -528,9 +532,9 @@ $('closeRules').addEventListener('click',closeRulesBook);$('rulesDone').addEvent
 $('introCount').addEventListener('change',e=>{$('count').value=e.target.value});
 $('introEnter').addEventListener('click',()=>{$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none'},950)});
 $('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
-$('startComputer').addEventListener('click',()=>{document.querySelectorAll('.menu-mode').forEach(x=>x.classList.remove('chosen'));$('modeComputer').click()});
-$('startFriends').addEventListener('click',()=>{document.querySelectorAll('.menu-mode').forEach(x=>x.classList.remove('chosen'));$('introCount').value='4';$('count').value='4';$('modeComputer').click()});
-$('startOnline').addEventListener('click',()=>{document.querySelectorAll('.menu-mode').forEach(x=>x.classList.remove('chosen'));showModal('Онлайн с друзьями','Онлайн-режим пока подключается. Сейчас доступна игра против компьютера.',[{label:'Понятно',gold:true,run:()=>{}}])});
+$('startComputer').addEventListener('click',()=>{document.querySelectorAll('.menu-option,.mode-option').forEach(x=>x.classList.remove('selected','chosen'));$('modeComputer').classList.add('selected');$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';window.scrollTo({top:0,behavior:'smooth'});$('modeComputer').focus({preventScroll:true})},300)});
+$('startFriends').addEventListener('click',()=>{showModal('Локальная игра · выбор игроков','Выбери количество участников. Сам режим игры на одном устройстве ещё требует отдельной реализации.',[2,3,4].map(n=>({label:n+' игрока',gold:n===2,run:()=>{$('introCount').value=String(n);$('count').value=String(n);closeModal();showModal('Выбрано: '+n+' игрока','Количество сохранено. Локальный режим пока не подключён — партия не будет запускаться как игра с несколькими людьми.',[{label:'Понятно',gold:true,run:()=>{}}])}}))});
+$('startOnline').addEventListener('click',()=>showModal('Онлайн с друзьями','Онлайн-режим ещё подключается. Комнаты и приглашения пока недоступны.',[{label:'Понятно',gold:true,run:()=>{}}]));
 $('menuSettings').addEventListener('click',()=>{$('openSettings').click()});
 $('introMute').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});$('soundToggle').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});setSoundButton();
 // Try background playback on launch; mobile browsers may require the first screen tap.
