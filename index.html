@@ -551,15 +551,15 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
 #introSplash .intro-content{position:relative!important;width:100vw!important;height:100dvh!important;max-height:none!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important;display:block!important}
 #introSplash .menu-hotspot{position:absolute!important;display:block!important;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;opacity:1!important;cursor:pointer!important;z-index:3!important;touch-action:manipulation}
 #introSplash .menu-hotspot:focus-visible{outline:2px solid #ffe09a!important;outline-offset:2px!important;border-radius:16px!important;background:#ffe09a18!important}
-#introSplash .play{left:13.5%;top:52.5%;width:73%;height:9.7%}
-#introSplash .mode{top:67.1%;height:8.9%;width:21.8%}
-#introSplash .mode-one{left:18.0%}
-#introSplash .mode-two{left:39.2%}
-#introSplash .mode-three{left:60.7%}
-#introSplash .rules{left:7.0%;top:78.0%;width:41%;height:7.0%}
-#introSplash .stats{left:51.0%;top:78.0%;width:42%;height:7.0%}
-#introSplash .settings{left:7.0%;top:86.2%;width:41%;height:7.0%}
-#introSplash .music{left:51.0%;top:86.2%;width:42%;height:7.0%}
+#introSplash .play{display:none!important}
+#introSplash .mode{left:14%;width:72%;height:8.1%}
+#introSplash .mode-one{top:53.4%}
+#introSplash .mode-two{top:62.9%}
+#introSplash .mode-three{top:72.1%}
+#introSplash .rules{left:12%;top:82.0%;width:36%;height:6.1%}
+#introSplash .stats{left:51%;top:82.0%;width:37%;height:6.1%}
+#introSplash .settings{left:2%;top:89.1%;width:13%;height:6.8%}
+#introSplash .music{left:84%;top:89.1%;width:13%;height:6.8%}
 #introSplash .menu-hotspot:active{filter:brightness(1.15)}
 #introSplash [hidden]{display:none!important}
 </style></head>
@@ -668,12 +668,13 @@ $('openRules').addEventListener('click',()=>{$('rulesBook').classList.add('show'
 function closeRulesBook(){$('rulesBook').classList.remove('show');$('rulesBook').setAttribute('aria-hidden','true')}
 $('closeRules').addEventListener('click',closeRulesBook);$('rulesDone').addEventListener('click',closeRulesBook);
 $('introCount').addEventListener('change',e=>{$('count').value=e.target.value});
-$('introEnter').addEventListener('click',()=>{if($('startOnline').classList.contains('chosen')){location.href='online.html';return;}$('count').value=$('introCount').value;startAmbientMusic();start();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none'},950)});
+function launchMenuGame(count){$('introCount').value=String(count);$('count').value=String(count);startAmbientMusic();start();$('introSplash').classList.add('dismiss');setTimeout(()=>$('introSplash').style.display='none',950)}
+$('introEnter').addEventListener('click',()=>launchMenuGame($('introCount').value));
 $('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
 function chooseStartFormat(id){document.querySelectorAll('#introSplash .start-format').forEach(b=>b.classList.remove('chosen'));$(id).classList.add('chosen')}
-$('startComputer').addEventListener('click',()=>{chooseStartFormat('startComputer');$('introCount').value='4';$('count').value='4'});
-$('startOnline').addEventListener('click',()=>{chooseStartFormat('startOnline')});
-$('startFriends').addEventListener('click',()=>{chooseStartFormat('startFriends');$('introCount').value='2';$('count').value='2'});
+$('startComputer').addEventListener('click',()=>{chooseStartFormat('startComputer');launchMenuGame(4)});
+$('startFriends').addEventListener('click',()=>{chooseStartFormat('startFriends');launchMenuGame(2)});
+$('startOnline').addEventListener('click',()=>{location.href='online.html'});
 $('startQuickOnline').addEventListener('click',()=>{chooseStartFormat('startQuickOnline');location.href='online.html'});
 $('menuSettings').addEventListener('click',()=>{showModal('Настройки','Настройки звука доступны во время игры.',[{label:'Закрыть',run:()=>{}}])});
 $('introMute').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});$('soundToggle').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});setSoundButton();
