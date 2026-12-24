@@ -545,19 +545,39 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
 #introSplash .menu-grid button{margin:0;min-height:42px;color:#ffe3a1;background:linear-gradient(#17472b,#061e12);border:2px double #d9b35e;border-radius:22px;font: bold 16px Georgia,serif}
 #introSplash .menu-credit{text-align:center;color:#e6c783;font:14px Georgia,serif}
 #introSplash [hidden]{display:none!important}
+
+/* Exact KABU menu artwork with transparent hit areas aligned to the printed buttons */
+#introSplash{position:fixed!important;inset:0!important;display:flex!important;align-items:stretch!important;justify-content:stretch!important;padding:0!important;overflow:hidden!important;background:#050604 url("./menu-art.webp") center center/100% 100% no-repeat!important;z-index:9999}
+#introSplash .intro-content{position:relative!important;width:100vw!important;height:100dvh!important;max-height:none!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important;display:block!important}
+#introSplash .menu-hotspot{position:absolute!important;display:block!important;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;opacity:1!important;cursor:pointer!important;z-index:3!important;touch-action:manipulation}
+#introSplash .menu-hotspot:focus-visible{outline:2px solid #ffe09a!important;outline-offset:2px!important;border-radius:16px!important;background:#ffe09a18!important}
+#introSplash .play{left:13.5%;top:52.5%;width:73%;height:9.7%}
+#introSplash .mode{top:67.1%;height:8.9%;width:21.8%}
+#introSplash .mode-one{left:18.0%}
+#introSplash .mode-two{left:39.2%}
+#introSplash .mode-three{left:60.7%}
+#introSplash .rules{left:7.0%;top:78.0%;width:41%;height:7.0%}
+#introSplash .stats{left:51.0%;top:78.0%;width:42%;height:7.0%}
+#introSplash .settings{left:7.0%;top:86.2%;width:41%;height:7.0%}
+#introSplash .music{left:51.0%;top:86.2%;width:42%;height:7.0%}
+#introSplash .menu-hotspot:active{filter:brightness(1.15)}
+#introSplash [hidden]{display:none!important}
 </style></head>
 <body>
-<div id="introSplash" aria-label="Главное меню KABU"><div class="intro-content">
-<div class="intro-title">♛ KABU</div><div class="intro-sub">ЗАПОМИНАЙ. РИСКУЙ. ВЫИГРЫВАЙ.</div>
-<button id="introEnter">▶ Играть</button>
-<div class="start-menu"><h3>Режим игры</h3><div class="start-formats">
-<button class="start-format chosen" id="startComputer"><b>👥 2–4 игрока</b></button>
-<button class="start-format" id="startFriends"><b>🖥 Против компьютера</b></button>
-<button class="start-format" id="startOnline"><b>🌐 Онлайн</b></button>
-</div><div class="intro-player-select"><label for="introCount">Количество игроков</label><select id="introCount"><option value="2">2 игрока</option><option value="3" selected>3 игрока</option><option value="4">4 игрока</option></select></div></div>
-<div class="menu-grid"><button id="openRules" class="rules-launch">📖 Правила</button><button id="openStatsMenu" class="rules-launch">▥ Статистика</button><button id="menuSettings" class="rules-launch">⚙ Настройки</button><button id="introMute">♫ Музыка: Вкл</button></div>
-<button id="startQuickOnline" hidden></button><button id="openAchievements" hidden></button><div class="menu-credit">Developed by Ravil &amp; Katya</div></div></div>
-<div id="kabuFx" aria-live="polite"></div><div id="rulesBook" class="rules-book" aria-hidden="true"><div class="rules-sheet"><div class="rules-top"><div><div class="rules-eyebrow">KABU · ПАМЯТКА ИГРОКА</div><h2>Правила игры</h2></div><button id="closeRules" class="rules-close" aria-label="Закрыть">✕</button></div><div class="rules-content">
+<div id="introSplash" aria-label="Главное меню KABU">
+ <div class="intro-content">
+  <button id="introEnter" class="menu-hotspot play" aria-label="Играть"></button>
+  <button id="startComputer" class="menu-hotspot mode mode-one" aria-label="2–4 игрока"></button>
+  <button id="startFriends" class="menu-hotspot mode mode-two" aria-label="Против компьютера"></button>
+  <button id="startOnline" class="menu-hotspot mode mode-three" aria-label="Онлайн"></button>
+  <button id="openRules" class="menu-hotspot rules" aria-label="Правила"></button>
+  <button id="openStatsMenu" class="menu-hotspot stats" aria-label="Статистика"></button>
+  <button id="menuSettings" class="menu-hotspot settings" aria-label="Настройки"></button>
+  <button id="introMute" class="menu-hotspot music" aria-label="Включить или выключить музыку"></button>
+  <select id="introCount" hidden><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option></select>
+  <button id="startQuickOnline" hidden></button><button id="openAchievements" hidden></button>
+ </div>
+</div><div id="kabuFx" aria-live="polite"></div><div id="rulesBook" class="rules-book" aria-hidden="true"><div class="rules-sheet"><div class="rules-top"><div><div class="rules-eyebrow">KABU · ПАМЯТКА ИГРОКА</div><h2>Правила игры</h2></div><button id="closeRules" class="rules-close" aria-label="Закрыть">✕</button></div><div class="rules-content">
 <section><h3>1. Цель игры</h3><p>Набрать за несколько раундов как можно меньше очков. Побеждает тот, кто не довёл свой общий счёт до 100. Если общий счёт игрока стал 100 или больше — он проигрывает партию.</p></section>
 <section><h3>2. Подготовка и запоминание</h3><p>Используется колода из 54 карт: 52 обычные карты и 2 джокера. Каждому игроку раздают по четыре карты рубашкой вверх и раскладывают их квадратом 2×2. В начале разрешено посмотреть <b>только две нижние карты</b> своей раскладки. Постарайся запомнить их — затем все четыре карты лежат закрытыми. Смотреть свои карты можно только тогда, когда это разрешает специальная карта.</p></section>
 <section><h3>3. Что делать в свой ход</h3><ol><li>Возьми верхнюю карту из закрытой колоды <i>или</i> верхнюю карту открытого сброса.</li><li>Если взял из колоды — можешь заменить одну из своих четырёх карт или сбросить взятую карту, не меняя расклад.</li><li>Если взял из открытого сброса — обязательно замени ею одну свою карту. Просто забрать её и сбросить нельзя.</li><li>Карта, которую ты положил в открытый сброс, может активировать специальное действие. Выполни его, затем наступает следующий ход (с учётом возможности вклинивания).</li></ol></section>
@@ -651,9 +671,9 @@ $('introCount').addEventListener('change',e=>{$('count').value=e.target.value});
 $('introEnter').addEventListener('click',()=>{if($('startOnline').classList.contains('chosen')){location.href='online.html';return;}$('count').value=$('introCount').value;startAmbientMusic();start();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none'},950)});
 $('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
 function chooseStartFormat(id){document.querySelectorAll('#introSplash .start-format').forEach(b=>b.classList.remove('chosen'));$(id).classList.add('chosen')}
-$('startComputer').addEventListener('click',()=>{chooseStartFormat('startComputer');$('modeComputer').click()});
+$('startComputer').addEventListener('click',()=>{chooseStartFormat('startComputer');$('introCount').value='4';$('count').value='4'});
 $('startOnline').addEventListener('click',()=>{chooseStartFormat('startOnline')});
-$('startFriends').addEventListener('click',()=>{chooseStartFormat('startFriends');$('modeComputer').click()});
+$('startFriends').addEventListener('click',()=>{chooseStartFormat('startFriends');$('introCount').value='2';$('count').value='2'});
 $('startQuickOnline').addEventListener('click',()=>{chooseStartFormat('startQuickOnline');location.href='online.html'});
 $('menuSettings').addEventListener('click',()=>{showModal('Настройки','Настройки звука доступны во время игры.',[{label:'Закрыть',run:()=>{}}])});
 $('introMute').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});$('soundToggle').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});setSoundButton();
