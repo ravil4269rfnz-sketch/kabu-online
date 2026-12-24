@@ -534,29 +534,29 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
 /* Visible action controls on the game table */
 #handPanel .btns #draw,#handPanel .btns #take,#handPanel .btns #infiltrate,#handPanel .btns #skipInfiltrate{min-height:44px;border:1px solid #d8b56d;background:linear-gradient(145deg,#164d38,#09251b);color:#ffe4a4}
 #handPanel .btns button:disabled{opacity:.42}
+#introSplash .intro-content{width:min(96vw,560px);display:flex;flex-direction:column;justify-content:flex-end;min-height:100dvh;max-height:100dvh;padding:18px 14px 12px;background:transparent;gap:8px}
+#introSplash .intro-title{font-family:Georgia,serif;font-size:clamp(48px,14vw,90px);margin:auto 0 0;text-align:center}
+#introSplash .intro-sub{font-family:Georgia,serif;text-align:center;font-weight:bold;margin:0 0 8px}
+#introSplash #introEnter{width:100%;min-height:58px;border-radius:28px;color:#ffe5a4;background:linear-gradient(#19582e,#052416);border:3px double #edc46b;font: bold 30px Georgia,serif;letter-spacing:0}
+#introSplash .start-menu{margin:0;padding:8px;background:#071b13ed;border:2px solid #b68a41;border-radius:16px}
+#introSplash .start-formats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#introSplash .start-format{min-height:56px;padding:5px;color:#ffe3a1;font-size:12px}
+#introSplash .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#introSplash .menu-grid button{margin:0;min-height:42px;color:#ffe3a1;background:linear-gradient(#17472b,#061e12);border:2px double #d9b35e;border-radius:22px;font: bold 16px Georgia,serif}
+#introSplash .menu-credit{text-align:center;color:#e6c783;font:14px Georgia,serif}
+#introSplash [hidden]{display:none!important}
 </style></head>
 <body>
-<div id="introSplash" aria-label="Заставка KABU"><div class="intro-content"><div class="intro-kicker">THE CARD GAME</div><div class="intro-title">KABU</div><div class="intro-line"></div><div class="intro-sub">ЗАПОМИНАЙ. РИСКУЙ. ВЫИГРЫВАЙ.</div>
-<div class="start-menu">
-<h3>ВЫБЕРИ ФОРМАТ ИГРЫ</h3>
-<div class="start-formats">
-<button class="start-format chosen" id="startComputer"><b>🤖 Офлайн: с компьютером</b><span>Доступно сейчас · 2–6 игроков</span></button>
-<button class="start-format" id="startFriends"><b>👥 С друзьями</b><span>Открыть игровую комнату</span></button>
-<button class="start-format" id="startOnline"><b>🌐 Онлайн с друзьями</b><span>Создать комнату или подключиться по коду</span></button>
-<button class="start-format" id="startQuickOnline"><b>⚡ Быстрая онлайн</b><span>Перейти к онлайн-игре</span></button>
-</div>
-<div class="intro-player-select"><label for="introCount">КОЛИЧЕСТВО ИГРОКОВ</label><select id="introCount" aria-label="Количество игроков"><option value="2">2 игрока</option><option value="3" selected>3 игрока</option><option value="4">4 игрока</option><option value="5">5 игроков</option><option value="6">6 игроков</option></select><span>Ты + от 1 до 5 компьютерных соперников</span></div>
-<h3>КАК ИГРАТЬ В KABU</h3>
-<div class="start-rules"><b>Цель:</b> набрать как можно меньше очков. В начале запомни две нижние карты из четырёх.<ul>
-<li>В свой ход возьми карту из колоды или открытого сброса и замени одну свою карту. Взятую из колоды можно также сбросить.</li>
-<li><b>7–8</b> — посмотри свою карту; <b>9–10</b> — карту соперника; <b>чёрный король</b> — посмотри и реши, менять ли; <b>валет/дама</b> — слепой обмен.</li>
-<li><b>Вклинивание:</b> после сброса можно сыграть картой того же достоинства. Ошибка даёт штрафную карту.</li>
-<li>Объяви <b>KABU</b>, когда считаешь, что у тебя 5 очков или меньше. Если больше — получишь +20.</li>
-<li>При 100 и более очках игрок проигрывает; ровно 99 сбрасывается до 0.</li></ul><b>Очки:</b> туз = 1, числа = номинал, красный король = 0, валет/дама/чёрный король = 10, джокер = −1.</div>
-</div>
-<button id="openRules" class="rules-launch">📖 ПОДРОБНЫЕ ПРАВИЛА</button><button id="openStatsMenu" class="rules-launch">🏆 МОЯ СТАТИСТИКА</button><button id="openAchievements" class="rules-launch">🎖️ ЗАЛ ДОСТИЖЕНИЙ</button><button id="introEnter">ПЕРЕЙТИ К ИГРЕ</button><button id="introMute">♫ Музыка: включена</button>
-<div class="kabu-credits"><div class="credits-rule"></div><div class="credits-eyebrow">ЗА КАЖДОЙ ИГРОЙ СТОИТ СВОЯ ИСТОРИЯ</div><h3>ЛЕГЕНДА РАЗРАБОТКИ</h3><div class="credits-names"><span>РАВИЛЬ</span><i>✦</i><span>КАТЯ</span></div><p>KABU — игра, созданная вместе.<br>Идея, азарт и внимание к каждой детали.</p><div class="credits-mark">KABU <small>· MADE WITH HEART</small></div></div>
-</div></div>
+<div id="introSplash" aria-label="Главное меню KABU"><div class="intro-content">
+<div class="intro-title">♛ KABU</div><div class="intro-sub">ЗАПОМИНАЙ. РИСКУЙ. ВЫИГРЫВАЙ.</div>
+<button id="introEnter">▶ Играть</button>
+<div class="start-menu"><h3>Режим игры</h3><div class="start-formats">
+<button class="start-format chosen" id="startComputer"><b>👥 2–4 игрока</b></button>
+<button class="start-format" id="startFriends"><b>🖥 Против компьютера</b></button>
+<button class="start-format" id="startOnline"><b>🌐 Онлайн</b></button>
+</div><div class="intro-player-select"><label for="introCount">Количество игроков</label><select id="introCount"><option value="2">2 игрока</option><option value="3" selected>3 игрока</option><option value="4">4 игрока</option></select></div></div>
+<div class="menu-grid"><button id="openRules" class="rules-launch">📖 Правила</button><button id="openStatsMenu" class="rules-launch">▥ Статистика</button><button id="menuSettings" class="rules-launch">⚙ Настройки</button><button id="introMute">♫ Музыка: Вкл</button></div>
+<button id="startQuickOnline" hidden></button><button id="openAchievements" hidden></button><div class="menu-credit">Developed by Ravil &amp; Katya</div></div></div>
 <div id="kabuFx" aria-live="polite"></div><div id="rulesBook" class="rules-book" aria-hidden="true"><div class="rules-sheet"><div class="rules-top"><div><div class="rules-eyebrow">KABU · ПАМЯТКА ИГРОКА</div><h2>Правила игры</h2></div><button id="closeRules" class="rules-close" aria-label="Закрыть">✕</button></div><div class="rules-content">
 <section><h3>1. Цель игры</h3><p>Набрать за несколько раундов как можно меньше очков. Побеждает тот, кто не довёл свой общий счёт до 100. Если общий счёт игрока стал 100 или больше — он проигрывает партию.</p></section>
 <section><h3>2. Подготовка и запоминание</h3><p>Используется колода из 54 карт: 52 обычные карты и 2 джокера. Каждому игроку раздают по четыре карты рубашкой вверх и раскладывают их квадратом 2×2. В начале разрешено посмотреть <b>только две нижние карты</b> своей раскладки. Постарайся запомнить их — затем все четыре карты лежат закрытыми. Смотреть свои карты можно только тогда, когда это разрешает специальная карта.</p></section>
@@ -648,13 +648,14 @@ $('openRules').addEventListener('click',()=>{$('rulesBook').classList.add('show'
 function closeRulesBook(){$('rulesBook').classList.remove('show');$('rulesBook').setAttribute('aria-hidden','true')}
 $('closeRules').addEventListener('click',closeRulesBook);$('rulesDone').addEventListener('click',closeRulesBook);
 $('introCount').addEventListener('change',e=>{$('count').value=e.target.value});
-$('introEnter').addEventListener('click',()=>{$('count').value=$('introCount').value;startAmbientMusic();start();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none'},950)});
+$('introEnter').addEventListener('click',()=>{if($('startOnline').classList.contains('chosen')){location.href='online.html';return;}$('count').value=$('introCount').value;startAmbientMusic();start();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none'},950)});
 $('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
 function chooseStartFormat(id){document.querySelectorAll('#introSplash .start-format').forEach(b=>b.classList.remove('chosen'));$(id).classList.add('chosen')}
 $('startComputer').addEventListener('click',()=>{chooseStartFormat('startComputer');$('modeComputer').click()});
-$('startOnline').addEventListener('click',()=>{chooseStartFormat('startOnline');location.href='online.html'});
-$('startFriends').addEventListener('click',()=>{chooseStartFormat('startFriends');location.href='online.html'});
+$('startOnline').addEventListener('click',()=>{chooseStartFormat('startOnline')});
+$('startFriends').addEventListener('click',()=>{chooseStartFormat('startFriends');$('modeComputer').click()});
 $('startQuickOnline').addEventListener('click',()=>{chooseStartFormat('startQuickOnline');location.href='online.html'});
+$('menuSettings').addEventListener('click',()=>{showModal('Настройки','Настройки звука доступны во время игры.',[{label:'Закрыть',run:()=>{}}])});
 $('introMute').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});$('soundToggle').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});setSoundButton();
 // Try background playback on launch; mobile browsers may require the first screen tap.
 window.addEventListener('load',()=>{startAmbientMusic()},{once:true});
@@ -662,7 +663,8 @@ document.addEventListener('pointerdown',()=>{if(!kabuMuted&&$('introSplash').sty
 document.addEventListener('click',e=>{if(e.target.closest('button,.hand .card,.seat-card')&&!e.target.closest('#introMute,#introEnter,#soundToggle'))kabuSound('tap')},{passive:true});
 
 const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-let drawnSource=null;\nlet deck=[],discard=[],players=[],turn=0,round=1,selected=-1,drawn=null,peeked=false,phase='setup',lastRound=null,actionLock=false,infiltrationUsed=false,pendingInfiltration=null,infiltrationMode=false,infiltrationTarget=-1,historyLog=[],botDifficulty='normal';
+let drawnSource=null;
+let deck=[],discard=[],players=[],turn=0,round=1,selected=-1,drawn=null,peeked=false,phase='setup',lastRound=null,actionLock=false,infiltrationUsed=false,pendingInfiltration=null,infiltrationMode=false,infiltrationTarget=-1,historyLog=[],botDifficulty='normal';
 const KABU_STATS_KEY='kabu_career_stats_v1';
 let gameResultSaved=false;
 function loadCareerStats(){try{const x=JSON.parse(localStorage.getItem(KABU_STATS_KEY)||'{}');return {played:Math.max(0,+x.played||0),wins:Math.max(0,+x.wins||0),losses:Math.max(0,+x.losses||0)}}catch(e){return {played:0,wins:0,losses:0}}}
