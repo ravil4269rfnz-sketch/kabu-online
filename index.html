@@ -421,6 +421,10 @@ body.game-active #hand .slot .card{width:100%!important;height:100%!important;ma
 @media(orientation:landscape){.menu-art-stage{width:min(100vw,56.29dvh);height:auto;aspect-ratio:720/1279}}
 
 #introSplash .menu-art-stage>.menu-hit{z-index:9999!important}
+/* Fix menu overlays: dialogs and panels must render above the fixed intro menu */
+.rules-book{z-index:100001!important}
+#chatPanel,#settingsPanel{z-index:100002!important}
+.modal{z-index:100003!important}
 </style></head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
