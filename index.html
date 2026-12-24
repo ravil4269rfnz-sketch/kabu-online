@@ -646,6 +646,12 @@ body.game-active #handPanel .btns button:disabled{
  body.game-active #hand{grid-template-columns:repeat(2,88px)!important;grid-template-rows:repeat(2,122px)!important}
  body.game-active #hand .slot .card{max-width:88px!important}
 }
+
+/* KABU premium dealing polish: discard left, single draw deck right; cards appear only as dealer delivers them */
+body.game-active #deckPanel .table .pile:first-child{order:2}
+body.game-active #deckPanel .table .pile:last-child{order:1}
+body.dealing #players .seat-card:not(.dealt),body.dealing #hand .card.back:not(.dealt){visibility:hidden!important;opacity:0!important}
+#kabuDealLayer{pointer-events:none}
 </style></head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
@@ -907,20 +913,20 @@ function kabuAnimateInitialDeal(){
        await Promise.all([...flights.map(f=>f.animation.finished.catch(()=>{})),handAnimation.finished.catch(()=>{})]);
        flights.forEach(f=>f.card.remove());hand.remove();
        t.points.forEach(point=>{
-         point.el.style.removeProperty('visibility');point.el.style.removeProperty('opacity');
+         point.el.style.removeProperty('visibility');point.el.style.removeProperty('opacity');point.el.classList.add('dealt');
          point.el.animate([{filter:'brightness(1.8)',transform:'scale(1.16)'},{filter:'brightness(1)',transform:'scale(1)'}],{duration:260,easing:'ease-out'});
        });
        await wait(210);
      }
      caption.textContent='ВСЕМ '+players.length+' ИГРОКАМ РАЗДАНО ПО 4 КАРТЫ';await wait(650);
    }finally{
-     ordered.forEach(t=>t.points.forEach(point=>{point.el.style.removeProperty('visibility');point.el.style.removeProperty('opacity')}));
-     layer.remove();
+     ordered.forEach(t=>t.points.forEach(point=>{point.el.style.removeProperty('visibility');point.el.style.removeProperty('opacity');point.el.classList.add('dealt')}));
+     document.body.classList.remove('dealing');layer.remove();
    }
  };
  deal();
 }
-function start(){document.body.classList.add('game-active');gameResultSaved=false;closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;peeked=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Партия началась. Посмотри две нижние карты и запомни их.';render();kabuAnimateInitialDeal();}
+function start(){document.body.classList.add('game-active','dealing');gameResultSaved=false;closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;peeked=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Дилер раздаёт карты. После раздачи посмотри две нижние карты.';render();kabuAnimateInitialDeal();}
 function render(){
  $('round').textContent='Раунд '+round;$('deckN').textContent=deck.length+' карт';
  let d=discard.length?discard[discard.length-1]:null;
