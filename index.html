@@ -647,11 +647,62 @@ body.game-active #handPanel .btns button:disabled{
  body.game-active #hand .slot .card{max-width:88px!important}
 }
 
-/* KABU premium dealing polish: discard left, single draw deck right; cards appear only as dealer delivers them */
-body.game-active #deckPanel .table .pile:first-child{order:2}
-body.game-active #deckPanel .table .pile:last-child{order:1}
-body.dealing #players .seat-card:not(.dealt),body.dealing #hand .card.back:not(.dealt){visibility:hidden!important;opacity:0!important}
-#kabuDealLayer{pointer-events:none}
+/* KABU premium casino table — central piles are physically on the felt, not in a separate panel */
+body.game-active #scorePanel{
+ position:relative!important;isolation:isolate!important;
+ height:clamp(310px,45dvh,430px)!important;min-height:310px!important;
+ margin:0!important;padding:24px 8px 8px!important;overflow:visible!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+body.game-active #scorePanel>.row{position:relative!important;z-index:5!important;margin:0 4px 5px!important}
+body.game-active #players.table-seats{
+ position:absolute!important;left:0!important;right:0!important;top:24px!important;
+ width:100%!important;height:calc(100% - 24px)!important;min-height:0!important;
+ margin:0!important;border:12px solid #56351d!important;outline:3px solid #d9b66c!important;
+ border-radius:50%/43%!important;
+ background:
+  radial-gradient(ellipse at 50% 44%,#26765a 0%,#14543e 48%,#0b3026 78%,#08251e 100%)!important;
+ box-shadow:inset 0 0 0 3px #e4c17a,inset 0 0 0 7px #704a27,inset 0 0 38px #03140f,0 9px 24px #000b!important;
+}
+body.game-active #players.table-seats:before{
+ content:"K A B U"!important;position:absolute!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;font-family:Georgia,serif!important;
+ font-size:clamp(18px,5vw,30px)!important;letter-spacing:.42em!important;
+ color:#f0d99b30!important;text-shadow:0 2px 8px #031a12!important;pointer-events:none!important;
+}
+body.game-active #deckPanel{
+ position:absolute!important;z-index:4!important;left:50%!important;top:56%!important;
+ transform:translate(-50%,-50%)!important;width:min(48%,250px)!important;
+ margin:0!important;padding:7px 5px!important;border:1px solid #e0c27b!important;
+ border-radius:13px!important;background:linear-gradient(145deg,#0b3027eF,#061b16f2)!important;
+ box-shadow:0 8px 18px #0009,inset 0 1px #fff3!important;
+}
+body.game-active #deckPanel .table{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;padding:0!important}
+body.game-active #deckPanel .pile{display:flex!important;align-items:center!important;gap:3px!important}
+body.game-active #deckPanel .pile .muted{font-size:clamp(7px,1.9vw,9px)!important;color:#f4d99a!important;letter-spacing:.06em!important}
+body.game-active #deckPanel .pile .card{width:clamp(36px,10vw,48px)!important;height:clamp(50px,14vw,66px)!important;border:2px solid #efd28c!important;border-radius:7px!important}
+body.game-active #deckPanel .msg{display:none!important}
+body.game-active #players .player{width:clamp(78px,22%,108px)!important;padding:5px 3px!important}
+body.game-active #players .seat-cards{
+ display:grid!important;grid-template-columns:repeat(2,16px)!important;
+ grid-template-rows:repeat(2,22px)!important;gap:2px!important;justify-content:center!important;
+}
+body.game-active #players .seat-card{
+ width:16px!important;height:22px!important;border:1px solid #f3d99a!important;
+ border-radius:3px!important;background:linear-gradient(135deg,#09233c,#1b5270)!important;
+ box-shadow:inset 0 0 0 1px #ffffff28,0 2px 4px #0009!important;
+}
+body.game-active #players .seat-card:after{font-size:8px!important;color:#ffe6ac!important}
+body.game-active #scorePanel #history{position:relative!important;z-index:6!important}
+body.game-active #handPanel{margin-top:3px!important}
+@media(max-width:390px){
+ body.game-active #scorePanel{height:clamp(300px,43dvh,360px)!important;min-height:300px!important}
+ body.game-active #players .player{width:clamp(70px,22%,86px)!important;padding:4px 2px!important}
+ body.game-active #players .seat-cards{grid-template-columns:repeat(2,13px)!important;grid-template-rows:repeat(2,18px)!important}
+ body.game-active #players .seat-card{width:13px!important;height:18px!important}
+ body.game-active #deckPanel{width:50%!important}
+}
 </style></head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
@@ -926,7 +977,7 @@ function kabuAnimateInitialDeal(){
  };
  deal();
 }
-function start(){document.body.classList.add('game-active','dealing');gameResultSaved=false;closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;peeked=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Дилер раздаёт карты. После раздачи посмотри две нижние карты.';render();kabuAnimateInitialDeal();}
+function start(){const board=$('scorePanel'),piles=$('deckPanel');if(board&&piles&&piles.parentElement!==board)board.appendChild(piles);document.body.classList.add('game-active','dealing');gameResultSaved=false;closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;peeked=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Дилер раздаёт карты. После раздачи посмотри две нижние карты.';render();kabuAnimateInitialDeal();}
 function render(){
  $('round').textContent='Раунд '+round;$('deckN').textContent=deck.length+' карт';
  let d=discard.length?discard[discard.length-1]:null;
