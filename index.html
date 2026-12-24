@@ -370,27 +370,28 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
 .credits-mark{color:#d9bd7d;font-family:Georgia,serif;font-size:16px;letter-spacing:4px}
 .credits-mark small{font-family:Arial,sans-serif;font-size:8px;letter-spacing:1.5px;color:#9d927a}
 
-/* KABU approved casino menu layout */
+/* KABU menu — proportions and positioning matched to the approved portrait screenshot */
 #introSplash{position:fixed!important;inset:0!important;z-index:99999!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;padding:0!important;background:#06110c url("./menu-background.svg") center/100% 100% no-repeat!important}
 #introSplash:before,#introSplash:after{display:none!important;content:none!important}
-#introSplash .intro-content{position:relative!important;z-index:2!important;box-sizing:border-box!important;width:min(100vw,56.25dvh)!important;height:min(100dvh,177.7778vw)!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;padding:5.5% 7% 3%!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;gap:1.15%!important;overflow:hidden!important;transform:none!important;background:transparent!important;animation:none!important}
-#introSplash .intro-brand{margin:auto 0 3%;text-align:center}
-#introSplash .intro-title{font:900 clamp(36px,8.5vw,76px)/.95 Georgia,serif!important;letter-spacing:.12em!important;color:#f7d98d!important;text-shadow:0 2px 2px #321b06,0 0 16px #f1c66a,0 5px 0 #70431c!important}
-#introSplash .intro-sub{margin:3% 0 0!important;font:700 clamp(8px,1.8vw,13px) Georgia,serif!important;letter-spacing:.08em;color:#ffe6a5!important;text-shadow:0 2px 5px #000}
-#introSplash .menu-play{width:88%!important;align-self:center!important;min-height:8.2%!important;border:3px double #ffe4a0!important;border-radius:24px!important;background:linear-gradient(180deg,#14704a,#03402b 60%,#012719)!important;color:#ffe9b4!important;font:900 clamp(19px,4vw,31px) Georgia,serif!important;letter-spacing:.06em!important;box-shadow:0 0 18px #e8b95788,inset 0 2px 2px #fff8!important}
-#introSplash .menu-mode-panel{width:88%;align-self:center;padding:2.2% 2.5%;border:2px solid #d9ad58;border-radius:16px;background:linear-gradient(145deg,#06291dF2,#03170ff2);box-shadow:0 5px 16px #000b,inset 0 0 0 1px #fff3}
-#introSplash .menu-mode-title{text-align:center;color:#f8d88d;font:900 clamp(11px,2.5vw,18px) Georgia,serif;letter-spacing:.08em;margin-bottom:2%}
-#introSplash .menu-mode-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2%}
-#introSplash .menu-mode{min-width:0;min-height:75px;padding:3px 2px;border:1px solid #b68b43;border-radius:10px;background:linear-gradient(145deg,#0d4a34,#031e15);color:#ffe8b0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:Georgia,serif}
-#introSplash .menu-mode .mode-icon{font-size:clamp(17px,4vw,27px);line-height:1.05;color:#ffe19a}
-#introSplash .menu-mode b{font-size:clamp(10px,2.2vw,15px)}
-#introSplash .menu-mode small{font-size:clamp(8px,1.6vw,11px);line-height:1.05}
-#introSplash .menu-mode.chosen{border:2px solid #ffe08b;background:linear-gradient(145deg,#176b48,#063421);box-shadow:0 0 13px #ffcf5f99}
-#introSplash .menu-action-row{width:88%;align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:3%}
-#introSplash .menu-action{min-width:0;min-height:48px;border:2px double #e5bd70;border-radius:22px;background:linear-gradient(145deg,#0c5138,#031e15);color:#ffe6a5;font:700 clamp(12px,2.5vw,18px) Georgia,serif;box-shadow:0 4px 10px #0008,inset 0 1px #fff5}
-#introSplash .menu-action-row.bottom{margin-top:0}
-#introSplash .menu-footer{text-align:center;color:#f1ce7e;font:700 clamp(8px,1.8vw,13px) Georgia,serif;margin:1.5% 0 0;text-shadow:0 2px 5px #000}
-#introSplash .menu-action:active,#introSplash .menu-mode:active,#introSplash .menu-play:active{filter:brightness(1.2);transform:translateY(1px)}
+#introSplash .intro-content{position:relative!important;z-index:2!important;box-sizing:border-box!important;width:min(100vw,56.25dvh)!important;height:min(100dvh,177.7778vw)!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;padding:0!important;display:block!important;overflow:hidden!important;transform:none!important;background:transparent!important;animation:none!important}
+#introSplash .intro-brand{position:absolute!important;left:5%!important;top:3.2%!important;width:90%!important;margin:0!important;text-align:center!important}
+#introSplash .intro-title{font:900 clamp(39px,10vw,78px)/.94 Georgia,serif!important;letter-spacing:.10em!important;color:#f7d98d!important;text-shadow:0 2px 2px #321b06,0 0 16px #f1c66a,0 5px 0 #70431c!important}
+#introSplash .intro-sub{margin:2.5% 0 0!important;font:700 clamp(9px,2.15vw,16px) Georgia,serif!important;letter-spacing:.055em!important;color:#ffe6a5!important;text-shadow:0 2px 5px #000!important}
+#introSplash .menu-play{position:absolute!important;left:15%!important;top:51.7%!important;width:70%!important;height:8.5%!important;min-height:0!important;padding:0!important;border:4px double #ffe4a0!important;border-radius:30px!important;background:linear-gradient(180deg,#16804e,#03402b 60%,#012719)!important;color:#ffe9b4!important;font:900 clamp(25px,6vw,43px) Georgia,serif!important;letter-spacing:.04em!important;box-shadow:0 0 18px #e8b95799,inset 0 2px 2px #fff8!important}
+#introSplash .menu-mode-panel{position:absolute!important;left:15%!important;top:62.7%!important;width:70%!important;height:16.2%!important;padding:1.5% 2%!important;border:3px solid #d9ad58!important;border-radius:18px!important;background:linear-gradient(145deg,#06291df2,#03170ff2)!important;box-shadow:0 5px 16px #000b,inset 0 0 0 1px #fff3!important}
+#introSplash .menu-mode-title{text-align:center!important;color:#f8d88d!important;font:900 clamp(12px,2.8vw,19px) Georgia,serif!important;letter-spacing:.08em!important;margin:0 0 1.5%!important}
+#introSplash .menu-mode-row{height:78%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2%!important}
+#introSplash .menu-mode{min-width:0!important;min-height:0!important;padding:2px!important;border:2px solid #b68b43!important;border-radius:12px!important;background:linear-gradient(145deg,#0d4a34,#031e15)!important;color:#ffe8b0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;font-family:Georgia,serif!important}
+#introSplash .menu-mode .mode-icon{font-size:clamp(20px,5vw,34px)!important;line-height:1.05!important;color:#ffe19a!important}
+#introSplash .menu-mode b{font-size:clamp(11px,2.7vw,18px)!important}
+#introSplash .menu-mode small{font-size:clamp(8px,2vw,13px)!important;line-height:1.05!important}
+#introSplash .menu-mode.chosen{border:3px solid #ffe08b!important;background:linear-gradient(145deg,#176b48,#063421)!important;box-shadow:0 0 13px #ffcf5f99!important}
+#introSplash .menu-action-row{position:absolute!important;left:10%!important;width:80%!important;height:6.6%!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:4%!important}
+#introSplash .menu-action-row:not(.bottom){top:81.8%!important}
+#introSplash .menu-action-row.bottom{top:89.3%!important;margin:0!important}
+#introSplash .menu-action{min-width:0!important;min-height:0!important;height:100%!important;padding:0 2px!important;border:3px double #e5bd70!important;border-radius:24px!important;background:linear-gradient(145deg,#0c5138,#031e15)!important;color:#ffe6a5!important;font:700 clamp(12px,2.8vw,19px) Georgia,serif!important;box-shadow:0 4px 10px #0008,inset 0 1px #fff5!important}
+#introSplash .menu-footer{position:absolute!important;left:4%!important;top:97%!important;width:92%!important;margin:0!important;text-align:center!important;color:#f1ce7e!important;font:700 clamp(8px,1.9vw,14px) Georgia,serif!important;text-shadow:0 2px 5px #000!important}
+#introSplash .menu-action:active,#introSplash .menu-mode:active,#introSplash .menu-play:active{filter:brightness(1.2)!important;transform:translateY(1px)!important}
 #introSplash [hidden]{display:none!important}
 @media(max-aspect-ratio:9/16){#introSplash{background-size:100% 100%!important}}
 /* Four portrait cards in a square 2x2 layout */
