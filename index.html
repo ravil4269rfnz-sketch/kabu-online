@@ -415,6 +415,7 @@ body.game-active #hand .slot .card{width:100%!important;height:100%!important;ma
  font-size:11px!important;font-weight:800!important;letter-spacing:.4px;box-shadow:0 4px 16px #0008!important;
 }
 #introSplash:not(.dismiss)~#gameBackMenu{display:none!important}
+body.game-active #gameBackMenu{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 /* Larger touch targets aligned to the menu artwork; keep the artwork unchanged. */
 #introSplash .menu-art-stage>.play-hit{left:8%!important;top:50.5%!important;width:84%!important;height:13%!important}
 #introSplash .menu-art-stage>.mode-friends-hit{left:10%!important;top:64.5%!important;width:30%!important;height:14%!important}
@@ -557,16 +558,17 @@ $('gameBackMenu').addEventListener('click',()=>{
 });$('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
 $('startComputer').addEventListener('click',()=>{document.querySelectorAll('.menu-option,.mode-option').forEach(x=>x.classList.remove('selected','chosen'));$('modeComputer').classList.add('selected');$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';window.scrollTo({top:0,behavior:'smooth'});$('modeComputer').focus({preventScroll:true})},300)});
 $('startFriends').addEventListener('click', () => {
- showModal('Локальная игра · выбор игроков', 'Выбери количество участников от 2 до 6. Выбор сохранится в настройках партии.', [2,3,4,5,6].map(n => ({
+ showModal('Локальная игра · выбор игроков', 'Выбери количество участников от 2 до 6. После выбора сразу начнётся партия против компьютеров.', [2,3,4,5,6].map(n => ({
   label: n + (n===2?' игрока':' игроков'),
   gold: n === 2,
   run: () => {
    $('introCount').value = String(n);
    $('count').value = String(n);
    closeModal();
-   showModal('Выбрано: ' + n + (n===2?' игрока':' игроков'), 'Количество участников сохранено. Сам режим игры за одним устройством ещё не подключён.', [
-    { label: 'Назад в меню', gold: true, run: () => {} }
-   ]);
+   $('introSplash').classList.add('dismiss');
+   $('introSplash').style.display='none';
+   start();
+   window.scrollTo({top:0,behavior:'auto'});
   }
  })));
 });
