@@ -547,7 +547,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
 #introSplash [hidden]{display:none!important}
 
 /* Exact KABU menu artwork with transparent hit areas aligned to the printed buttons */
-#introSplash{position:fixed!important;inset:0!important;display:flex!important;align-items:stretch!important;justify-content:stretch!important;padding:0!important;overflow:hidden!important;background:#050604 url("./menu-art.webp") center center/100% 100% no-repeat!important;z-index:9999}
+#introSplash{position:fixed!important;inset:0!important;display:flex!important;align-items:stretch!important;justify-content:stretch!important;padding:0!important;overflow:hidden!important;background:#050604 url("./menu-art.webp?v=kabu-fullscreen-20261224") center center/100% 100% no-repeat!important;z-index:9999}
 #introSplash .intro-content{position:relative!important;width:100vw!important;height:100dvh!important;max-height:none!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important;display:block!important}
 #introSplash .menu-hotspot{position:absolute!important;display:block!important;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;opacity:1!important;cursor:pointer!important;z-index:3!important;touch-action:manipulation}
 #introSplash .menu-hotspot:focus-visible{outline:2px solid #ffe09a!important;outline-offset:2px!important;border-radius:16px!important;background:#ffe09a18!important}
@@ -562,73 +562,6 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
 #introSplash .music{left:51.0%;top:86.2%;width:42%;height:7.0%}
 #introSplash .menu-hotspot:active{filter:brightness(1.15)}
 #introSplash [hidden]{display:none!important}
-
-/* Mobile viewport fix: fallback for browsers without dvh */
-#introSplash{
- position:fixed!important;inset:0!important;
- width:100vw!important;height:100vh!important;min-height:100vh!important;
- overflow:hidden!important;z-index:99999!important;
-}
-#introSplash .intro-content{
- position:relative!important;
- width:100vw!important;height:100vh!important;
- min-height:100vh!important;max-height:100vh!important;
- max-width:none!important;margin:0!important;padding:0!important;
- overflow:hidden!important;display:block!important;
-}
-@supports (height:100dvh){
- #introSplash{height:100dvh!important;min-height:100dvh!important}
- #introSplash .intro-content{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important}
-}
-html,body{width:100%;min-height:100%;margin:0}
-body{overflow-x:hidden}
-
-/* FINAL MOBILE MENU FIX: one full-screen artwork, no competing 72dvh layout */
-html,body{width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;overflow:hidden!important}
-#introSplash{
- position:fixed!important;inset:0!important;
- width:100vw!important;height:100vh!important;min-height:100vh!important;max-height:none!important;
- padding:0!important;margin:0!important;overflow:hidden!important;
- display:block!important;z-index:99999!important;
- background-color:#050805!important;
- background-image:url("./menu-background.webp")!important;
- background-position:center center!important;background-repeat:no-repeat!important;
- background-size:100% 100%!important;
-}
-#introSplash .intro-content{
- position:absolute!important;inset:0!important;
- width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
- max-width:none!important;margin:0!important;padding:0!important;
- display:block!important;overflow:hidden!important;
- background:transparent!important;transform:none!important;
-}
-#introSplash .menu-hotspot{
- position:absolute!important;display:block!important;
- min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;
- border:0!important;border-radius:0!important;background:transparent!important;
- box-shadow:none!important;color:transparent!important;opacity:1!important;
- z-index:5!important;touch-action:manipulation!important;
-}
-#introSplash .play{left:13.5%!important;top:52.5%!important;width:73%!important;height:9.7%!important}
-#introSplash .mode{top:67.1%!important;height:8.9%!important;width:21.8%!important}
-#introSplash .mode-one{left:18%!important}
-#introSplash .mode-two{left:39.2%!important}
-#introSplash .mode-three{left:60.7%!important}
-#introSplash .rules{left:7%!important;top:78%!important;width:41%!important;height:7%!important}
-#introSplash .stats{left:51%!important;top:78%!important;width:42%!important;height:7%!important}
-#introSplash .settings{left:7%!important;top:86.2%!important;width:41%!important;height:7%!important}
-#introSplash .music{left:51%!important;top:86.2%!important;width:42%!important;height:7%!important}
-#introSplash .menu-hotspot:focus-visible{outline:3px solid #ffe39a!important;outline-offset:-3px!important;background:#ffe39a22!important}
-#introSplash .menu-hotspot:active{background:#ffe39a20!important}
-#introSplash [hidden]{display:none!important}
-@supports(height:100dvh){
- html,body{height:100dvh!important}
- #introSplash{height:100dvh!important;min-height:100dvh!important}
- #introSplash .intro-content{height:100dvh!important}
-}
-@supports(height:100svh){
- #introSplash{min-height:100svh!important}
-}
 
 </style></head>
 <body>
