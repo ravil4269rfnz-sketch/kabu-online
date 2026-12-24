@@ -1137,7 +1137,7 @@ $('openRules').addEventListener('click',()=>{$('rulesBook').classList.add('show'
 function closeRulesBook(){$('rulesBook').classList.remove('show');$('rulesBook').setAttribute('aria-hidden','true')}
 $('closeRules').addEventListener('click',closeRulesBook);$('rulesDone').addEventListener('click',closeRulesBook);
 $('introCount').addEventListener('change',e=>{$('count').value=e.target.value});
-$('introEnter').addEventListener('click',()=>{$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none'},950)});
+$('introEnter').addEventListener('click',()=>{$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';start();window.scrollTo({top:0,behavior:'auto'})},950)});
 $('gameBackMenu').addEventListener('click',()=>{
  if(document.body.classList.contains('game-active') && players.length && !confirm('Вернуться в главное меню? Текущая партия будет прервана.')) return;
  closeModal();
@@ -1149,7 +1149,7 @@ $('gameBackMenu').addEventListener('click',()=>{
  window.scrollTo({top:0,behavior:'instant'});
  startAmbientMusic();
 });$('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
-$('startComputer').addEventListener('click',()=>{document.querySelectorAll('.menu-option,.mode-option').forEach(x=>x.classList.remove('selected','chosen'));$('modeComputer').classList.add('selected');$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';window.scrollTo({top:0,behavior:'smooth'});$('modeComputer').focus({preventScroll:true})},300)});
+$('startComputer').addEventListener('click',()=>{document.querySelectorAll('.menu-option,.mode-option').forEach(x=>x.classList.remove('selected','chosen'));$('modeComputer').classList.add('selected');$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';start();window.scrollTo({top:0,behavior:'auto'})},300)});
 $('startFriends').addEventListener('click', () => {
  showModal('Локальная игра · выбор игроков', 'Выбери количество участников от 2 до 6. После выбора сразу начнётся партия против компьютеров.', [2,3,4,5,6].map(n => ({
   label: n + (n===2?' игрока':' игроков'),
