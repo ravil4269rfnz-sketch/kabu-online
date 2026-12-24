@@ -421,16 +421,13 @@ body.game-active #hand .slot .card{width:100%!important;height:100%!important;ma
 @media(orientation:landscape){.menu-art-stage{width:min(100vw,56.29dvh);height:auto;aspect-ratio:720/1279}}
 
 #introSplash .menu-art-stage>.menu-hit{z-index:9999!important}
-
-/* Match brightness of the left 2–6 players tile to the neighboring mode tiles. */
-#introSplash .menu-art-stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url("menu-screen.jpg?v=20261224-1603") center/100% 100% no-repeat;clip-path:inset(67.2% 61.5% 24.6% 18.5%);filter:brightness(1.16) saturate(1.08)}
 </style></head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
  <div class="menu-art-stage">
   <img class="menu-art" src="menu-screen.jpg?v=20261224-1603" alt="Главное меню KABU">
   <button id="introEnter" class="menu-hit play-hit" aria-label="Играть"></button>
-  <button class="menu-hit mode-friends-hit" id="startFriends" aria-label="Локальная игра, 2–4 игрока"></button>
+  <button class="menu-hit mode-friends-hit" id="startFriends" aria-label="Локальная игра, 2–6 игроков"></button>
   <button class="menu-hit mode-computer-hit" id="startComputer" aria-label="Против компьютера"></button>
   <button class="menu-hit mode-online-hit" id="startOnline" aria-label="Онлайн игра"></button>
   <button id="openRules" class="menu-hit rules-hit" aria-label="Правила"></button>
