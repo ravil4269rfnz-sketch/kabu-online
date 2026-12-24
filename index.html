@@ -562,6 +562,26 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
 #introSplash .music{left:51.0%;top:86.2%;width:42%;height:7.0%}
 #introSplash .menu-hotspot:active{filter:brightness(1.15)}
 #introSplash [hidden]{display:none!important}
+
+/* Mobile viewport fix: fallback for browsers without dvh */
+#introSplash{
+ position:fixed!important;inset:0!important;
+ width:100vw!important;height:100vh!important;min-height:100vh!important;
+ overflow:hidden!important;z-index:99999!important;
+}
+#introSplash .intro-content{
+ position:relative!important;
+ width:100vw!important;height:100vh!important;
+ min-height:100vh!important;max-height:100vh!important;
+ max-width:none!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;display:block!important;
+}
+@supports (height:100dvh){
+ #introSplash{height:100dvh!important;min-height:100dvh!important}
+ #introSplash .intro-content{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important}
+}
+html,body{width:100%;min-height:100%;margin:0}
+body{overflow-x:hidden}
 </style></head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
@@ -1018,22 +1038,3 @@ function openReactionPicker(target=0){showModal('Выбери эмоцию','Р�
 $('openChat').onclick=()=>{$('settingsPanel').classList.remove('show');$('chatPanel').classList.toggle('show');if($('chatPanel').classList.contains('show'))setTimeout(()=>$('chatInput').focus(),80)};$('closeChat').onclick=()=>$('chatPanel').classList.remove('show');$('openSettings').onclick=()=>{$('chatPanel').classList.remove('show');$('settingsPanel').classList.toggle('show')};$('closeSettings').onclick=()=>$('settingsPanel').classList.remove('show');$('sendChat').onclick=()=>sendChatMessage($('chatInput').value);$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMessage($('chatInput').value)}});document.querySelectorAll('[data-phrase]').forEach(b=>b.onclick=()=>sendChatMessage(b.dataset.phrase));document.querySelectorAll('[data-emoji]').forEach(b=>b.onclick=()=>reactPlayer(0,b.dataset.emoji));$('sfxVolume').oninput=e=>{kabuSfxVolume=+e.target.value/100};$('musicVolume').oninput=e=>{kabuMusicVolume=+e.target.value/100;ambientNodes.forEach(n=>{try{n.gain.setTargetAtTime(.34*kabuMusicVolume,n.context.currentTime,.1)}catch(x){}})};$('motionToggle').onchange=e=>{kabuMotion=e.target.checked;document.body.classList.toggle('no-motion',!kabuMotion)};
 $('openScore').onclick=openScoreboard;$('openStatsMenu').onclick=openCareerStats;$('openAchievements').onclick=kabuOpenAchievements;$('new').onclick=start;$('restart').onclick=()=>{if(confirm('Начать новую партию?'))start()};$('modeComputer').onclick=()=>{document.querySelectorAll('.mode-option').forEach(x=>x.classList.remove('selected'));$('modeComputer').classList.add('selected')};$('modeOnline').onclick=()=>{location.href='online.html'};$('peek').onclick=peekOwn;$('draw').onclick=drawFromDeck;$('take').onclick=takeDiscard;$('discardDrawnBtn').onclick=discardDrawn;$('kabu').onclick=announceKabu;$('infiltrate').onclick=startInfiltrationPick;$('skipInfiltrate').onclick=skipInfiltration;
 </script></body></html>
-
-
-/* Mobile viewport correction: keep the complete KABU menu visible */
-@supports (height: 100dvh){
- #introSplash{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important}
- #introSplash .intro-content{
-  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
-  width:100%!important;max-width:620px!important;
-  padding-top:max(12px,env(safe-area-inset-top))!important;
-  padding-bottom:max(16px,env(safe-area-inset-bottom))!important;
-  overflow-y:auto!important;
- }
-}
-@media(max-height:600px){
- #introSplash .intro-content{padding-top:6px!important;padding-bottom:8px!important}
- #introSplash .start-menu{margin-top:4px!important;margin-bottom:5px!important;padding:8px!important}
- #introSplash .start-menu h3{margin:5px 0 6px!important}
- #introSplash .start-format{min-height:40px!important;padding:5px 7px!important}
-}
