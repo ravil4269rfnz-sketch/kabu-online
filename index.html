@@ -306,7 +306,7 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 }
 </style>
 </head>
-<body data-kabu-build="2026-12-25-C">
+<body data-kabu-build="2026-12-25-F">
 <div id="introSplash" aria-label="Главное меню KABU">
  <div class="menu-art-stage">
   <img class="menu-art" src="1798128057226.jpg?v=20261225" alt="Главное меню KABU">
@@ -726,8 +726,9 @@ function syncDrawnCardToast(){
   const rank=visible?String(drawn.r||'').toUpperCase():'';
   hint.textContent=!visible?'':(['J','Q'].includes(rank)?'Дама / валет: при сбросе выбери — обменять закрытую карту соперника или отказаться.':drawnSource==='discard'?'Карта из сброса. Выбери свою карту для замены.':'Выбери свою карту для замены или сбрось взятую карту.');
  }
- if(discardButton)discardButton.hidden=!(visible&&drawnSource==='deck');
- if(takeButton)takeButton.hidden=!(visible&&drawnSource==='deck');
+ const deckChoiceVisible=!!(visible&&drawnSource==='deck');
+ if(discardButton){discardButton.hidden=!deckChoiceVisible;discardButton.style.setProperty('display',deckChoiceVisible?'block':'none','important');}
+ if(takeButton){takeButton.hidden=!deckChoiceVisible;takeButton.style.setProperty('display',deckChoiceVisible?'block':'none','important');takeButton.textContent='Забрать себе';}
  toast.classList.toggle('is-visible',visible);
  toast.setAttribute('aria-hidden',visible?'false':'true');
 }
