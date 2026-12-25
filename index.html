@@ -173,11 +173,11 @@ function startAmbientMusic(){
 }
 function stopAmbientMusic(){if(ambientTimer!==null){clearInterval(ambientTimer);ambientTimer=null}ambientNodes.forEach(n=>{try{n.gain.setTargetAtTime(.0001,n.context.currentTime,.15);setTimeout(()=>{try{n.disconnect()}catch(e){}},700)}catch(e){}});ambientNodes=[]}
 function setSoundButton(){const t=$('soundToggle');if(t)t.textContent=kabuMuted?'♫ Звук: выкл.':'♫ Звук: вкл.';$('introMute').textContent=kabuMuted?'♫ Музыка: выключена':'♫ Музыка: включена'}
-$('openRules').addEventListener('click',()=>{$('rulesBook').classList.add('show');$('rulesBook').setAttribute('aria-hidden','false')});
+$('openRules')?.addEventListener('click',()=>{$('rulesBook').classList.add('show');$('rulesBook').setAttribute('aria-hidden','false')});
 function closeRulesBook(){$('rulesBook').classList.remove('show');$('rulesBook').setAttribute('aria-hidden','true')}
-$('closeRules').addEventListener('click',closeRulesBook);$('rulesDone').addEventListener('click',closeRulesBook);
-$('introCount').addEventListener('change',e=>{$('count').value=e.target.value});
-$('introEnter').addEventListener('click',()=>{$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';start();window.scrollTo({top:0,behavior:'auto'})},950)});
+$('closeRules')?.addEventListener('click',closeRulesBook);$('rulesDone')?.addEventListener('click',closeRulesBook);
+$('introCount')?.addEventListener('change',e=>{$('count').value=e.target.value});
+$('introEnter')?.addEventListener('click',()=>{$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';start();window.scrollTo({top:0,behavior:'auto'})},950)});
 function returnToMainMenu(){
  if(document.body.classList.contains('game-active')&&players.length&&!confirm('Вернуться в главное меню? Текущая партия будет прервана.'))return;
  ++kabuGameRunId;kabuCancelInitialDeal();kabuCancelPeek();kabuCancelTurnTimers();clearInfiltrationTimer();
@@ -195,12 +195,12 @@ function returnToMainMenu(){
 }
 const backMenuButton=$('btnBackToMenu');if(backMenuButton)backMenuButton.addEventListener('click',returnToMainMenu);
 /* Legacy btnTopChat was removed from the HUD; chat is bound directly to #gameOpenChat below. */
-$('topDiscard').addEventListener('click',handleDiscardPileClick);
-$('drawnToastDiscard').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();discardDrawnCard()});
-$('topDiscard').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&$('topDiscard').classList.contains('is-interactive')){e.preventDefault();handleDiscardPileClick()}});
-$('gameBackMenu').addEventListener('click',returnToMainMenu);;$('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
-$('startComputer').addEventListener('click',()=>{document.querySelectorAll('.menu-option,.mode-option').forEach(x=>x.classList.remove('selected','chosen'));$('modeComputer').classList.add('selected');$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';start();window.scrollTo({top:0,behavior:'auto'})},300)});
-$('startFriends').addEventListener('click', () => {
+$('topDiscard')?.addEventListener('click',handleDiscardPileClick);
+$('drawnToastDiscard')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();discardDrawnCard()});
+$('topDiscard')?.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&$('topDiscard').classList.contains('is-interactive')){e.preventDefault();handleDiscardPileClick()}});
+$('gameBackMenu')?.addEventListener('click',returnToMainMenu);;$('backToStart')?.addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
+$('startComputer')?.addEventListener('click',()=>{document.querySelectorAll('.menu-option,.mode-option').forEach(x=>x.classList.remove('selected','chosen'));$('modeComputer').classList.add('selected');$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';start();window.scrollTo({top:0,behavior:'auto'})},300)});
+$('startFriends')?.addEventListener('click', () => {
  showModal('Локальная игра · выбор игроков', 'Выбери количество участников от 2 до 6. После выбора сразу начнётся партия против компьютеров.', [2,3,4,5,6].map(n => ({
   label: n + (n===2?' игрока':' игроков'),
   gold: n === 2,
@@ -216,7 +216,7 @@ $('startFriends').addEventListener('click', () => {
  })));
 });
 /* Coordinate fallback: route taps on the menu artwork to the matching control. */
-$('introSplash').addEventListener('click', e => {
+$('introSplash')?.addEventListener('click', e => {
  if (e.target.closest('.menu-hit')) return;
  const stage = document.querySelector('#introSplash .menu-art-stage');
  if (!stage) return;
@@ -236,9 +236,9 @@ $('introSplash').addEventListener('click', e => {
  }
  if (id) { e.preventDefault(); $(id).click(); }
 }, true);
-$('startOnline').addEventListener('click',()=>{kabuPrepareOnlineNavigation();window.location.href='online.html'});
-$('menuSettings').addEventListener('click',()=>{$('openSettings').click()});
-$('introMute').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});$('soundToggle').addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});setSoundButton();
+$('startOnline')?.addEventListener('click',()=>{kabuPrepareOnlineNavigation();window.location.href='online.html'});
+$('menuSettings')?.addEventListener('click',()=>{$('openSettings').click()});
+$('introMute')?.addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});$('soundToggle')?.addEventListener('click',()=>{kabuMuted=!kabuMuted;if(kabuMuted)stopAmbientMusic();else startAmbientMusic();setSoundButton()});setSoundButton();
 // Try background playback on launch; mobile browsers may require the first screen tap.
 window.addEventListener('load',()=>{startAmbientMusic()},{once:true});
 document.addEventListener('pointerdown',()=>{if(!kabuMuted&&$('introSplash').style.display!=='none'){audioContext();startAmbientMusic()}},{once:true});
@@ -379,7 +379,7 @@ function kabuAnimateInitialDeal(){
 }
 function placeGamePanels(inGame){const target=inGame?$('tableRoom'):document.body;['chatPanel','settingsPanel'].forEach(id=>target.appendChild($(id)))}
 placeGamePanels(false);
-async function start(){const run=++kabuGameRunId;kabuCancelTurnTimers();clearInfiltrationTimer();pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;selectedInfiltrationSlot=null;actionLock=false;kabuCancelInitialDeal();kabuCancelPeek();if(kabuOnlineLeaving)return;const bg=$('gameplayBackground');if(bg){if(!bg.complete)await new Promise(resolve=>{bg.addEventListener('load',resolve,{once:true});bg.addEventListener('error',resolve,{once:true})});if(bg.decode)try{await bg.decode()}catch(e){}}if(run!==kabuGameRunId||kabuOnlineLeaving)return;placeGamePanels(true);document.body.classList.add('game-active');document.getElementById('tableRoom').style.setProperty('display','block','important');gameResultSaved=false;kabuCallerIndex=null;clearInfiltrationTimer();closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;drawnSource=null;peeked=false;peekVisible=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Игра началась. Посмотри две нижние карты.';render();document.body.classList.remove('dealing');await kabuAnimateInitialDeal();if(run===kabuGameRunId&&!kabuOnlineLeaving&&phase==='peek')peekOwn();}
+async function start(){const run=++kabuGameRunId;kabuCancelTurnTimers();clearInfiltrationTimer();pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;selectedInfiltrationSlot=null;actionLock=false;kabuCancelInitialDeal();kabuCancelPeek();if(kabuOnlineLeaving)return;const bg=$('gameplayBackground');if(bg){if(!bg.complete)await new Promise(resolve=>{bg.addEventListener('load',resolve,{once:true});bg.addEventListener('error',resolve,{once:true})});if(bg.decode)try{await bg.decode()}catch(e){}}if(run!==kabuGameRunId||kabuOnlineLeaving)return;placeGamePanels(true);document.body.classList.add('game-active');const tableStage=document.getElementById('tableRoom');if(tableStage)tableStage.style.setProperty('display','block','important');gameResultSaved=false;kabuCallerIndex=null;clearInfiltrationTimer();closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;drawnSource=null;peeked=false;peekVisible=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Игра началась. Посмотри две нижние карты.';render();document.body.classList.remove('dealing');await kabuAnimateInitialDeal();if(run===kabuGameRunId&&!kabuOnlineLeaving&&phase==='peek')peekOwn();}
 
 function syncActionButtonsByPhase(state){
  const {phase,isMyTurn,canDrawDeck,canDrawDiscard,canSkip,canKabu,canInfiltrate}=state;
@@ -722,15 +722,15 @@ body.game-active #gameViewport.game-viewport{display:flex!important;visibility:v
 #scorePanel #openScore{display:none!important}
 #players{position:absolute!important;inset:0!important;z-index:12!important;pointer-events:none!important}
 #players .player{position:absolute!important;width:22%!important;height:auto!important;max-width:none!important;padding:0!important;margin:0!important;transform:translateX(-50%)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;overflow:visible!important;pointer-events:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
-#players[data-player-count="3"] .player.seat-bot-1,#players[data-player-count="3"] .player.seat-bot-2{top:9.2%!important;width:24%!important;z-index:20!important}
+#players[data-player-count="3"] .player.seat-bot-1,#players[data-player-count="3"] .player.seat-bot-2{top:9.2%!important;width:24%!important;height:100%!important;z-index:20!important}
 #players[data-player-count="3"] .player.seat-bot-1{left:27%!important}
 #players[data-player-count="3"] .player.seat-bot-2{left:73%!important}
 #players .seat-profile{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;width:100%!important;pointer-events:none!important}
-#players .player-avatar{display:grid!important;place-items:center!important;width:15%!important;min-width:0!important;height:auto!important;aspect-ratio:1!important;margin:0 auto 1px!important;border:1px solid #d7b66e!important;border-radius:50%!important;background:radial-gradient(circle at 35% 25%,#806d48,#332416 72%)!important;box-shadow:0 2px 6px #000b,inset 0 0 0 2px #e9d6a5!important;font-size:clamp(18px,5vw,28px)!important}
+#players .player-avatar{display:grid!important;place-items:center!important;width:62.5%!important;min-width:0!important;height:auto!important;aspect-ratio:1!important;margin:0 auto 1px!important;border:1px solid #d7b66e!important;border-radius:50%!important;background:radial-gradient(circle at 35% 25%,#806d48,#332416 72%)!important;box-shadow:0 2px 6px #000b,inset 0 0 0 2px #e9d6a5!important;font-size:clamp(18px,5vw,28px)!important}
 #players .seat-profile b,#players .seat-profile small{display:block!important;max-width:100%!important;margin:0!important;padding:2px 7px!important;border:1px solid #b99754!important;border-radius:999px!important;background:rgba(24,15,9,.96)!important;color:#f1dfb6!important;font-size:clamp(7px,1.8vw,10px)!important;line-height:1.1!important;white-space:nowrap!important;text-shadow:0 1px 2px #000!important}
 #players .seat-profile .player-personality{display:none!important}
-#players[data-player-count="3"] .player.seat-bot-1 .seat-cards,#players[data-player-count="3"] .player.seat-bot-2 .seat-cards{position:absolute!important;top:17.6%!important;left:50%!important;width:15.4%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 5px!important;margin:0!important;padding:0!important;transform:translateX(-50%) perspective(480px) rotateX(38deg)!important;transform-origin:center top!important;z-index:10!important}
-#players .seat-card{position:relative!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:5/7!important;border:1px solid #ebe3d0!important;border-radius:7%!important;background:#1a273d!important;box-shadow:0 2px 0 #e5dbc7,0 5px 9px #0009,inset 0 0 0 1px #c5a358!important}
+#players[data-player-count="3"] .player.seat-bot-1 .seat-cards,#players[data-player-count="3"] .player.seat-bot-2 .seat-cards{position:absolute!important;top:17.6%!important;left:50%!important;width:7.1%!important;pointer-events:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 5px!important;margin:0!important;padding:0!important;transform:translateX(-50%) perspective(480px) rotateX(38deg)!important;transform-origin:center top!important;z-index:10!important}
+#players .seat-card{position:relative!important;display:block!important;pointer-events:auto!important;width:100%!important;height:auto!important;aspect-ratio:5/7!important;border:1px solid #ebe3d0!important;border-radius:7%!important;background:#1a273d!important;box-shadow:0 2px 0 #e5dbc7,0 5px 9px #0009,inset 0 0 0 1px #c5a358!important}
 #players .seat-card:before,#hand .card.back:before,#deckPanel .card.back:before{content:"";position:absolute;inset:5%;border:1px solid #c5a358;border-radius:5%;pointer-events:none}
 #players .seat-card:after,#hand .card.back:after,#deckPanel .card.back:after{content:"K";position:absolute;inset:0;display:grid;place-items:center;color:#d9ba6d;font-family:Georgia,"Times New Roman",serif;font-size:clamp(10px,3vw,18px);font-weight:700;text-shadow:0 1px 2px #000}
 #players .seat-card .position-token{display:none!important}
@@ -745,10 +745,10 @@ body.game-active #gameViewport.game-viewport{display:flex!important;visibility:v
 #deckPanel .pile #deckN{position:absolute!important;top:-11px!important;left:50%!important;transform:translateX(-50%)!important;display:block!important;width:max-content!important;padding:2px 7px!important;border:1px solid #c5a358!important;border-radius:999px!important;background:#1a273d!important;color:#f1dfb6!important;font-size:clamp(7px,1.7vw,10px)!important;line-height:1.1!important;white-space:nowrap!important;z-index:15!important}
 #deckPanel .pile .pile-caption{position:absolute!important;top:calc(100% + 8.5%)!important;left:50%!important;transform:translateX(-50%)!important;display:block!important;width:max-content!important;max-width:160%!important;padding:0!important;border:0!important;background:radial-gradient(ellipse,rgba(16,77,52,.92) 45%,transparent 78%)!important;color:#cbb87e!important;font-size:clamp(7px,1.9vw,9px)!important;font-weight:700!important;letter-spacing:.04em!important;line-height:1.2!important;text-shadow:0 1px 2px rgba(0,0,0,.9)!important;text-decoration:none!important;white-space:nowrap!important}
 #deckPanel .pile:last-child>.muted:not(.pile-caption){display:none!important}
-#deckPanel #topDiscard{position:relative!important;display:grid!important;place-items:center!important;width:100%!important;height:100%!important;aspect-ratio:5/7!important;margin:0!important;padding:0!important;overflow:hidden!important;border:1px solid #ebe3d0!important;border-radius:7%!important;background:#eee7d8!important;color:#211a12!important;box-shadow:0 2px 0 #e4d9c3,0 4px 0 #aaa08d,0 7px 12px #0009!important}
+#deckPanel #topDiscard{position:relative!important;display:grid!important;pointer-events:auto!important;place-items:center!important;width:100%!important;height:100%!important;aspect-ratio:5/7!important;margin:0!important;padding:0!important;overflow:hidden!important;border:1px solid #ebe3d0!important;border-radius:7%!important;background:#eee7d8!important;color:#211a12!important;box-shadow:0 2px 0 #e4d9c3,0 4px 0 #aaa08d,0 7px 12px #0009!important}
 #deckPanel #topDiscard:before,#deckPanel #topDiscard:after{display:none!important;content:none!important}
 #handPanel{z-index:22!important;pointer-events:none!important}
-#hand{position:absolute!important;top:54%!important;left:50%!important;width:22.8%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px 8px!important;margin:0!important;padding:0!important;transform:translateX(-50%) perspective(620px) rotateX(18deg)!important;transform-origin:center bottom!important;pointer-events:auto!important}
+#hand{position:absolute!important;top:54%!important;left:50%!important;width:12.3%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px 8px!important;margin:0!important;padding:0!important;transform:translateX(-50%) perspective(620px) rotateX(18deg)!important;transform-origin:center bottom!important;pointer-events:auto!important}
 #hand .slot{position:relative!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:5/7!important;margin:0!important;padding:0!important}
 #hand .slot .card{position:relative!important;display:grid!important;place-items:center!important;width:100%!important;height:100%!important;aspect-ratio:5/7!important;margin:0!important;padding:0!important;border:1px solid #ebe3d0!important;border-radius:7%!important;background:#1a273d!important;color:#d9ba6d!important;box-shadow:0 2px 0 #e5dbc7,0 5px 10px #0009,inset 0 0 0 1px #c5a358!important}
 #hand .slot .card.back{font-size:0!important}
@@ -757,7 +757,7 @@ body.game-active #gameViewport.game-viewport{display:flex!important;visibility:v
 #handPanel .btns button{font-size:clamp(8px,2vw,11px)!important;padding:5px 7px!important}
 #drawArea{position:absolute!important;top:75%!important;left:50%!important;transform:translateX(-50%)!important;z-index:29!important}
 #players .human-seat{left:50%!important;top:72.2%!important;width:24%!important;z-index:20!important}
-#players .human-seat .player-avatar{width:32%!important;min-width:32%!important;border-width:2px!important}
+#players .human-seat .player-avatar{width:62.5%!important;min-width:62.5%!important;border-width:2px!important}
 #players .human-seat .seat-profile b,#players .human-seat .seat-profile small{font-size:clamp(8px,2vw,10px)!important}
 #handPanel .hint,#handPanel>.row,#handPanel #handTitle,#handPanel #handScore{display:none!important}
 @media(max-width:390px){.top-hud{gap:1%!important;padding:0 .8%!important}.top-hud .hud-icon-btn{flex-basis:8%!important;width:8%!important}.top-hud .score-pill{font-size:clamp(6.5px,2.1vw,8.5px)!important;letter-spacing:-.02em!important}.top-hud .round-pill{font-size:clamp(7px,1.9vw,8.5px)!important;padding:0 1.5%!important}#hand{gap:5px 6px!important}#handPanel .btns{gap:3px!important}}
