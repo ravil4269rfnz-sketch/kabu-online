@@ -271,9 +271,39 @@ body.game-active #socialDock{display:none!important;visibility:hidden!important;
 body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #tableRoom,body.has-modal #tableRoom *{pointer-events:none!important}
 
 @media(max-width:390px){#players .human-seat{top:69.5%!important}}
+
+/* KABU FIX C — persistent penalty slots and centered private-card prompt */
+#hand.has-penalties{
+  width:27.75%!important;
+  left:54.625%!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+#hand.has-penalties .slot:nth-child(1){grid-column:1!important;grid-row:1!important}
+#hand.has-penalties .slot:nth-child(2){grid-column:2!important;grid-row:1!important}
+#hand.has-penalties .slot:nth-child(3){grid-column:1!important;grid-row:2!important}
+#hand.has-penalties .slot:nth-child(4){grid-column:2!important;grid-row:2!important}
+#hand.has-penalties .slot:nth-child(5){grid-column:3!important;grid-row:1!important}
+#hand.has-penalties .slot:nth-child(6){grid-column:3!important;grid-row:2!important}
+#hand .penalty-slot .card{border-color:#e8bd63!important;box-shadow:0 0 0 2px #e8bd6355,0 5px 12px #000b!important}
+#hand .penalty-slot small{position:absolute!important;left:50%!important;bottom:-13px!important;transform:translateX(-50%)!important;z-index:6!important;color:#ffd98b!important;font-size:7px!important;white-space:nowrap!important;text-shadow:0 1px 3px #000!important;pointer-events:none!important}
+#drawnCardToast.drawn-card-toast{position:fixed!important;inset:0!important;z-index:99980!important;display:none!important;align-items:center!important;justify-content:center!important;padding:12px!important;background:transparent!important;pointer-events:none!important}
+#drawnCardToast.drawn-card-toast.is-visible{display:flex!important}
+#drawnCardToast .drawn-toast-card{width:min(82vw,310px)!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:18px 16px!important;border:1px solid #e8bd63!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(19,48,67,.98),rgba(5,18,30,.98))!important;box-shadow:0 18px 55px #000c,inset 0 1px #fff2!important;color:#f5e8c8!important;pointer-events:none!important;text-align:center!important}
+#drawnCardToast .drawn-toast-label{font-size:10px!important;letter-spacing:2px!important;color:#f2d18d!important}
+#drawnCardToast .drawn-toast-preview{width:82px!important;height:112px!important;display:grid!important;place-items:center!important;border:2px solid #e7d9bd!important;border-radius:10px!important;background:#f7f2e7!important;color:#1b1f24!important;font-size:31px!important;font-weight:900!important;box-shadow:0 5px 16px #0009!important}
+#drawnCardToast .drawn-toast-preview.red{color:#c0262d!important}
+#drawnCardToast .drawn-toast-hint{max-width:270px!important;font-size:12px!important;line-height:1.45!important;color:#e5edf5!important}
+#drawnCardToast #drawnToastDiscard{pointer-events:auto!important;min-width:150px!important}
+#modal.modal.show{display:flex!important;align-items:center!important;justify-content:center!important}
+#modal .dialog{width:min(92vw,390px)!important;max-height:86dvh!important;margin:auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+#modal #modalText{display:block!important;visibility:visible!important;opacity:1!important;white-space:pre-line!important;font-size:14px!important;line-height:1.5!important;color:#edf3fa!important;margin:0 0 12px!important}
+@media(max-width:390px){
+ #hand.has-penalties{width:27.75%!important;left:54.625%!important}
+ #drawnCardToast .drawn-toast-card{width:min(86vw,300px)!important;padding:15px 12px!important}
+}
 </style>
 </head>
-<body data-kabu-build="2026-12-25-B">
+<body data-kabu-build="2026-12-25-C">
 <div id="introSplash" aria-label="Главное меню KABU">
  <div class="menu-art-stage">
   <img class="menu-art" src="1798128057226.jpg?v=20261225" alt="Главное меню KABU">
@@ -316,7 +346,7 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 </section>
 <div class="game-viewport" id="gameViewport"><section id="tableRoom" class="game-stage table-stage" aria-label="Игровой стол KABU"><img id="gameplayBackground" src="./1798175588518.jpg?v=kabu-approved-canvas-20261225-4" alt="" aria-hidden="true" draggable="false"><section class="panel" id="scorePanel"><div class="top-hud" aria-label="Панель управления"><button id="btnBackToMenu" class="hud-icon-btn" type="button" aria-label="В меню" title="В меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 7-7m-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="gameOpenSettings" class="hud-icon-btn" type="button" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0-5v2m0 13.6v2m9-8.8h-2m-14 0H3m15.36-6.36-1.42 1.42M7.06 16.94l-1.42 1.42m12.72 0-1.42-1.42M7.06 7.06 5.64 5.64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button id="hudScore" class="score-pill" type="button" aria-label="Открыть счёт" title="Открыть счёт">СЧЁТ · нажмите для просмотра</button><span class="round-pill" id="round">Раунд 1</span><button id="gameOpenChat" class="hud-icon-btn" type="button" aria-label="Чат" title="Чат"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3v-14Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13.5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><button class="score-open" id="openScore" type="button" aria-label="Открыть счёт" tabindex="-1"></button><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section><section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted pile-caption">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="pile"><span class="muted pile-caption">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
 <section class="panel" id="handPanel"><div class="row"><h2 id="handTitle">Твои карты</h2><span class="muted" id="handScore">Очки: —</span></div><div class="hint" id="hint">Твой ход: возьми карту из колоды или открытого сброса. Новая карта из колоды видна только тебе. Затем выбери одну свою карту для замены или сбрось новую карту.</div><button id="peek" class="memory-peek-pill" type="button">Посмотреть нижние 2</button><div class="hand" id="hand"></div><div class="draw-area" id="drawArea"><div class="draw-note">ТВОЯ ВЗЯТАЯ КАРТА — ВИДНА ТОЛЬКО ТЕБЕ</div><div class="card" id="drawnCard">—</div><button class="gold" id="discardDrawnBtn">Сбросить взятую карту</button></div><div class="btns"><button id="restart">Новая игра</button><button id="draw">Взять из колоды</button><button id="take">Взять сброс</button><button class="gold" id="kabu">Объявить KABU</button><button id="infiltrate">Вклиниться</button><button id="skipInfiltrate" disabled>Пропустить</button></div></section>
-<div id="kabuFx" aria-live="polite"></div><div id="particleLayer"></div><div id="drawnCardToast" class="drawn-card-toast" role="status" aria-live="polite" aria-hidden="true"><span class="drawn-toast-label">ВЗЯТАЯ КАРТА</span><span id="drawnToastPreview" class="drawn-toast-preview">—</span><button id="drawnToastDiscard" type="button">Сбросить</button></div><div id="memoryToast" class="memory-toast" role="status" aria-live="polite"><span>Запомните 2 нижние карты</span><button id="rememberBtn" type="button">ЗАПОМНИЛ</button><div class="memory-progress" aria-hidden="true"></div></div><div id="chatPanel" aria-label="Чат игроков"><div class="row"><b style="color:#f3d18a">💬 Чат KABU · офлайн</b><button id="closeChat">✕</button></div><div class="hint" style="font-size:10px">Пиши любые сообщения до 300 символов. Нажми ➤ или Enter для отправки. У каждого компьютера свой характер и манера общения.</div><div class="quick-phrases"><button data-phrase="Хороший ход!">Хороший ход!</button><button data-phrase="Попался!">Попался!</button><button data-phrase="Не повезло!">Не повезло!</button><button data-phrase="Кабу!">Кабу!</button><button data-phrase="Удачи!">Удачи!</button></div><div class="reaction-picker" id="chatEmojis"><button data-emoji="😂">😂</button><button data-emoji="😎">😎</button><button data-emoji="😡">😡</button><button data-emoji="😱">😱</button><button data-emoji="👍">👍</button><button data-emoji="❤️">❤️</button><button data-emoji="🤔">🤔</button><button data-emoji="🔥">🔥</button></div><div id="chatLog" aria-live="polite"><div class="chat-line"><b>KABU:</b> Добро пожаловать за игровой стол!</div></div><div id="chatComposer"><input id="chatInput" type="text" inputmode="text" autocomplete="off" maxlength="300" aria-label="Текст сообщения" placeholder="Напиши своё сообщение…"><button class="gold" id="sendChat">➤</button></div></div>
+<div id="kabuFx" aria-live="polite"></div><div id="particleLayer"></div><div id="drawnCardToast" class="drawn-card-toast" role="status" aria-live="polite" aria-hidden="true"><div class="drawn-toast-card"><span class="drawn-toast-label">ВЗЯТАЯ КАРТА</span><span id="drawnToastPreview" class="drawn-toast-preview">—</span><span id="drawnToastHint" class="drawn-toast-hint">Выбери действие с картой.</span><button id="drawnToastDiscard" type="button">Сбросить</button></div></div><div id="memoryToast" class="memory-toast" role="status" aria-live="polite"><span>Запомните 2 нижние карты</span><button id="rememberBtn" type="button">ЗАПОМНИЛ</button><div class="memory-progress" aria-hidden="true"></div></div><div id="chatPanel" aria-label="Чат игроков"><div class="row"><b style="color:#f3d18a">💬 Чат KABU · офлайн</b><button id="closeChat">✕</button></div><div class="hint" style="font-size:10px">Пиши любые сообщения до 300 символов. Нажми ➤ или Enter для отправки. У каждого компьютера свой характер и манера общения.</div><div class="quick-phrases"><button data-phrase="Хороший ход!">Хороший ход!</button><button data-phrase="Попался!">Попался!</button><button data-phrase="Не повезло!">Не повезло!</button><button data-phrase="Кабу!">Кабу!</button><button data-phrase="Удачи!">Удачи!</button></div><div class="reaction-picker" id="chatEmojis"><button data-emoji="😂">😂</button><button data-emoji="😎">😎</button><button data-emoji="😡">😡</button><button data-emoji="😱">😱</button><button data-emoji="👍">👍</button><button data-emoji="❤️">❤️</button><button data-emoji="🤔">🤔</button><button data-emoji="🔥">🔥</button></div><div id="chatLog" aria-live="polite"><div class="chat-line"><b>KABU:</b> Добро пожаловать за игровой стол!</div></div><div id="chatComposer"><input id="chatInput" type="text" inputmode="text" autocomplete="off" maxlength="300" aria-label="Текст сообщения" placeholder="Напиши своё сообщение…"><button class="gold" id="sendChat">➤</button></div></div>
 <div id="settingsPanel"><div class="row"><b style="color:#f3d18a">⚙️ Настройки эффектов</b><button id="closeSettings">✕</button></div><label>Громкость звуков <input id="sfxVolume" type="range" min="0" max="100" value="75"></label><label>Фоновая музыка <input id="musicVolume" type="range" min="0" max="100" value="65"></label><label>Анимации <input id="motionToggle" type="checkbox" checked></label><button id="soundToggle" type="button">♫ Звук: вкл.</button><button id="gameBackMenu" type="button" aria-label="Вернуться в главное меню">← В МЕНЮ</button><div class="hint">Музыка усилена. Настройки громкости действуют сразу; звук включается после первого касания экрана.</div></div>
 <div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle">KABU</h3><p id="modalText"></p><div id="modalChoices" class="btns"></div></div></div>
 </section>
@@ -660,10 +690,11 @@ function render(){
  $('players').querySelectorAll('.player').forEach(el=>el.onclick=()=>{if(infiltrationMode){openInfiltrationCards(+el.querySelector('[data-react-player]')?.dataset.reactPlayer)}});
  $('players').querySelectorAll('[data-react-player]').forEach(el=>el.onclick=e=>{e.stopPropagation();const i=+el.dataset.reactPlayer;if(infiltrationMode)openInfiltrationCards(i);else openReactionPicker(i)});
  $('handTitle').textContent='Твои карты';
+ $('hand').classList.toggle('has-penalties',!!(players[0]&&(players[0].penalties||[]).length));
  $('handScore').textContent=players[0]?'4 карты: 2 сверху и 2 снизу':'Очки: —';
  $('hand').innerHTML='';
  if(players.length){players[0].cards.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='';let e=document.createElement('div');const faceUp=phase==='peek'&&peekVisible&&i>=2;e.className='card '+(faceUp?'face-up ':'back ')+(faceUp&&red(c)?'red ':'')+(selected===i?'pick ':'')+(selectedInfiltrationSlot===i?'infiltration-selected ':'')+(kabuMotion?'deal-in':'');e.innerHTML=faceUp?faceMarkup(c):'';if(!c){e.className='card empty-slot';e.setAttribute('aria-label','Пустое место '+(i+1));slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot);return;}e.setAttribute('aria-label','Закрытая карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){selectedInfiltrationSlot=i;render();say('Карта выбрана. Нажми на открытый сброс, чтобы подтвердить вклинивание.')}else if(drawn){replace(i)}else{selected=i;render()}};slot.appendChild(num);slot.appendChild(e);let token=document.createElement('span');token.className='position-token hand-token';token.textContent=String(i+1);slot.appendChild(token);$('hand').appendChild(slot)})}
- if(turn===0&&players[0]&&(players[0].penalties||[]).length){players[0].penalties.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='Штрафная '+(i+1);let e=document.createElement('div');e.className='card back';e.textContent='!';e.setAttribute('aria-label','Закрытая штрафная карта '+(i+1));e.classList.toggle('infiltration-selected',selectedInfiltrationSlot===4+i);e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){selectedInfiltrationSlot=4+i;render();say('Штрафная карта выбрана. Нажми на открытый сброс, чтобы подтвердить вклинивание.')}else if(drawn)replace(4+i);};slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot)})}
+ if(players[0]&&(players[0].penalties||[]).length){players[0].penalties.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot penalty-slot';let num=document.createElement('small');num.textContent='Штрафная '+(i+1);let e=document.createElement('div');e.className='card back';e.textContent='!';e.setAttribute('aria-label','Закрытая штрафная карта '+(i+1));e.classList.toggle('infiltration-selected',selectedInfiltrationSlot===4+i);e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){selectedInfiltrationSlot=4+i;render();say('Штрафная карта выбрана. Нажми на открытый сброс, чтобы подтвердить вклинивание.')}else if(drawn)replace(4+i);};slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot)})}
  const area=$('drawArea');if(drawn&&turn===0){$('drawnCard').textContent=label(drawn);$('drawnCard').className='card'+(red(drawn)?' red':'');area.classList.add('show')}else{area.classList.remove('show')}$('discardDrawnBtn').classList.toggle('can-discard',!!(drawn&&turn===0&&drawnSource==='deck'));$('discardDrawnBtn').disabled=!(drawn&&turn===0&&drawnSource==='deck')||actionLock;
  const peekButton=$('peek');if(peekButton){const canPeek=turn===0&&!peeked&&phase==='peek';peekButton.disabled=!canPeek;peekButton.hidden=!canPeek;peekButton.textContent=peekVisible?'Запомнил':'Посмотреть нижние 2';}
  syncActionButtonsByPhase({
@@ -684,10 +715,15 @@ function hideDrawnCardToast(){
  toast.classList.remove('is-visible');toast.setAttribute('aria-hidden','true');
 }
 function syncDrawnCardToast(){
- const toast=$('drawnCardToast'),preview=$('drawnToastPreview');
+ const toast=$('drawnCardToast'),preview=$('drawnToastPreview'),hint=$('drawnToastHint'),discardButton=$('drawnToastDiscard');
  if(!toast)return;
- const visible=!!(phase==='play'&&turn===0&&drawn&&drawnSource==='deck'&&!actionLock);
- if(preview)preview.textContent=visible?label(drawn):'—';
+ const visible=!!(phase==='play'&&turn===0&&drawn&&!actionLock);
+ if(preview){preview.textContent=visible?label(drawn):'—';preview.classList.toggle('red',!!(visible&&red(drawn)));}
+ if(hint){
+  const rank=visible?String(drawn.r||'').toUpperCase():'';
+  hint.textContent=!visible?'':(['J','Q'].includes(rank)?'Дама / валет: при сбросе выбери — обменять закрытую карту соперника или отказаться.':drawnSource==='discard'?'Карта из сброса. Выбери свою карту для замены.':'Выбери свою карту для замены или сбрось взятую карту.');
+ }
+ if(discardButton)discardButton.hidden=!(visible&&drawnSource==='deck');
  toast.classList.toggle('is-visible',visible);
  toast.setAttribute('aria-hidden',visible?'false':'true');
 }
@@ -998,7 +1034,7 @@ if(infiltrateButton){
  };
 }const skipInfiltrateButton=$('skipInfiltrate');if(skipInfiltrateButton)skipInfiltrateButton.onclick=skipInfiltration;
 
-console.info('KABU UI BUILD: 2026-12-25-B');
+console.info('KABU UI BUILD: 2026-12-25-C');
 const kabuBuildElementIds=['tableRoom','scorePanel','handPanel','hand','players','deckPanel','topDiscard','msg','peek','draw','take','skipInfiltrate','kabu','infiltrate','modal','rulesBook','chatPanel','settingsPanel'];
 const kabuBuildElements=Object.fromEntries(kabuBuildElementIds.map(id=>[id,!!document.getElementById(id)]));
 const kabuBuildButtons=['draw','take','skipInfiltrate','kabu','infiltrate'];
