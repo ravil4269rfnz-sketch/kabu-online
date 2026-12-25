@@ -332,6 +332,9 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
   transform-origin:center top!important;
   z-index:10!important;
 }
+/* В режиме на двоих поменять местами верхний и нижний ряды карт соперника. */
+#players[data-player-count="2"] .player[data-seat-index="1"] .seat-cards > .seat-card:nth-child(-n+2){grid-row:2!important}
+#players[data-player-count="2"] .player[data-seat-index="1"] .seat-cards > .seat-card:nth-child(n+3){grid-row:1!important}
 </style>
 </head>
 <body data-kabu-build="2026-12-25-G">
