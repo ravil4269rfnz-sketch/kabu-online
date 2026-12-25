@@ -7,6 +7,10 @@ on:
       - main
     paths:
       - "index.html"
+      - "*.jpg"
+      - "*.webp"
+      - "*.svg"
+      - "online.html"
       - "package.json"
       - "capacitor.config.json"
       - ".github/workflows/build-kabu-android.yml"
@@ -37,6 +41,8 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/index.html
+          cp -f *.jpg *.webp *.svg www/
+          cp -f online.html www/ 2>/dev/null || true
           npm install
 
       - name: Generate Android project
