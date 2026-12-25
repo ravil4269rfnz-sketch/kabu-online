@@ -577,37 +577,34 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #tableRoom[data-player-count="6"] #deckPanel .table>.chip-rows{top:calc(50% - 11mm)!important;}
 #tableRoom[data-player-count="4"] #deckPanel .table>.chip-rows{top:calc(50% - 9mm)!important;}
 
-/* KABU FIX: show labels on the existing bottom action hitboxes */
-#tableRoom>.btns button:not(#restart){
-  color:#f8f4e9!important;
-  font-size:clamp(8px,2.45vw,11px)!important;
-  line-height:1.12!important;
-  font-weight:900!important;
-  letter-spacing:.01em!important;
-  text-align:center!important;
-  white-space:normal!important;
-  overflow:visible!important;
-  padding:3px 5px!important;
-  border:1px solid rgba(242,211,143,.88)!important;
-  background:linear-gradient(145deg,rgba(31,58,77,.97),rgba(9,25,40,.97))!important;
-  box-shadow:0 3px 9px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.16)!important;
-  text-shadow:0 1px 3px #000!important;
+/* KABU FIX 2: force readable text inside all five bottom action buttons. */
+#tableRoom>.btns button#draw,
+#tableRoom>.btns button#take,
+#tableRoom>.btns button#skipInfiltrate,
+#tableRoom>.btns button#kabu,
+#tableRoom>.btns button#infiltrate{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  visibility:visible!important;opacity:1!important;
+  color:#fff4dc!important;-webkit-text-fill-color:#fff4dc!important;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  font-size:clamp(9px,2.7vw,12px)!important;font-weight:950!important;
+  line-height:1.2!important;letter-spacing:0!important;text-indent:0!important;
+  white-space:normal!important;overflow:visible!important;
+  padding:3px 5px!important;text-align:center!important;
+  text-shadow:0 1px 4px #000,0 0 2px #000!important;
+  border:1px solid rgba(242,211,143,.95)!important;
+  background:linear-gradient(145deg,rgba(31,58,77,.99),rgba(9,25,40,.99))!important;
+  box-shadow:0 3px 9px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.18)!important;
 }
-#tableRoom>.btns #kabu{
-  color:#17263a!important;
+#tableRoom>.btns button#kabu{
+  color:#17263a!important;-webkit-text-fill-color:#17263a!important;
   background:linear-gradient(145deg,#fff0bd,#d39b42)!important;
-  border-color:#fff0bd!important;
-  text-shadow:none!important;
+  border-color:#fff0bd!important;text-shadow:none!important;
 }
-#tableRoom>.btns #infiltrate{
-  color:#fff4d6!important;
-  background:linear-gradient(145deg,rgba(20,103,86,.98),rgba(7,48,48,.98))!important;
+#tableRoom>.btns button#infiltrate{
+  color:#fff4d6!important;-webkit-text-fill-color:#fff4d6!important;
+  background:linear-gradient(145deg,#146756,#073030)!important;
 }
-#tableRoom>.btns #skipInfiltrate{
-  color:#e9f1f7!important;
-  background:linear-gradient(145deg,rgba(75,87,103,.97),rgba(31,42,56,.97))!important;
-}
-
 </style>
 </head>
 <body data-kabu-build="2026-12-25-S-direct-vertical-chips">
