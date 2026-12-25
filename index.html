@@ -309,20 +309,23 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 }
 
 
-/* KABU 2-player layout: opponent profile above a full-size 2x2 hand on the table. */
+/* KABU 2-player layout: anchor the opponent hand directly to the table felt.
+   The seat spans the whole stage; profile and cards use independent stage coordinates. */
 #players[data-player-count="2"] .player[data-seat-index="1"]{
+  top:0!important;
   height:100%!important;
   z-index:20!important;
 }
 #players[data-player-count="2"] .player[data-seat-index="1"] .seat-profile{
   position:absolute!important;
-  top:0!important;
+  top:9.2%!important;
   left:50%!important;
   width:100%!important;
   transform:translateX(-50%)!important;
 }
 #players[data-player-count="2"] .player[data-seat-index="1"] .seat-cards{
-  top:18.6%!important;
+  position:absolute!important;
+  top:34%!important;
   left:50%!important;
   width:77.1%!important;
   transform:translateX(-50%) perspective(480px) rotateX(38deg)!important;
