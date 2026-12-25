@@ -470,11 +470,11 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 }
 #tableRoom #players[data-player-count="3"] .player.seat-bot-1 .seat-cards,#tableRoom #players[data-player-count="3"] .player.seat-bot-2 .seat-cards{left:50%!important}
 
-/* 4-player tuning: lower the deck, discard and human seat/hand by 2 cm.
+/* 4-player tuning: lower only deck, discard and human seat/hand by a further 3 cm (5 cm total).
    Opponent seats and cards remain untouched. */
-#tableRoom[data-player-count="4"] #deckPanel .pile{top:calc(39.5% + 20mm)!important}
-#tableRoom[data-player-count="4"] #players .human-seat{top:calc(70.8% + 20mm)!important}
-#tableRoom[data-player-count="4"] #hand{top:calc(52.5% + 20mm)!important}
+#tableRoom[data-player-count="4"] #deckPanel .pile{top:calc(39.5% + 50mm)!important}
+#tableRoom[data-player-count="4"] #players .human-seat{top:calc(70.8% + 50mm)!important}
+#tableRoom[data-player-count="4"] #hand{top:calc(52.5% + 50mm)!important}
 
 </style>
 </head>
