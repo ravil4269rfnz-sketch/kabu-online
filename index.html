@@ -378,7 +378,7 @@ function render(){
  $('round').textContent='Раунд '+round;$('deckN').textContent=deck.length+' карт';
  let d=discard.length?discard[discard.length-1]:null;
  $('topDiscard').innerHTML=d?faceMarkup(d):'—';$('topDiscard').className='card '+(d&&red(d)?'red':'');
- const seatLayouts={2:[{x:50,y:25}],3:[{x:27,y:30},{x:73,y:30}],4:[{x:19,y:38},{x:81,y:38},{x:50,y:23}],5:[{x:16,y:43},{x:84,y:43},{x:31,y:25},{x:69,y:25}],6:[{x:14,y:48},{x:86,y:48},{x:25,y:28},{x:75,y:28},{x:50,y:22}]};const opp=seatLayouts[players.length]||seatLayouts[6];$('players').innerHTML=players.map((p,i)=>{const seat=i===0?{x:50,y:76}:opp[i-1];const {x,y}=seat;const avatars=['♛','🦊','🦅','🐺','🦁','🐉'];const profile=i?botProfiles[(i-1)%botProfiles.length]:null;return `<div class="player ${i===turn?'active':''} ${kabuMotion?'deal-in':''}" style="left:${x}%;top:${y}%"><div class="player-avatar avatar-${i%6}" data-react-player="${i}">${avatars[i%6]}</div><b>${p.name}</b>${profile?`<span class="player-personality">${profile.tag}</span>`:''}<small><span class="chip-dot"></span>${p.score} очков</small>${i===0?'':`<div class="seat-cards">${p.cards.map((c,j)=>`<div class="seat-card ${infiltrationMode?'target':''}" data-player="${i}" data-card="${j}" data-position="${j+1}"><span class="position-token">${j+1}</span></div>`).join('')}</div>`}</div>`}).join('');
+ const seatLayouts={2:[{x:50,y:25}],3:[{x:27,y:30},{x:73,y:30}],4:[{x:19,y:38},{x:81,y:38},{x:50,y:23}],5:[{x:16,y:43},{x:84,y:43},{x:31,y:25},{x:69,y:25}],6:[{x:14,y:48},{x:86,y:48},{x:25,y:28},{x:75,y:28},{x:50,y:22}]};const opp=seatLayouts[players.length]||seatLayouts[6];$('players').dataset.playerCount=players.length;$('players').innerHTML=players.map((p,i)=>{const seat=i===0?{x:50,y:76}:opp[i-1];const {x,y}=seat;const avatars=['♛','🦊','🦅','🐺','🦁','🐉'];const profile=i?botProfiles[(i-1)%botProfiles.length]:null;return `<div class="player ${i===turn?'active':''} ${kabuMotion?'deal-in':''}" style="left:${x}%;top:${y}%"><div class="player-avatar avatar-${i%6}" data-react-player="${i}">${avatars[i%6]}</div><b>${p.name}</b>${profile?`<span class="player-personality">${profile.tag}</span>`:''}<small><span class="chip-dot"></span>${p.score} очков</small>${i===0?'':`<div class="seat-cards">${p.cards.map((c,j)=>`<div class="seat-card ${infiltrationMode?'target':''}" data-player="${i}" data-card="${j}" data-position="${j+1}"><span class="position-token">${j+1}</span></div>`).join('')}</div>`}</div>`}).join('');
  $('players').querySelectorAll('.player').forEach(el=>el.onclick=()=>{if(infiltrationMode){openInfiltrationCards(+el.querySelector('[data-react-player]')?.dataset.reactPlayer)}});
  $('players').querySelectorAll('[data-react-player]').forEach(el=>el.onclick=e=>{e.stopPropagation();const i=+el.dataset.reactPlayer;if(infiltrationMode)openInfiltrationCards(i);else openReactionPicker(i)});
  $('handTitle').textContent='Твои карты';
@@ -884,5 +884,27 @@ body.game-active #handPanel .btns button.is-locked {
 }
 body.game-active #handPanel .btns button.is-cta {
   box-shadow:0 0 0 2px #e8bd63,0 0 10px #e8bd6388!important;
+}
+
+/* KABU UI micro-adjustment 2026-12-25: bot hands, deck badge, top controls.
+   Gameplay-only; #introSplash and game rules/state are not modified. */
+body.game-active #players .seat-cards{
+  grid-template-columns:repeat(2,clamp(14px,1.55vw,18px))!important;
+  grid-template-rows:repeat(2,clamp(19px,2vw,23px))!important;
+  gap:2px!important;
+  margin:1px auto 0!important;
+}
+body.game-active #players .seat-card{width:100%!important;height:100%!important}
+body.game-active #deckPanel .pile{top:45.1%!important}
+body.game-active #deckPanel .pile:first-child{left:33.5%!important}
+body.game-active #deckPanel .pile:last-child{left:66.5%!important}
+body.game-active #deckPanel #deckN{
+  top:50%!important;right:-34px!important;
+  transform:translateY(-50%)!important;z-index:6!important;
+}
+body.game-active #gameOpenSettings,
+body.game-active #gameOpenChat{
+  top:1.5%!important;height:3.2%!important;
+  min-height:0!important;margin:0!important;transform:none!important;
 }
 </style></body></html>
