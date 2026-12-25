@@ -720,4 +720,12 @@ body.game-active .card-corner.bottom{left:auto!important;top:auto!important;righ
 body.game-active .card-center{display:grid!important;place-items:center!important;font:900 clamp(20px,4vw,34px)/1 Georgia,serif!important;text-shadow:0 1px 1px #fff!important}
 body.game-active #topDiscard .card-center{font-size:clamp(20px,3.4vw,31px)!important}
 body.game-active #hand .card:not(.back){overflow:hidden!important}
+
+/* Final fit: keep the two piles fully inside the leather pads; seat the avatar in the lower medallion. */
+#deckPanel .pile{width:10.2%!important;top:44.4%!important}
+#deckPanel .pile:first-child{left:34.2%!important}
+#deckPanel .pile:last-child{left:65.9%!important}
+#players .player[data-react-player="0"] .player-avatar{width:72%!important;max-width:188px!important;margin:0 auto!important}
+#players .player[data-react-player="0"] b{position:absolute!important;top:76%!important;left:50%!important;transform:translateX(-50%)!important;white-space:nowrap!important}
+#players .player[data-react-player="0"] small{position:absolute!important;top:86%!important;left:50%!important;transform:translateX(-50%)!important;white-space:nowrap!important}
 </style></body></html>
