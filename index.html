@@ -895,6 +895,12 @@ body.game-active #players .seat-cards{
   margin:1px auto 0!important;
 }
 body.game-active #players .seat-card{width:100%!important;height:100%!important}
+/* Five opponents: use a tighter card grid so the upper side seats keep clear of pile captions. */
+body.game-active #players[data-player-count="6"] .seat-cards{
+  grid-template-columns:repeat(2,clamp(12px,1.35vw,16px))!important;
+  grid-template-rows:repeat(2,clamp(17px,1.8vw,20px))!important;
+  gap:1px!important;
+}
 body.game-active #deckPanel .pile{top:45.1%!important}
 body.game-active #deckPanel .pile:first-child{left:33.5%!important}
 body.game-active #deckPanel .pile:last-child{left:66.5%!important}
