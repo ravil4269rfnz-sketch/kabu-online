@@ -1,0 +1,9 @@
+{
+  "appId": "com.ravil.kabu",
+  "appName": "KABU",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
