@@ -453,6 +453,10 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #tableRoom #players[data-player-count="3"] .player.bot-seat .seat-cards{
   top:10.2%!important;
 }
+/* 3-player: lower only the opponent avatar/profile by 3 mm; keep cards fixed. */
+#tableRoom #players[data-player-count="3"] .player.bot-seat .seat-profile{
+  transform:translateY(3mm)!important;
+}
 /* FINAL FIX — 3-player opponent cards match the player's hand scale. */
 #tableRoom #players[data-player-count="3"] .player.bot-seat .seat-cards{
   width:77.1%!important;
