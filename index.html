@@ -448,11 +448,14 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 
 
 
-/* 3-player: move the first (upper) pair down below its original position;
-   keep the second (lower) pair exactly where the grid placed it. */
-#tableRoom #players[data-player-count="3"] .player.bot-seat .seat-cards > .seat-card:nth-child(-n+2){
-  position:relative!important;
-  top:54px!important;
+/* 3-player: move the complete 2x2 hand down so its first row
+   starts at the former lower-row position; the second row follows below. */
+#tableRoom #players[data-player-count="3"] .player.bot-seat .seat-cards{
+  top:31.2%!important;
+}
+#tableRoom #players[data-player-count="3"] .player.bot-seat .seat-cards > .seat-card{
+  position:static!important;
+  top:auto!important;
   transform:none!important;
 }
 /* FINAL FIX — 3-player opponent cards match the player's hand scale. */
