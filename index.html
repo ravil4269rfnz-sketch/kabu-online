@@ -110,7 +110,7 @@ body{background:radial-gradient(ellipse at center,#142b3d 0,#071321 78%)}main{ma
 <div class="mode-row"><label class="muted" for="difficulty">Сложность компьютера</label><select id="difficulty"><option value="easy">Лёгкая</option><option value="normal" selected>Средняя</option><option value="hard">Сложная</option></select></div>
 <div class="mode-row"><div><h2 style="margin:0">Новая партия</h2><div class="muted">Выбери количество участников</div></div><div class="row"><label class="muted">Игроки</label><select id="count"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><button class="gold" id="new">Начать</button></div></div>
 </section>
-<div class="game-viewport" id="gameViewport"><section id="tableRoom" class="game-stage" aria-label="Игровой стол KABU"><img id="gameplayBackground" src="./1798175588518.jpg?v=kabu-approved-canvas-20261225-4" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:0;pointer-events:none"><section class="panel" id="scorePanel"><div class="row score-topline"><button class="gold score-open" id="openScore" type="button">📊 СЧЁТ · нажми, чтобы посмотреть</button><div class="round-actions"><span class="muted" id="round">Раунд 1</span><button id="btnTopChat" type="button" aria-label="Открыть чат" title="Чат">💬</button><button id="btnBackToMenu" type="button" aria-label="Вернуться в главное меню" title="В меню">←</button></div></div><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section><section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted pile-caption">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="pile"><span class="muted pile-caption">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
+<div class="game-viewport" id="gameViewport"><section id="tableRoom" class="game-stage" aria-label="Игровой стол KABU"><img id="gameplayBackground" src="./1798175588518.jpg?v=kabu-approved-canvas-20261225-4" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:0;pointer-events:none"><section class="panel" id="scorePanel"><div class="row score-topline"><button class="gold score-open" id="openScore" type="button">📊 СЧЁТ</button><div class="round-actions"><span class="muted" id="round">Раунд 1</span><button id="btnTopChat" type="button" aria-label="Открыть чат" title="Чат">💬</button><button id="btnBackToMenu" type="button" aria-label="Вернуться в главное меню" title="В меню">←</button></div></div><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section><section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted pile-caption">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="pile"><span class="muted pile-caption">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
 <section class="panel" id="handPanel"><div class="row"><h2 id="handTitle">Твои карты</h2><span class="muted" id="handScore">Очки: —</span></div><div class="hint" id="hint">Твой ход: возьми карту из колоды или открытого сброса. Новая карта из колоды видна только тебе. Затем выбери одну свою карту для замены или сбрось новую карту.</div><div class="hand" id="hand"></div><div class="draw-area" id="drawArea"><div class="draw-note">ТВОЯ ВЗЯТАЯ КАРТА — ВИДНА ТОЛЬКО ТЕБЕ</div><div class="card" id="drawnCard">—</div><button class="gold" id="discardDrawnBtn">Сбросить взятую карту</button></div><div class="btns"><button id="restart">Новая игра</button><button id="peek">Посмотреть нижние 2</button><button id="draw">Взять из колоды</button><button id="take">Взять сброс</button><button class="gold" id="kabu">Объявить KABU</button><button id="infiltrate">Вклиниться</button><button id="skipInfiltrate" disabled>Пропустить</button></div></section>
 <div id="kabuFx" aria-live="polite"></div><div id="particleLayer"></div><div id="drawnCardToast" class="drawn-card-toast" role="status" aria-live="polite" aria-hidden="true"><span class="drawn-toast-label">ВЗЯТАЯ КАРТА</span><span id="drawnToastPreview" class="drawn-toast-preview">—</span><button id="drawnToastDiscard" type="button">Сбросить</button></div><div id="memoryToast" class="memory-toast" role="status" aria-live="polite"><span>Запомните 2 нижние карты</span><button id="rememberBtn" type="button">ЗАПОМНИЛ</button><div class="memory-progress" aria-hidden="true"></div></div><button id="gameOpenSettings" type="button" aria-label="Настройки"></button><button id="gameOpenChat" type="button" aria-label="Чат"></button>
 <div id="chatPanel" aria-label="Чат игроков"><div class="row"><b style="color:#f3d18a">💬 Чат KABU · офлайн</b><button id="closeChat">✕</button></div><div class="hint" style="font-size:10px">Пиши любые сообщения до 300 символов. Нажми ➤ или Enter для отправки. У каждого компьютера свой характер и манера общения.</div><div class="quick-phrases"><button data-phrase="Хороший ход!">Хороший ход!</button><button data-phrase="Попался!">Попался!</button><button data-phrase="Не повезло!">Не повезло!</button><button data-phrase="Кабу!">Кабу!</button><button data-phrase="Удачи!">Удачи!</button></div><div class="reaction-picker" id="chatEmojis"><button data-emoji="😂">😂</button><button data-emoji="😎">😎</button><button data-emoji="😡">😡</button><button data-emoji="😱">😱</button><button data-emoji="👍">👍</button><button data-emoji="❤️">❤️</button><button data-emoji="🤔">🤔</button><button data-emoji="🔥">🔥</button></div><div id="chatLog" aria-live="polite"><div class="chat-line"><b>KABU:</b> Добро пожаловать за игровой стол!</div></div><div id="chatComposer"><input id="chatInput" type="text" inputmode="text" autocomplete="off" maxlength="300" aria-label="Текст сообщения" placeholder="Напиши своё сообщение…"><button class="gold" id="sendChat">➤</button></div></div>
@@ -1331,4 +1331,104 @@ body.game-active #tableRoom #topDiscard.is-interactive{cursor:pointer!important;
   top:52%!important;max-width:84%!important;gap:5px!important;padding:4px 6px!important;
  }
 }
+
+/* KABU HUD cleanup — gameplay only; intro splash and game rules untouched. */
+body.game-active #tableRoom #scorePanel>.score-topline{
+  position:absolute!important;inset:1.2% 2.5% auto!important;
+  z-index:80!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:6px!important;
+  width:95%!important;min-height:34px!important;margin:0!important;padding:0!important;
+  pointer-events:none!important;background:transparent!important;border:0!important;
+}
+body.game-active #tableRoom #scorePanel>.score-topline>*{pointer-events:auto!important}
+body.game-active #tableRoom #scorePanel #btnBackToMenu{
+  order:0!important;flex:0 0 auto!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+  min-width:66px!important;min-height:31px!important;padding:5px 8px!important;
+  color:#ffe6ad!important;font-size:11px!important;font-weight:900!important;
+  white-space:nowrap!important;
+}
+body.game-active #tableRoom #scorePanel #btnBackToMenu:before{content:"← ";font-size:14px!important}
+body.game-active #tableRoom #scorePanel #openScore{
+  order:1!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;flex:1 1 auto!important;min-width:0!important;
+  max-width:none!important;min-height:31px!important;margin:0!important;padding:5px 7px!important;
+  overflow:visible!important;white-space:nowrap!important;text-overflow:clip!important;
+  font-size:11px!important;line-height:1!important;
+}
+body.game-active #tableRoom #scorePanel .round-actions{
+  order:2!important;display:flex!important;align-items:center!important;
+  justify-content:flex-end!important;flex:0 0 auto!important;gap:5px!important;
+}
+body.game-active #tableRoom #scorePanel #round{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  white-space:nowrap!important;font-size:11px!important;font-weight:900!important;
+  color:#f4dfb4!important;text-shadow:0 1px 3px #000!important;
+}
+body.game-active #tableRoom #scorePanel #btnTopChat{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 31px!important;width:31px!important;min-width:31px!important;
+  height:31px!important;min-height:31px!important;padding:0!important;
+  font-size:15px!important;line-height:1!important;
+}
+body.game-active #tableRoom #gameOpenSettings{
+  top:1.2%!important;left:auto!important;right:calc(2.5% + 39px)!important;
+  width:30px!important;height:31px!important;min-height:31px!important;
+  display:block!important;z-index:82!important;color:transparent!important;
+  overflow:visible!important;
+}
+body.game-active #tableRoom #gameOpenSettings:after{
+  content:"⚙"!important;position:absolute!important;inset:0!important;
+  display:grid!important;place-items:center!important;
+  color:#f4d58d!important;font-size:19px!important;line-height:1!important;
+  text-shadow:0 1px 3px #000,0 0 7px #d9b56d88!important;
+  pointer-events:none!important;
+}
+body.game-active #tableRoom #gameOpenChat{
+  top:1.2%!important;right:2.5%!important;width:31px!important;height:31px!important;
+  min-height:31px!important;z-index:81!important;
+}
+/* Keep one visible chat control in the HUD; the legacy hit target remains
+   transparent only because the header button forwards its click to it. */
+body.game-active #tableRoom #socialDock{display:none!important;pointer-events:none!important}
+body.game-active #tableRoom #deckPanel .pile .muted:not(.pile-caption){display:none!important}
+body.game-active #tableRoom #deckPanel .pile>.pile-caption{
+  color:#e8c98c!important;font-size:clamp(8px,1.8vw,10px)!important;
+  font-weight:950!important;letter-spacing:.065em!important;
+  text-shadow:0 1px 1px #000,0 2px 4px #000!important;
+  background:linear-gradient(180deg,#17251df2,#09140ff5)!important;
+  border:1px solid #b58a4c!important;box-shadow:inset 0 1px 0 #fff2,0 3px 8px #000c!important;
+}
+/* Consistent card-back proportions, gold edge and layered depth across seats,
+   the player's hand and the closed deck. */
+body.game-active #tableRoom #hand .slot .card.back,
+body.game-active #tableRoom #players .seat-card,
+body.game-active #tableRoom #deckPanel .pile:first-child>.card.back{
+  aspect-ratio:5/7!important;border:1px solid #e6c783!important;
+  border-radius:6px!important;
+  box-shadow:0 1px 0 #f1d99c,0 2px 0 #75552e,0 4px 0 #342515,
+    0 7px 11px #000b,inset 0 1px 0 #fff7,
+    inset 0 0 0 2px #e7c77b55,inset 0 0 9px #061525aa!important;
+}
+body.game-active #tableRoom #players .seat-card{
+  width:clamp(17px,3.1vw,25px)!important;
+  height:auto!important;min-height:0!important;
+  background:
+    repeating-linear-gradient(45deg,transparent 0 4px,#f1d38b20 4px 5px),
+    linear-gradient(145deg,#28516a 0%,#102f49 48%,#081b2c 100%)!important;
+  border-color:#e6c783!important;
+}
+body.game-active #tableRoom #deckPanel .pile:first-child>.card.back{
+  width:100%!important;height:auto!important;
+}
+@media(max-width:390px){
+  body.game-active #tableRoom #scorePanel>.score-topline{inset:1% 1.5% auto!important;width:97%!important;gap:4px!important}
+  body.game-active #tableRoom #scorePanel #btnBackToMenu{min-width:58px!important;font-size:10px!important}
+  body.game-active #tableRoom #scorePanel #openScore{font-size:10px!important;padding-inline:4px!important}
+  body.game-active #tableRoom #scorePanel #round{font-size:10px!important}
+  body.game-active #tableRoom #scorePanel #btnTopChat{flex-basis:28px!important;width:28px!important;min-width:28px!important}
+  body.game-active #tableRoom #gameOpenSettings{right:calc(2.5% + 34px)!important;width:26px!important}
+  body.game-active #tableRoom #players .seat-card{width:clamp(16px,3.5vw,21px)!important}
+}
+
 </style></body></html>
