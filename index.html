@@ -388,17 +388,17 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
   grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 5px!important;
   transform:translateX(-50%) perspective(480px) rotateX(38deg)!important;transform-origin:center top!important;z-index:10!important;
 }
-/* Opponent beside the human seat, not on the far/top edge. */
+/* Fifth player sits straight beside the human, parallel and at matching proportions. */
 #players[data-player-count="5"] .player[data-seat-index="4"]{
   left:17%!important;top:0!important;width:24%!important;height:100%!important;z-index:20!important;
 }
 #players[data-player-count="5"] .player[data-seat-index="4"] .seat-profile{
-  position:absolute!important;top:59%!important;left:50%!important;width:100%!important;transform:translateX(-50%)!important;
+  position:absolute!important;top:70.8%!important;left:50%!important;width:100%!important;transform:translateX(-50%)!important;
 }
 #players[data-player-count="5"] .player[data-seat-index="4"] .seat-cards{
-  position:absolute!important;top:42%!important;left:50%!important;width:77.1%!important;
+  position:absolute!important;top:52.5%!important;left:50%!important;width:77.1%!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 5px!important;
-  transform:translateX(-50%) perspective(480px) rotateX(-38deg)!important;transform-origin:center bottom!important;z-index:10!important;
+  transform:translateX(-50%)!important;z-index:10!important;
 }
 #players[data-player-count="5"] .human-seat{left:50%!important;top:70.8%!important}
 #players[data-player-count="5"] #hand{left:50%!important;top:52.5%!important}
