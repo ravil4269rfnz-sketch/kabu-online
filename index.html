@@ -448,9 +448,12 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 
 
 
-/* 3-player: lower only the upper card row; keep the lower row fixed. */
+/* 3-player: move the first (upper) pair down below its original position;
+   keep the second (lower) pair exactly where the grid placed it. */
 #tableRoom #players[data-player-count="3"] .player.bot-seat .seat-cards > .seat-card:nth-child(-n+2){
-  transform:translateY(18px)!important;
+  position:relative!important;
+  top:54px!important;
+  transform:none!important;
 }
 /* FINAL FIX — 3-player opponent cards match the player's hand scale. */
 #tableRoom #players[data-player-count="3"] .player.bot-seat .seat-cards{
