@@ -2345,4 +2345,42 @@ body.game-active .guide-panel{display:none!important}
  body.game-active #handPanel>#hand{width:48%!important}
  body.game-active #handPanel .btns button{font-size:8px!important}
 }
+
+/* KABU adaptive table: portrait keeps the compact table; landscape uses the full screen. */
+/* Avatar frame is a neutral placeholder; a future selected photo can sit inside it. */
+body.game-active #players .player-avatar{
+  position:relative!important;display:grid!important;place-items:center!important;
+  width:clamp(38px,10vw,54px)!important;height:clamp(38px,10vw,54px)!important;
+  margin:-18px auto 5px!important;overflow:hidden!important;border-radius:9px!important;
+  background:linear-gradient(145deg,#c8c8c8,#777)!important;
+  border:3px solid #d7c7a5!important;box-shadow:0 0 0 2px #33271b,0 4px 10px #000b!important;
+  color:#f8f4ec!important;text-shadow:0 1px 3px #333!important;
+}
+body.game-active #players .player-avatar img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border:0!important;border-radius:6px!important}
+@media (orientation:portrait){
+ body.game-active #tableRoom{left:50vw!important;top:50dvh!important;transform:translate(-50%,-50%)!important;width:min(100vw,58dvh)!important;height:min(100dvh,172.414vw)!important;aspect-ratio:928/1600!important}
+}
+@media (orientation:landscape){
+ body.game-active #tableRoom{left:0!important;top:0!important;transform:none!important;width:100vw!important;height:100dvh!important;aspect-ratio:auto!important}
+ body.game-active #kabuFullArtwork{object-fit:cover!important;object-position:center!important}
+ body.game-active #players .player{width:clamp(86px,13vw,126px)!important;padding:5px 5px!important}
+ body.game-active #players .player:nth-child(1){left:50%!important;top:82%!important}
+ body.game-active #players .player:nth-child(2){left:13%!important;top:50%!important}
+ body.game-active #players .player:nth-child(3){left:87%!important;top:50%!important}
+ body.game-active #players .player:nth-child(4){left:35%!important;top:15%!important}
+ body.game-active #players .player:nth-child(5){left:65%!important;top:15%!important}
+ body.game-active #players .player:nth-child(n+6){left:50%!important;top:30%!important}
+ body.game-active #players .player-avatar{width:clamp(34px,6vw,48px)!important;height:clamp(34px,6vw,48px)!important;margin:-12px auto 3px!important}
+ body.game-active #deckPanel{left:50%!important;top:43%!important;width:34%!important}
+ body.game-active #deckPanel .table{gap:22px!important}
+ body.game-active #handPanel>#hand{left:50%!important;top:76%!important;width:min(32vw,280px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:clamp(38px,12dvh,58px) clamp(38px,12dvh,58px)!important;gap:3px!important}
+ body.game-active #handPanel #draw{left:2%!important;top:76%!important;width:17%!important;height:9%!important}
+ body.game-active #handPanel #take{left:2%!important;top:87%!important;width:17%!important;height:9%!important}
+ body.game-active #handPanel #skipInfiltrate{left:79%!important;top:76%!important;width:19%!important;height:8%!important}
+ body.game-active #handPanel #kabu{left:79%!important;top:86%!important;width:19%!important;height:8%!important}
+ body.game-active #handPanel #infiltrate{left:79%!important;top:96%!important;width:19%!important;height:3.5%!important}
+ body.game-active #handPanel .btns button{font-size:clamp(9px,1.5vw,12px)!important}
+ body.game-active #handPanel #drawArea{left:50%!important;top:58%!important}
+ body.game-active #socialDock button{top:2%!important;width:7%!important;height:8%!important}
+}
 </style></body></html>
