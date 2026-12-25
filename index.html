@@ -499,12 +499,13 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 /* Shared chip basket: centered between the deck and the face-up discard in every player mode. */
 #deckPanel .chip-basket{
   position:absolute!important;left:50%!important;top:42.5%!important;
-  transform:translate(-50%,-50%)!important;width:9%!important;height:9%!important;
-  z-index:19!important;display:block!important;pointer-events:none!important;
-  filter:drop-shadow(0 3px 4px #0009);
+  transform:translate(-50%,-50%)!important;width:15%!important;height:14%!important;
+  z-index:999!important;display:block!important;visibility:visible!important;opacity:1!important;
+  pointer-events:none!important;overflow:visible!important;
+  filter:drop-shadow(0 4px 5px #000b);
 }
 #deckPanel .chip-basket .basket-body{
-  position:absolute;left:12%;bottom:3%;width:76%;height:43%;
+  position:absolute;left:8%;bottom:3%;width:84%;height:48%;
   border:1.5px solid #d8b765;border-top:2px solid #f0d58c;
   border-radius:3px 3px 48% 48%;
   background:linear-gradient(155deg,#1d684b 0%,#0d3c2d 65%,#09271f 100%);
@@ -517,13 +518,13 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
   box-shadow:0 1px 2px #0009;
 }
 #deckPanel .chip-basket .basket-chip{
-  position:absolute;z-index:2;width:31%;height:31%;top:19%;
+  position:absolute;z-index:2;width:28%;height:34%;top:7%;
   border-radius:50%;border:2px dashed #f6e7c4;
   box-shadow:0 2px 2px #000a,inset 0 0 0 2px #ffffff35;
 }
 #deckPanel .chip-basket .chip-red{left:17%;background:linear-gradient(145deg,#f36b62,#8e1d25)}
-#deckPanel .chip-basket .chip-blue{left:35%;top:8%;background:linear-gradient(145deg,#63a9e8,#174b8b)}
-#deckPanel .chip-basket .chip-gold{left:53%;background:linear-gradient(145deg,#f7df8c,#9c6a20)}
+#deckPanel .chip-basket .chip-blue{left:36%;top:0%;background:linear-gradient(145deg,#63a9e8,#174b8b)}
+#deckPanel .chip-basket .chip-gold{left:56%;top:11%;background:linear-gradient(145deg,#f7df8c,#9c6a20)}
 </style>
 </head>
 <body data-kabu-build="2026-12-25-I">
