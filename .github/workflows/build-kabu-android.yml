@@ -54,14 +54,14 @@ jobs:
       - name: Apply KABU launcher icon
         run: |
           sudo apt-get update
-          sudo apt-get install -y imagemagick
+          sudo apt-get install -y imagemagick librsvg2-bin
           RES=android/app/src/main/res
           mkdir -p "$RES/drawable-nodpi" "$RES/mipmap-anydpi-v26"
-          convert -background none assets/kabu-icon.svg -resize 432x432 "$RES/drawable-nodpi/kabu_icon.png"
+          rsvg-convert -w 432 -h 432 assets/kabu-icon.svg -o "$RES/drawable-nodpi/kabu_icon.png"
           for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
             set -- $spec
             mkdir -p "$RES/mipmap-$1"
-            convert -background none assets/kabu-icon.svg -resize "${2}x${2}" "$RES/mipmap-$1/ic_launcher.png"
+            rsvg-convert -w "$2" -h "$2" assets/kabu-icon.svg -o "$RES/mipmap-$1/ic_launcher.png"
             cp "$RES/mipmap-$1/ic_launcher.png" "$RES/mipmap-$1/ic_launcher_round.png"
           done
           cat > "$RES/mipmap-anydpi-v26/ic_launcher.xml" <<'XML'
