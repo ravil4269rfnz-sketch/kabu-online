@@ -448,10 +448,10 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 
 
 
-/* 3-player: preserve the four-card 2x2 grid and bring the whole hand
-   closer to the opponent avatar without moving individual cards. */
+/* 3-player: anchor the intact 2x2 hand just below each bot avatar.
+   The bot seat itself starts at 9.2% of the table, so keep this local offset small. */
 #tableRoom #players[data-player-count="3"] .player.bot-seat .seat-cards{
-  top:15.5%!important;
+  top:6.5%!important;
 }
 /* FINAL FIX — 3-player opponent cards match the player's hand scale. */
 #tableRoom #players[data-player-count="3"] .player.bot-seat .seat-cards{
