@@ -10,6 +10,7 @@ on:
       - "*.jpg"
       - "*.webp"
       - "*.svg"
+      - "assets/*.svg"
       - "online.html"
       - "package.json"
       - "capacitor.config.json"
@@ -49,6 +50,34 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+
+      - name: Apply KABU launcher icon
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          RES=android/app/src/main/res
+          mkdir -p "$RES/drawable-nodpi" "$RES/mipmap-anydpi-v26"
+          convert -background none assets/kabu-icon.svg -resize 432x432 "$RES/drawable-nodpi/kabu_icon.png"
+          for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
+            set -- $spec
+            mkdir -p "$RES/mipmap-$1"
+            convert -background none assets/kabu-icon.svg -resize "${2}x${2}" "$RES/mipmap-$1/ic_launcher.png"
+            cp "$RES/mipmap-$1/ic_launcher.png" "$RES/mipmap-$1/ic_launcher_round.png"
+          done
+          cat > "$RES/mipmap-anydpi-v26/ic_launcher.xml" <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/kabu_icon_background"/>
+              <foreground android:drawable="@drawable/kabu_icon"/>
+          </adaptive-icon>
+          XML
+          cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+          mkdir -p "$RES/values"
+          cat > "$RES/values/kabu_icon_colors.xml" <<'XML'
+          <resources>
+              <color name="kabu_icon_background">#061329</color>
+          </resources>
+          XML
 
       - name: Set portrait orientation
         run: |
