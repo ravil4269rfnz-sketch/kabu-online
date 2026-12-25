@@ -370,7 +370,7 @@ function syncActionButtonsByPhase(state){
  const offer=phase==='infiltration';
  setBtn('draw',active&&!!canDrawDeck,true);
  setBtn('take',active&&!!canDrawDiscard);
- setBtn('skipInfiltrate',offer&&!!canSkip);
+ setBtn('skipInfiltrate',offer&&!!canSkip,true);
  setBtn('kabu',active&&!!canKabu);
  setBtn('infiltrate',offer&&!!canInfiltrate,true);
 }
@@ -843,5 +843,46 @@ body.game-active #tableRoom #deckPanel .pile > .muted:first-child {
 }
 body.game-active #tableRoom #deckPanel .pile > .muted:last-child:not(#deckN) {
  display:none!important;
+}
+
+/* Gameplay-only layout correction. Keep introSplash unchanged. */
+body.game-active #tableRoom #hand {
+  left:50%!important; top:58%!important; width:28%!important;
+  height:auto!important; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:none!important; grid-auto-rows:auto!important;
+  gap:4px!important; align-items:start!important; justify-items:stretch!important;
+}
+body.game-active #tableRoom #hand .slot {
+  position:relative!important; inset:auto!important; width:100%!important;
+  height:auto!important; aspect-ratio:5/7!important; transform:none!important;
+}
+body.game-active #tableRoom #hand .slot .card {
+  position:relative!important; inset:auto!important; width:100%!important;
+  height:100%!important; margin:0!important;
+}
+body.game-active #tableRoom #scorePanel > .row {
+  left:12%!important; width:74%!important; top:1.5%!important;
+  box-sizing:border-box!important; gap:4px!important;
+}
+body.game-active #tableRoom #openScore {
+  flex:1 1 0!important; min-width:0!important; overflow:hidden!important;
+  white-space:nowrap!important; text-overflow:ellipsis!important;
+}
+body.game-active #tableRoom #round {flex:0 0 auto!important; white-space:nowrap!important}
+body.game-active #tableRoom #deckPanel .pile > .muted:first-child {
+  bottom:calc(100% + 9px)!important; white-space:nowrap!important;
+  font-size:clamp(7px,1.7vw,10px)!important;
+}
+body.game-active #tableRoom #deckPanel #deckN {
+  top:2px!important; right:2px!important; font-size:8px!important;
+  padding:1px 3px!important; min-width:0!important;
+}
+/* The background contains the button artwork: dim its disabled hit areas. */
+body.game-active #handPanel .btns button.is-locked {
+  background:rgba(12,9,7,.55)!important; border-radius:7px!important;
+  opacity:1!important; pointer-events:none!important;
+}
+body.game-active #handPanel .btns button.is-cta {
+  box-shadow:0 0 0 2px #e8bd63,0 0 10px #e8bd6388!important;
 }
 </style></body></html>
