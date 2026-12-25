@@ -232,7 +232,7 @@ document.addEventListener('pointerdown',()=>{if(!kabuMuted&&$('introSplash').sty
 document.addEventListener('click',e=>{if(e.target.closest('button,.hand .card,.seat-card')&&!e.target.closest('#introMute,#introEnter,#soundToggle'))kabuSound('tap')},{passive:true});
 
 const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-let deck=[],discard=[],players=[],turn=0,round=1,selected=-1,drawn=null,peeked=false,phase='setup',lastRound=null,actionLock=false,infiltrationUsed=false,pendingInfiltration=null,infiltrationMode=false,infiltrationTarget=-1,historyLog=[],botDifficulty='normal';
+let deck=[],discard=[],players=[],turn=0,round=1,selected=-1,drawn=null,drawnSource=null,peeked=false,phase='setup',lastRound=null,actionLock=false,infiltrationUsed=false,pendingInfiltration=null,infiltrationMode=false,infiltrationTarget=-1,historyLog=[],botDifficulty='normal';
 const KABU_STATS_KEY='kabu_career_stats_v1';
 let gameResultSaved=false;
 function loadCareerStats(){try{const x=JSON.parse(localStorage.getItem(KABU_STATS_KEY)||'{}');return {played:Math.max(0,+x.played||0),wins:Math.max(0,+x.wins||0),losses:Math.max(0,+x.losses||0)}}catch(e){return {played:0,wins:0,losses:0}}}
@@ -264,7 +264,7 @@ const botProfiles=[
 function botSay(index,custom){const p=players[index];if(!p)return;const profile=botProfiles[(index-1)%botProfiles.length];const msg=custom||profile.lines[Math.floor(Math.random()*profile.lines.length)];addChat(p.name+' · '+profile.tag,msg,'bot-chat');}
 function sendChatMessage(value){const input=$('chatInput');const msg=String(value||'').trim().slice(0,300);if(!msg)return;addChat('Ты',msg,'user-chat');input.value='';input.focus();if(players.length>1){const idx=1+Math.floor(Math.random()*(players.length-1));setTimeout(()=>{const p=players[idx];const profile=botProfiles[(idx-1)%botProfiles.length];let answer=profile.lines[Math.floor(Math.random()*profile.lines.length)];if(/кабу/i.test(msg))answer=profile.style==='bold'?'Рано праздновать! 😏':'Посмотрим на твои карты…';else if(/[?？]$/.test(msg))answer=profile.style==='calm'?'Скоро узнаем.':'А ты как думаешь? 😉';botSay(idx,answer)},650+Math.random()*1000)}}
 function logAction(t){historyLog.unshift(t);historyLog=historyLog.slice(0,10);$('history').innerHTML=historyLog.map(x=>'<div>'+x+'</div>').join('')}
-function showModal(title,text,buttons){document.querySelectorAll('.modal-reveal,.peek-cards,.card-grid').forEach(x=>x.remove());$('modalTitle').textContent=title;$('modalText').textContent=text;let box=$('modalChoices');box.innerHTML='';buttons.forEach(b=>{let el=document.createElement('button');el.textContent=b.label;el.className=b.gold?'gold':'';el.onclick=()=>{closeModal();b.run()};box.appendChild(el)});$('modal').classList.add('show')}
+function showModal(title,text,buttons){const mc=$('modalChoices');if(mc)mc.className='btns';document.querySelectorAll('.modal-reveal,.peek-cards,.card-grid').forEach(x=>x.remove());$('modalTitle').textContent=title;$('modalText').textContent=text;let box=$('modalChoices');box.innerHTML='';buttons.forEach(b=>{let el=document.createElement('button');el.textContent=b.label;el.className=b.gold?'gold':'';el.onclick=()=>{closeModal();b.run()};box.appendChild(el)});$('modal').classList.add('show')}
 function closeModal(){$('modal').classList.remove('show');document.querySelectorAll('.modal-reveal,.peek-cards').forEach(x=>x.remove())}
 const KABU_ACH_KEY='kabu_achievements_v1';
 function kabuLoadAchievements(){try{return Object.assign({firstWin:false,threeWins:false,tenWins:false,firstKabu:false,firstInfiltration:false,fiveInfiltrations:false,infiltrations:0},JSON.parse(localStorage.getItem(KABU_ACH_KEY)||'{}'))}catch(e){return {firstWin:false,threeWins:false,tenWins:false,firstKabu:false,firstInfiltration:false,fiveInfiltrations:false,infiltrations:0}}}
@@ -283,7 +283,7 @@ function kabuAnimateInitialDeal(){
  const deckRect=deckEl?.getBoundingClientRect();
  const sx=deckRect?deckRect.left+deckRect.width/2-stageRect.left:stageRect.width*.265;
  const sy=deckRect?deckRect.top+deckRect.height/2-stageRect.top:stageRect.height*.39;
- const caption=document.createElement('div');caption.className='kabu-deal-caption';caption.textContent='ДИЛЕР РАЗДАЁТ · '+players.length+' ИГРОКА';layer.appendChild(caption);
+ const caption=document.createElement('div');caption.className='kabu-deal-caption';caption.textContent='ДИЛЕР РАЗДАЁТ · '+players.length+' '+(players.length===2?'ИГРОКА':players.length>=5?'ИГРОКОВ':'ИГРОКА');layer.appendChild(caption);
  const playerEls=[...document.querySelectorAll('#players .player')];
  const seats=players.map((p,i)=>{
    const tableCards=[...(playerEls[i]?.querySelectorAll('.seat-card')||[])].slice(0,4);
@@ -309,7 +309,7 @@ function kabuAnimateInitialDeal(){
        const flights=t.points.map(point=>{
          const card=document.createElement('div');card.className='kabu-flying-card';card.setAttribute('aria-hidden','true');
          layer.appendChild(card);card.style.left=sx+'px';card.style.top=sy+'px';
-         const dx=point.x-sx,dy=point.y-sy,duration=80;
+         const dx=point.x-sx,dy=point.y-sy,duration=600;
          const animation=card.animate([
            {transform:'translate(-50%,-50%) rotate(-18deg) scale(.72)',opacity:0},
            {transform:`translate(calc(-50% + ${dx*.48}px),calc(-50% + ${dy*.48}px)) rotate(9deg) scale(1.04)`,opacity:1,offset:.58},
@@ -324,7 +324,7 @@ function kabuAnimateInitialDeal(){
          {transform:'translate(-50%,-50%) rotate(-35deg) scale(.82)',opacity:0},
          {transform:`translate(calc(-50% + ${dx*.42-9}px),calc(-50% + ${dy*.42-20}px)) rotate(8deg) scale(1.08)`,opacity:1,offset:.52},
          {transform:`translate(calc(-50% + ${dx-8}px),calc(-50% + ${dy-20}px)) rotate(28deg) scale(.92)`,opacity:0}
-       ],{duration:80,easing:'cubic-bezier(.22,.72,.22,1)',fill:'forwards'});
+       ],{duration:600,easing:'cubic-bezier(.22,.72,.22,1)',fill:'forwards'});
        kabuSound('deal');
        await Promise.all([...flights.map(f=>f.animation.finished.catch(()=>{})),handAnimation.finished.catch(()=>{})]);
        flights.forEach(f=>f.card.remove());hand.remove();
@@ -332,7 +332,7 @@ function kabuAnimateInitialDeal(){
          point.el.style.removeProperty('visibility');point.el.style.removeProperty('opacity');point.el.classList.add('dealt');
          point.el.animate([{filter:'brightness(1.8)',transform:'scale(1.16)'},{filter:'brightness(1)',transform:'scale(1)'}],{duration:260,easing:'ease-out'});
        });
-       await wait(0);
+       await wait(170);
      }
      caption.textContent='ВСЕМ '+players.length+' ИГРОКАМ РАЗДАНО ПО 4 КАРТЫ';await wait(180);
    }finally{
@@ -355,9 +355,9 @@ function render(){
  $('handTitle').textContent='Твои карты';
  $('handScore').textContent=players[0]?'4 карты: 2 сверху и 2 снизу':'Очки: —';
  $('hand').innerHTML='';
- if(players.length){players[0].cards.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='';let e=document.createElement('div');const faceUp=phase==='peek'&&i>=2;e.className='card '+(!faceUp?'back ':'')+(selected===i?'pick ':'')+(kabuMotion?'deal-in':'');e.innerHTML=faceUp?faceMarkup(c):'';if(!c){e.className='card empty-slot';e.setAttribute('aria-label','Пустое место '+(i+1));slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot);return;}e.setAttribute('aria-label','Закрытая карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){attemptInfiltration(0,i,pendingInfiltration.card)}else if(drawn){replace(i)}else{selected=i;render()}};slot.appendChild(num);slot.appendChild(e);let token=document.createElement('span');token.className='position-token hand-token';token.textContent=String(i+1);slot.appendChild(token);$('hand').appendChild(slot)})}
+ if(players.length){players[0].cards.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='';let e=document.createElement('div');const faceUp=phase==='peek'&&peeked&&i>=2;e.className='card '+(!faceUp?'back ':'')+(selected===i?'pick ':'')+(kabuMotion?'deal-in':'');e.innerHTML=faceUp?faceMarkup(c):'';if(!c){e.className='card empty-slot';e.setAttribute('aria-label','Пустое место '+(i+1));slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot);return;}e.setAttribute('aria-label','Закрытая карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){attemptInfiltration(0,i,pendingInfiltration.card)}else if(drawn){replace(i)}else{selected=i;render()}};slot.appendChild(num);slot.appendChild(e);let token=document.createElement('span');token.className='position-token hand-token';token.textContent=String(i+1);slot.appendChild(token);$('hand').appendChild(slot)})}
  if(turn===0&&players[0]&&(players[0].penalties||[]).length){players[0].penalties.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='Штрафная '+(i+1);let e=document.createElement('div');e.className='card back';e.textContent='!';e.setAttribute('aria-label','Закрытая штрафная карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration)attemptInfiltration(0,4+i,pendingInfiltration.card);else if(drawn)replace(4+i);};slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot)})}
- const area=$('drawArea');if(drawn&&turn===0){$('drawnCard').textContent=label(drawn);$('drawnCard').className='card'+(red(drawn)?' red':'');area.classList.add('show')}else{area.classList.remove('show')}
+ const area=$('drawArea');if(drawn&&turn===0){$('drawnCard').textContent=label(drawn);$('drawnCard').className='card'+(red(drawn)?' red':'');area.classList.add('show')}else{area.classList.remove('show')}$('discardDrawnBtn').style.display=drawn&&turn===0&&drawnSource==='deck'?'inline-flex':'none';$('discardDrawnBtn').disabled=!(drawn&&turn===0&&drawnSource==='deck')||actionLock;
  $('peek').disabled=turn!==0||peeked||phase!=='peek';$('draw').disabled=actionLock||turn!==0||phase!=='play'||!!drawn;$('take').disabled=actionLock||turn!==0||phase!=='play'||!!drawn||!discard.length;$('kabu').disabled=actionLock||turn!==0||phase!=='play';
  $('infiltrate').disabled=!pendingInfiltration||infiltrationMode; $('infiltrate').textContent=infiltrationMode?'Выбери карту…':'Вклиниться'; $('skipInfiltrate').disabled=!pendingInfiltration; $('hand').style.pointerEvents=infiltrationMode?'auto':'auto';
 }
@@ -378,11 +378,11 @@ function confirmRemember(){
  setTimeout(()=>{phase='play';render();document.querySelectorAll('#hand .slot:nth-child(n+3) .card').forEach(card=>card.animate([{transform:'rotateY(-90deg)'},{transform:'rotateY(0deg)'}],{duration:280,easing:'ease-out'}));say('Твой ход. Возьми карту из колоды или открытого сброса.')},270);
 }
 
-function drawFromDeck(){if(actionLock||turn!==0||phase!=='play'||drawn)return;if(!deck.length){say('Колода закончилась — перемешиваем сброс, оставляя верхнюю карту.');let top=discard.pop();deck=shuffle(discard);discard=[top];if(!deck.length)return}drawn=deck.pop();kabuSound('draw');$('drawnCard').classList.remove('card-enter');void $('drawnCard').offsetWidth;$('drawnCard').classList.add('card-enter');say('Карта показана только тебе. Нажми на одну из четырёх своих карт, чтобы заменить её, или сбрось взятую карту.');render()}
-function takeDiscard(){if(actionLock||turn!==0||phase!=='play'||drawn||!discard.length)return;drawn=discard.pop();kabuSound('take');$('drawnCard').classList.remove('card-enter');void $('drawnCard').offsetWidth;$('drawnCard').classList.add('card-enter');say('Ты взял верхнюю карту открытого сброса. Выбери одну из четырёх своих карт для замены.');render()}
-function replace(i){if(actionLock||turn!==0||phase!=='play'||!drawn||!slotGet(players[0],i))return;actionLock=true;render();let old=slotGet(players[0],i),taken=drawn;slotSet(players[0],i,taken);kabuSound('swap');discard.push(old);drawn=null;selected=-1;logAction('Ты заменил карту: '+slotName(i)+'; в сброс открыта '+label(old)+'. Проверяем действие сброшенной карты.');say('Замена выполнена. Сброшенная карта '+label(old)+' открыта всем; проверяем её специальное действие.');render();resolveAction(old,0,()=>offerInfiltration(old,()=>nextTurn()))}
-function discardDrawn(){if(actionLock||turn!==0||phase!=='play'||!drawn)return;actionLock=true;let c=drawn;drawn=null;kabuSound('drop');discard.push(c);selected=-1;logAction('Ты сбросил '+label(c)+' из колоды в открытый сброс.');render();say('Карта открыта всем. Выполняется её специальное действие.');resolveAction(c,0,()=>offerInfiltration(c,()=>nextTurn()))}
-function nextTurn(){actionLock=false;drawn=null;selected=-1;infiltrationUsed=false;turn=(turn+1)%players.length;render();if(turn!==0){say(players[turn].name+' думает и делает ход…');botReaction();setTimeout(botTurn,2800)}else say('Твой ход. Не спеши: выбери действие.')}
+function drawFromDeck(){if(actionLock||turn!==0||phase!=='play'||drawn)return;if(!deck.length){say('Колода закончилась — перемешиваем сброс, оставляя верхнюю карту.');let top=discard.pop();deck=shuffle(discard);discard=[top];if(!deck.length)return}drawn=deck.pop();drawnSource='deck';kabuSound('draw');$('drawnCard').classList.remove('card-enter');void $('drawnCard').offsetWidth;$('drawnCard').classList.add('card-enter');say('Карта показана только тебе. Нажми на одну из четырёх своих карт, чтобы заменить её, или сбрось взятую карту.');render()}
+function takeDiscard(){if(actionLock||turn!==0||phase!=='play'||drawn||!discard.length)return;drawn=discard.pop();drawnSource='discard';kabuSound('take');$('drawnCard').classList.remove('card-enter');void $('drawnCard').offsetWidth;$('drawnCard').classList.add('card-enter');say('Ты взял верхнюю карту открытого сброса. Выбери одну из четырёх своих карт для замены.');render()}
+function replace(i){if(actionLock||turn!==0||phase!=='play'||!drawn||!slotGet(players[0],i))return;actionLock=true;render();let old=slotGet(players[0],i),taken=drawn;slotSet(players[0],i,taken);kabuSound('swap');discard.push(old);drawn=null;drawnSource=null;selected=-1;logAction('Ты заменил карту: '+slotName(i)+'; в сброс открыта '+label(old)+'. Проверяем действие сброшенной карты.');say('Замена выполнена. Сброшенная карта '+label(old)+' открыта всем; проверяем её специальное действие.');render();resolveAction(old,0,()=>offerInfiltration(old,()=>nextTurn()))}
+function discardDrawn(){if(drawnSource!=='deck')return;if(actionLock||turn!==0||phase!=='play'||!drawn)return;actionLock=true;let c=drawn;drawn=null;drawnSource=null;kabuSound('drop');discard.push(c);selected=-1;logAction('Ты сбросил '+label(c)+' из колоды в открытый сброс.');render();say('Карта открыта всем. Выполняется её специальное действие.');resolveAction(c,0,()=>offerInfiltration(c,()=>nextTurn()))}
+function nextTurn(){actionLock=false;drawn=null;drawnSource=null;selected=-1;infiltrationUsed=false;turn=(turn+1)%players.length;render();if(turn!==0){say(players[turn].name+' думает и делает ход…');botReaction();setTimeout(botTurn,2800)}else say('Твой ход. Не спеши: выбери действие.')}
 function cardButtons(title,text,items,onPick,back){
  $('modalTitle').textContent=title;$('modalText').textContent=text;const box=$('modalChoices');box.innerHTML='';
  items.forEach(item=>{const b=document.createElement('button');b.textContent=item.label;b.className=(item.gold?'gold ':'')+(item.card?'card-choice':'');b.onclick=()=>{closeModal();onPick(item.value)};box.appendChild(b)});
@@ -554,8 +554,8 @@ function botTurn(){
 }
 
 function announceKabu(){
- kabuAward('firstKabu','Первое объявление KABU');
  if(actionLock||turn!==0||!players.length||['last','between','setup'].includes(phase))return;
+ kabuAward('firstKabu','Первое объявление KABU');
  actionLock=true;render();
  const beginLast=()=>{actionLock=false;phase='last';lastRound=players.length-1;say('Ты объявил KABU. Каждый соперник получает последний ход. Если сумма больше 5, тебе начислится +20 очков.');turn=(turn+1)%players.length;render();setTimeout(lastTurn,1800)};
  if(drawn){const c=drawn;drawn=null;discard.push(c);logAction('Перед объявлением KABU ты открыл в сбросе '+label(c)+'.');render();say('Карта открыта в сбросе. Если у неё есть специальное действие, сначала выполни его.');resolveAction(c,0,beginLast)}else beginLast();
@@ -576,10 +576,10 @@ function lastTurn(){
 }
 function scoreBreakdown(){return players.map((p,i)=>({name:p.name,total:Number(p.score)||0}))}
 function openScoreboard(){const rows=scoreBreakdown(),st=loadCareerStats();const body=rows.map((r,i)=>(i+1)+'. '+r.name+'\n   Всего очков: '+r.total).join('\n\n')+'\n\nМОЯ СТАТИСТИКА\nСыграно: '+st.played+' · Побед: '+st.wins+' · Поражений: '+st.losses+'\n\nОчки за карты добавляются после завершения раунда.';showModal('СЧЁТ · Раунд '+round,body,[{label:'Закрыть',gold:true,run:()=>{}}])}
-function finishRound(){let rows=[];players.forEach((p,i)=>{let s=total(p),add=i===0?(s<=5?0:20):s;const before=p.score;p.score+=add;let reset=p.score===99;if(reset)p.score=0;rows.push({name:p.name,cards:s,add,before,total:p.score,reset})});let loser=players.find(p=>p.score>=100);if(loser&&!gameResultSaved){const st=saveCareerResult(loser!==players[0]);if(loser!==players[0]){kabuAward('firstWin','Первая победа');if(st.wins>=3)kabuAward('threeWins','Три победы');if(st.wins>=10)kabuAward('tenWins','Десять побед');}}let lines=rows.map((r,i)=>(i+1)+'. '+r.name+'\n   Карты: '+r.cards+' очков\n   Начислено: +'+r.add+'\n   Было: '+r.before+' → Стало: '+r.total+(r.reset?' (сброс 99 до 0)':'')).join('\n\n');showModal(loser?(loser===players[0]?'ПАРТИЯ ОКОНЧЕНА':'🏆 ПОБЕДА!'):'Итоги раунда',lines+(loser?'\n\n'+(loser===players[0]?'Ты проиграл. В следующий раз отыграемся!':'Ты выиграл! '+loser.name+' набрал 100 очков.') :''),[{label:loser?'Новая игра':'Следующий раунд',gold:true,run:()=>{if(loser){start()}else{round++;players.forEach(p=>{p.cards=deck.splice(0,4);p.penalties=[]});if(deck.length<players.length*4)deck=newDeck();discard=[deck.pop()];turn=0;peeked=false;phase='peek';render();say('Новый раунд. Посмотри две нижние карты.')}}}]);if(loser){const dlg=document.querySelector('#modal .dialog');if(dlg)dlg.classList.add(loser===players[0]?'kabu-defeat':'kabu-victory');if(loser!==players[0]){kabuSound('win');kabuGoldBurst()}}phase='between';render()}
+function finishRound(){let rows=[];players.forEach((p,i)=>{let s=total(p),add=i===0?(s<=5?0:20):s;const before=p.score;p.score+=add;let reset=p.score===99;if(reset)p.score=0;rows.push({name:p.name,cards:s,add,before,total:p.score,reset})});let loser=players.find(p=>p.score>=100);if(loser&&!gameResultSaved){const st=saveCareerResult(loser!==players[0]);if(loser!==players[0]){kabuAward('firstWin','Первая победа');if(st.wins>=3)kabuAward('threeWins','Три победы');if(st.wins>=10)kabuAward('tenWins','Десять побед');}}let lines=rows.map((r,i)=>(i+1)+'. '+r.name+'\n   Карты: '+r.cards+' очков\n   Начислено: +'+r.add+'\n   Было: '+r.before+' → Стало: '+r.total+(r.reset?' (сброс 99 до 0)':'')).join('\n\n');showModal(loser?(loser===players[0]?'ПАРТИЯ ОКОНЧЕНА':'🏆 ПОБЕДА!'):'Итоги раунда',lines+(loser?'\n\n'+(loser===players[0]?'Ты проиграл. В следующий раз отыграемся!':'Ты выиграл! '+loser.name+' набрал 100 очков.') :''),[{label:loser?'Новая игра':'Следующий раунд',gold:true,run:()=>{if(loser){start()}else{round++;if(deck.length<players.length*4)deck=newDeck();players.forEach(p=>{p.cards=deck.splice(0,4);p.penalties=[]});discard=[deck.pop()];turn=0;peeked=false;drawn=null;drawnSource=null;phase='peek';render();peekOwn();say('Новый раунд. Посмотри две нижние карты.')}}}]);if(loser){const dlg=document.querySelector('#modal .dialog');if(dlg)dlg.classList.add(loser===players[0]?'kabu-defeat':'kabu-victory');if(loser!==players[0]){kabuSound('win');kabuGoldBurst()}}phase='between';render()}
 function openReactionPicker(target=0){showModal('Выбери эмоцию','Реакция появится над выбранным игроком.',[]);const box=$('modalChoices');box.className='reaction-picker';['😂','😎','😡','😱','👍','👎','❤️','🤔','🔥','👏'].forEach(em=>{const b=document.createElement('button');b.textContent=em;b.onclick=()=>{closeModal();reactPlayer(target,em)};box.appendChild(b)})}
 $('openChat').onclick=()=>{$('settingsPanel').classList.remove('show');$('chatPanel').classList.toggle('show');if($('chatPanel').classList.contains('show'))setTimeout(()=>$('chatInput').focus(),80)};$('closeChat').onclick=()=>$('chatPanel').classList.remove('show');$('openSettings').onclick=()=>{$('chatPanel').classList.remove('show');$('settingsPanel').classList.toggle('show')};$('closeSettings').onclick=()=>$('settingsPanel').classList.remove('show');$('gameOpenChat').onclick=()=>{$('settingsPanel').classList.remove('show');$('chatPanel').classList.toggle('show');if($('chatPanel').classList.contains('show'))setTimeout(()=>$('chatInput').focus(),80)};$('gameOpenSettings').onclick=()=>{$('chatPanel').classList.remove('show');$('settingsPanel').classList.toggle('show')};$('sendChat').onclick=()=>sendChatMessage($('chatInput').value);$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMessage($('chatInput').value)}});document.querySelectorAll('[data-phrase]').forEach(b=>b.onclick=()=>sendChatMessage(b.dataset.phrase));document.querySelectorAll('[data-emoji]').forEach(b=>b.onclick=()=>reactPlayer(0,b.dataset.emoji));$('sfxVolume').oninput=e=>{kabuSfxVolume=+e.target.value/100};$('musicVolume').oninput=e=>{kabuMusicVolume=+e.target.value/100;ambientNodes.forEach(n=>{try{n.gain.setTargetAtTime(.34*kabuMusicVolume,n.context.currentTime,.1)}catch(x){}})};$('motionToggle').onchange=e=>{kabuMotion=e.target.checked;document.body.classList.toggle('no-motion',!kabuMotion)};
-$('openScore').onclick=openScoreboard;$('openStatsMenu').onclick=openCareerStats;$('openAchievements').onclick=kabuOpenAchievements;$('new').onclick=start;$('restart').onclick=()=>{if(confirm('Начать новую партию?'))start()};$('modeComputer').onclick=()=>{document.querySelectorAll('.mode-option').forEach(x=>x.classList.remove('selected'));$('modeComputer').classList.add('selected')};$('peek').onclick=peekOwn;$('rememberBtn').onclick=confirmRemember;$('draw').onclick=drawFromDeck;$('take').onclick=takeDiscard;$('discardDrawnBtn').onclick=discardDrawn;$('kabu').onclick=announceKabu;$('infiltrate').onclick=startInfiltrationPick;$('skipInfiltrate').onclick=skipInfiltration;
+$('openScore').onclick=openScoreboard;$('openStatsMenu').onclick=openCareerStats;const achBtn=$('openAchievements');if(achBtn)achBtn.onclick=kabuOpenAchievements;$('new').onclick=start;$('restart').onclick=()=>{if(confirm('Начать новую партию?'))start()};$('modeComputer').onclick=()=>{document.querySelectorAll('.mode-option').forEach(x=>x.classList.remove('selected'));$('modeComputer').classList.add('selected')};$('peek').onclick=peekOwn;$('rememberBtn').onclick=confirmRemember;$('draw').onclick=drawFromDeck;$('take').onclick=takeDiscard;$('discardDrawnBtn').onclick=discardDrawn;$('kabu').onclick=announceKabu;$('infiltrate').onclick=startInfiltrationPick;$('skipInfiltrate').onclick=skipInfiltration;
 </script><style id="kabu-game-stage">
 /* Единая сцена 928×1600. Все координаты ниже — проценты от .game-stage. */
 body.game-active{height:100vh;min-height:100vh;overflow:hidden;background:#140d08!important}
@@ -732,4 +732,31 @@ body.game-active #hand .card:not(.back){overflow:hidden!important}
 /* Render exactly one gold K on every card back (the markup's fallback letter is visually suppressed). */
 body.game-active .card.back{font-size:0!important}
 body.game-active .card.back:after{font-size:clamp(16px,2.2vw,23px)!important}
+
+/* KABU точечная коррекция игрового экрана; #introSplash не затрагивается. */
+#players .player-avatar{background-color:transparent!important}
+#deckPanel .pile .muted,#deckPanel #msg{display:block!important}
+#deckPanel #msg{position:absolute!important;top:calc(100% + 8px)!important;left:50%!important;transform:translateX(-50%)!important;width:220%!important;max-width:72vw!important;text-align:center!important;font-size:clamp(8px,1.4vw,12px)!important;line-height:1.25!important;color:#ffe8b0!important;text-shadow:0 1px 4px #000!important;pointer-events:none!important}
+#scorePanel>.row{display:flex!important;pointer-events:auto!important}
+#openScore{display:block!important;pointer-events:auto!important;position:relative!important;z-index:18!important}
+#scorePanel{pointer-events:auto!important}
+#handPanel #discardDrawnBtn{display:none;position:absolute!important;left:50%!important;top:82%!important;transform:translateX(-50%)!important;width:44%!important;height:auto!important;min-height:28px!important;padding:5px 8px!important;border:1px solid #e7c77d!important;border-radius:7px!important;background:linear-gradient(145deg,#b88736,#5e3b13)!important;color:#fff2c9!important;font-size:10px!important;line-height:1.2!important;pointer-events:auto!important;z-index:22!important}
+#handPanel #drawArea{top:75%!important;left:50%!important;width:min(48%,210px)!important;max-width:48%!important;padding:4px!important;margin:0!important;gap:4px!important;z-index:19!important}
+#handPanel #drawArea.show{display:flex!important;flex-direction:row!important;align-items:center!important}
+#handPanel #drawArea .draw-note{font-size:8px!important;line-height:1.1!important}
+#players .player b,#players .player small{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#players .player{min-width:0!important}
+#memoryToast{top:69%!important;width:58%!important}
+#players .player[data-react-player="0"] b{top:82%!important}
+#players .player[data-react-player="0"] small{top:91%!important}
+@media(max-width:420px){
+ #deckPanel #msg{width:250%!important;max-width:76vw!important;font-size:8px!important}
+ #players .player{width:19%!important;max-width:19%!important}
+ #players .player b,#players .player small{max-width:72px!important;font-size:8px!important}
+ #memoryToast{top:70%!important;width:66%!important}
+ #handPanel #drawArea{top:74%!important;width:46%!important}
+}
+@media(min-width:421px){
+ #players .player{max-width:19%!important}
+}
 </style></body></html>
