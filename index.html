@@ -933,6 +933,31 @@ function kabuPortalActionButtons(){
  if(!controls)return;
  if(controls.parentElement!==stage)stage.appendChild(controls);
  controls.dataset.kabuPortal='tableRoom';
+ /* Keep transparent tap areas locked to the table's own 9:16 coordinate space. */
+ stage.style.setProperty('position','relative','important');
+ controls.style.setProperty('position','absolute','important');
+ ['left','top','right','bottom'].forEach(p=>controls.style.setProperty(p,'0','important'));
+ controls.style.setProperty('width','100%','important');
+ controls.style.setProperty('height','100%','important');
+ controls.style.setProperty('margin','0','important');
+ controls.style.setProperty('padding','0','important');
+ controls.style.setProperty('transform','none','important');
+ controls.style.setProperty('pointer-events','none','important');
+ const hitboxes={
+  draw:['3.5%','84.5%','45%','6.3%'],
+  take:['51.5%','84.5%','45%','6.3%'],
+  skipInfiltrate:['3.5%','92%','29%','6.5%'],
+  kabu:['35.5%','92%','29%','6.5%'],
+  infiltrate:['67.5%','92%','29%','6.5%']
+ };
+ Object.entries(hitboxes).forEach(([id,box])=>{
+  const button=controls.querySelector('#'+id);
+  if(!button)return;
+  const styles={position:'absolute',display:'block','min-width':'0','min-height':'0',margin:'0',padding:'0',border:'1px solid transparent',background:'transparent',color:'transparent','font-size':'0','line-height':'0','box-shadow':'none','text-shadow':'none',transform:'none','touch-action':'manipulation','z-index':id==='infiltrate'?'88':'87'};
+  Object.entries(styles).forEach(([p,v])=>button.style.setProperty(p,v,'important'));
+  ['left','top','width','height'].forEach((p,i)=>button.style.setProperty(p,box[i],'important'));
+  button.style.setProperty('pointer-events',button.disabled?'none':'auto','important');
+ });
 }
 function placeGamePanels(){kabuPortalOverlays();kabuPortalActionButtons()}
 placeGamePanels();
