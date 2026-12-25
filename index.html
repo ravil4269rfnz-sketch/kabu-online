@@ -308,6 +308,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:bright
  body.game-active #players .player{width:clamp(76px,21%,108px);padding:5px 3px 6px;border-radius:10px;gap:1px}
  body.game-active #players .player b{font-size:9px;max-width:100%}
  body.game-active #players .player small{font-size:9px;margin-top:0}
+ body.game-active #players .player:first-child{transform:translateX(-50%)!important}
  body.game-active #players .player-avatar{width:25px;height:25px;font-size:15px;margin:-15px auto 1px}
  body.game-active #players .player-personality{font-size:8px;margin:0}
  body.game-active #players .seat-cards{grid-template-columns:repeat(2,11px);grid-template-rows:repeat(2,15px);gap:2px;margin-top:2px}
@@ -1493,7 +1494,7 @@ body.game-active #players.table-seats:before{display:none!important}
  }
  body.game-active #players .player.active{
   border:0!important;background:transparent!important;box-shadow:none!important;
-  transform:none!important;animation:none!important;
+  transform:translate(-50%,-50%)!important;animation:none!important;
  }
  body.game-active #players .player-avatar{
   width:25px!important;height:25px!important;margin:0 auto 2px!important;
