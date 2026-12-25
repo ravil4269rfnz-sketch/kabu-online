@@ -463,7 +463,7 @@ function offerInfiltration(card,done){
  if(!players.length){done();return}
  clearInfiltrationTimer();pendingInfiltration={card,done};infiltrationMode=false;infiltrationTarget=-1;
  say('На столе сброшена '+label(card)+'. Если хочешь вклиниться — нажми отдельную кнопку. Решение доступно 15 секунд.');render();
- infiltrationTimer=setTimeout(()=>{if(!pendingInfiltration)return;const fn=pendingInfiltration.done;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;infiltrationTimer=null;render();say('Время для вклинивания истекло. Ход продолжается.');fn()},15000);
+ infiltrationTimer=setTimeout(()=>{if(!pendingInfiltration)return;const fn=pendingInfiltration.done;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;infiltrationTimer=null;closeModal();render();say('Время для вклинивания истекло. Ход продолжается.');fn()},15000);
 }
 function skipInfiltration(){if(!pendingInfiltration)return;clearInfiltrationTimer();const fn=pendingInfiltration.done;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;render();fn()}
 function startInfiltrationPick(){if(!pendingInfiltration)return;infiltrationMode=true;infiltrationTarget=-1;say('Сначала выбери игрока на столе, затем закрытую карту.');render()}
