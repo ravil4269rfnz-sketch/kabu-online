@@ -576,6 +576,38 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #tableRoom[data-player-count="5"] #deckPanel .table>.chip-rows,
 #tableRoom[data-player-count="6"] #deckPanel .table>.chip-rows{top:calc(50% - 11mm)!important;}
 #tableRoom[data-player-count="4"] #deckPanel .table>.chip-rows{top:calc(50% - 9mm)!important;}
+
+/* KABU FIX: show labels on the existing bottom action hitboxes */
+#tableRoom>.btns button:not(#restart){
+  color:#f8f4e9!important;
+  font-size:clamp(8px,2.45vw,11px)!important;
+  line-height:1.12!important;
+  font-weight:900!important;
+  letter-spacing:.01em!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  padding:3px 5px!important;
+  border:1px solid rgba(242,211,143,.88)!important;
+  background:linear-gradient(145deg,rgba(31,58,77,.97),rgba(9,25,40,.97))!important;
+  box-shadow:0 3px 9px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.16)!important;
+  text-shadow:0 1px 3px #000!important;
+}
+#tableRoom>.btns #kabu{
+  color:#17263a!important;
+  background:linear-gradient(145deg,#fff0bd,#d39b42)!important;
+  border-color:#fff0bd!important;
+  text-shadow:none!important;
+}
+#tableRoom>.btns #infiltrate{
+  color:#fff4d6!important;
+  background:linear-gradient(145deg,rgba(20,103,86,.98),rgba(7,48,48,.98))!important;
+}
+#tableRoom>.btns #skipInfiltrate{
+  color:#e9f1f7!important;
+  background:linear-gradient(145deg,rgba(75,87,103,.97),rgba(31,42,56,.97))!important;
+}
+
 </style>
 </head>
 <body data-kabu-build="2026-12-25-S-direct-vertical-chips">
