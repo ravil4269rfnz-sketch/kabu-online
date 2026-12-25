@@ -2293,27 +2293,56 @@ function openReactionPicker(target=0){showModal('Выбери эмоцию','Р�
 $('openChat').onclick=()=>{$('settingsPanel').classList.remove('show');$('chatPanel').classList.toggle('show');if($('chatPanel').classList.contains('show'))setTimeout(()=>$('chatInput').focus(),80)};$('closeChat').onclick=()=>$('chatPanel').classList.remove('show');$('openSettings').onclick=()=>{$('chatPanel').classList.remove('show');$('settingsPanel').classList.toggle('show')};$('closeSettings').onclick=()=>$('settingsPanel').classList.remove('show');$('sendChat').onclick=()=>sendChatMessage($('chatInput').value);$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMessage($('chatInput').value)}});document.querySelectorAll('[data-phrase]').forEach(b=>b.onclick=()=>sendChatMessage(b.dataset.phrase));document.querySelectorAll('[data-emoji]').forEach(b=>b.onclick=()=>reactPlayer(0,b.dataset.emoji));$('sfxVolume').oninput=e=>{kabuSfxVolume=+e.target.value/100};$('musicVolume').oninput=e=>{kabuMusicVolume=+e.target.value/100;ambientNodes.forEach(n=>{try{n.gain.setTargetAtTime(.34*kabuMusicVolume,n.context.currentTime,.1)}catch(x){}})};$('motionToggle').onchange=e=>{kabuMotion=e.target.checked;document.body.classList.toggle('no-motion',!kabuMotion)};
 $('openScore').onclick=openScoreboard;$('openStatsMenu').onclick=openCareerStats;$('openAchievements').onclick=kabuOpenAchievements;$('new').onclick=start;$('restart').onclick=()=>{if(confirm('Начать новую партию?'))start()};$('modeComputer').onclick=()=>{document.querySelectorAll('.mode-option').forEach(x=>x.classList.remove('selected'));$('modeComputer').classList.add('selected')};$('peek').onclick=peekOwn;$('draw').onclick=drawFromDeck;$('take').onclick=takeDiscard;$('discardDrawnBtn').onclick=discardDrawn;$('kabu').onclick=announceKabu;$('infiltrate').onclick=startInfiltrationPick;$('skipInfiltrate').onclick=skipInfiltration;
 </script><style id="kabu-reference-mode-hard-override">
-/* Exact reference artwork is the complete gameplay surface. */
-body.game-active main{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;grid-template-columns:1fr!important;gap:0!important;background:#100803!important}
+/* One gameplay canvas: restore real controls and content; artwork remains the background. */
+body.game-active main{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#100803!important}
 body.game-active main>section:not(#tableRoom){display:none!important}
-body.game-active #tableRoom{display:block!important;position:fixed!important;left:50vw!important;top:50dvh!important;transform:translate(-50%,-50%)!important;width:min(100vw,58dvh)!important;height:min(100dvh,172.414vw)!important;max-width:none!important;max-height:none!important;min-height:0!important;aspect-ratio:928/1600!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#130a05 url("./1798175588518.jpg?v=20261225") center/100% 100% no-repeat!important;box-shadow:none!important}
-body.game-active #kabuFullArtwork{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;z-index:1!important;pointer-events:none!important}
-body.game-active #scorePanel,body.game-active #deckPanel{display:none!important}
-body.game-active #handPanel{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;z-index:10!important;pointer-events:none!important}
-body.game-active #handPanel>*:not(.btns):not(#drawArea){display:none!important}
+body.game-active #tableRoom{display:block!important;position:fixed!important;left:50vw!important;top:50dvh!important;transform:translate(-50%,-50%)!important;width:min(100vw,58dvh)!important;height:min(100dvh,172.414vw)!important;max-width:none!important;max-height:none!important;min-height:0!important;aspect-ratio:928/1600!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#130a05!important;box-shadow:none!important;isolation:isolate!important}
+body.game-active #kabuFullArtwork{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;z-index:0!important;pointer-events:none!important}
+/* Player layer: avatars and card backs are live DOM elements, not part of the picture. */
+body.game-active #scorePanel{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;z-index:2!important;pointer-events:none!important}
+body.game-active #scorePanel>.row,body.game-active #history{display:none!important}
+body.game-active #players{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;pointer-events:none!important}
+body.game-active #players:before{display:none!important}
+body.game-active #players .player{display:block!important;position:absolute!important;width:clamp(76px,24%,116px)!important;min-width:0!important;padding:5px 4px!important;border:1px solid #d9b56f!important;border-radius:10px!important;background:linear-gradient(145deg,#182d26ed,#07130fee)!important;box-shadow:0 3px 12px #000b!important;text-align:center!important;transform:translate(-50%,-50%)!important;pointer-events:auto!important;z-index:2!important}
+body.game-active #players .player-avatar{display:grid!important;place-items:center!important;width:27px!important;height:27px!important;margin:0 auto 2px!important}
+body.game-active #players .player b,body.game-active #players .player small,body.game-active #players .player-personality{display:block!important;color:#ffe6ae!important;font-size:9px!important;line-height:1.15!important}
+body.game-active #players .seat-cards{display:grid!important;grid-template-columns:repeat(2,12px)!important;grid-template-rows:repeat(2,16px)!important;justify-content:center!important;gap:2px!important;margin:3px auto 0!important}
+body.game-active #players .seat-card{display:block!important;width:12px!important;height:16px!important;border:1px solid #e2bd79!important;border-radius:3px!important;background:repeating-linear-gradient(45deg,#9b7944 0,#9b7944 2px,#302015 2px,#302015 4px)!important;pointer-events:auto!important}
+/* Deck and discard stay in the central table area. */
+body.game-active #deckPanel{display:block!important;position:absolute!important;left:50%!important;top:47%!important;transform:translate(-50%,-50%)!important;width:78%!important;margin:0!important;padding:3px!important;background:transparent!important;border:0!important;box-shadow:none!important;z-index:3!important;pointer-events:auto!important}
+body.game-active #deckPanel .table{display:flex!important;justify-content:center!important;gap:18px!important;padding:0!important}
+body.game-active #deckPanel .pile{display:grid!important;justify-items:center!important;gap:2px!important}
+body.game-active #deckPanel .pile .muted{display:block!important;color:#ffe2a5!important;font-size:8px!important;text-shadow:0 2px 3px #000!important}
+body.game-active #deckPanel .pile .card{display:grid!important;place-items:center!important;width:42px!important;height:58px!important;border:2px solid #d8b36e!important;border-radius:6px!important;font-size:17px!important}
+body.game-active #deckPanel #msg{display:block!important;margin:3px 0 0!important;text-align:center!important;color:#fff0c8!important;font-size:9px!important;text-shadow:0 2px 4px #000!important}
+/* Player hand and action buttons: actual buttons remain visible and receive taps. */
+body.game-active #handPanel{display:block!important;position:absolute!important;inset:0!important;z-index:6!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:none!important}
+body.game-active #handPanel>.row,body.game-active #handPanel>.hint{display:none!important}
+body.game-active #handPanel>#hand{display:grid!important;position:absolute!important;left:50%!important;top:77%!important;transform:translate(-50%,-50%)!important;width:46%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:clamp(42px,7dvh,62px) clamp(42px,7dvh,62px)!important;gap:4px!important;margin:0!important;padding:0!important;min-height:0!important;justify-content:center!important;pointer-events:auto!important}
+body.game-active #hand .slot{display:block!important;width:100%!important;height:100%!important}
+body.game-active #hand .slot .card{display:grid!important;width:100%!important;height:100%!important;max-width:none!important;border:2px solid #e1bd78!important;border-radius:6px!important;font-size:18px!important}
 body.game-active #handPanel .btns{display:block!important;position:absolute!important;inset:0!important;margin:0!important;padding:0!important;pointer-events:none!important}
-body.game-active #handPanel .btns button{display:block!important;position:absolute!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important}
+body.game-active #handPanel .btns button{display:block!important;position:absolute!important;min-width:0!important;min-height:0!important;margin:0!important;padding:5px 3px!important;border:1px solid #e0bd78!important;border-radius:7px!important;background:linear-gradient(180deg,#684a27f2,#24170ff5)!important;box-shadow:0 2px 5px #000a!important;color:#fff0c9!important;font-size:9px!important;line-height:1.1!important;font-weight:900!important;text-align:center!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;z-index:8!important}
 body.game-active #handPanel #restart,body.game-active #handPanel #peek{display:none!important}
-body.game-active #handPanel #draw{left:3.3%!important;top:88.2%!important;width:45.5%!important;height:6.1%!important}
-body.game-active #handPanel #take{left:51.3%!important;top:88.2%!important;width:45.5%!important;height:6.1%!important}
-body.game-active #handPanel #skipInfiltrate{left:3.2%!important;top:95.4%!important;width:29%!important;height:4.2%!important}
-body.game-active #handPanel #kabu{left:34.1%!important;top:95.4%!important;width:31.8%!important;height:4.2%!important}
-body.game-active #handPanel #infiltrate{left:68%!important;top:95.4%!important;width:29%!important;height:4.2%!important}
+body.game-active #handPanel #draw{left:3%!important;top:87%!important;width:45%!important;height:5.8%!important}
+body.game-active #handPanel #take{left:52%!important;top:87%!important;width:45%!important;height:5.8%!important}
+body.game-active #handPanel #skipInfiltrate{left:3%!important;top:93.5%!important;width:29%!important;height:5%!important}
+body.game-active #handPanel #kabu{left:35.5%!important;top:93.5%!important;width:29%!important;height:5%!important;background:linear-gradient(180deg,#a87930,#4b2b12)!important}
+body.game-active #handPanel #infiltrate{left:68%!important;top:93.5%!important;width:29%!important;height:5%!important}
+body.game-active #handPanel #drawArea{display:none!important;position:absolute!important;left:50%!important;top:58%!important;transform:translate(-50%,-50%)!important;z-index:9!important;pointer-events:auto!important}
+body.game-active #handPanel #drawArea.show{display:flex!important}
+/* Chat and settings stay clickable without covering the play surface. */
 body.game-active #socialDock{display:block!important;position:fixed!important;inset:0!important;z-index:12!important;pointer-events:none!important}
-body.game-active #socialDock button{display:block!important;position:absolute!important;top:4.1%!important;width:8%!important;height:4.5%!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:transparent!important;font-size:0!important;box-shadow:none!important;pointer-events:auto!important}
+body.game-active #socialDock button{display:block!important;position:absolute!important;top:3%!important;width:10%!important;height:5%!important;margin:0!important;padding:0!important;border:1px solid #d8b36e!important;border-radius:7px!important;background:#24170fe8!important;color:#fff0c9!important;font-size:9px!important;box-shadow:none!important;pointer-events:auto!important}
 body.game-active #socialDock #openSettings{left:2%!important;right:auto!important}
 body.game-active #socialDock #openChat{right:2%!important;left:auto!important}
 body.game-active #gameBackMenu{display:none!important}
 body.game-active .guide-panel{display:none!important}
-body.game-active #drawArea{position:absolute!important;left:50%!important;top:52%!important;transform:translate(-50%,-50%)!important;z-index:15!important;pointer-events:auto!important}
+@media(max-width:390px){
+ body.game-active #players .player{width:clamp(68px,23%,88px)!important;padding:4px 2px!important}
+ body.game-active #players .seat-card{width:10px!important;height:14px!important}
+ body.game-active #deckPanel .pile .card{width:36px!important;height:50px!important}
+ body.game-active #handPanel>#hand{width:48%!important}
+ body.game-active #handPanel .btns button{font-size:8px!important}
+}
 </style></body></html>
