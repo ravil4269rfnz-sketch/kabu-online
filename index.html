@@ -496,53 +496,48 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #tableRoom[data-player-count="5"] #handPanel>#peek.memory-peek-pill{top:calc(51.9% + 0mm)!important}
 
 
-/* Six round, dimensional poker chips arranged three across in two rows. */
-#deckPanel .table{position:relative!important}
+/* Definitive 2-column by 3-row grid of six raised circular poker chips. */
 #deckPanel .table>.chip-rows{
   position:absolute!important;left:50%!important;top:42.5%!important;
-  transform:translate(-50%,-50%)!important;width:23%!important;height:17%!important;
-  z-index:9999!important;display:flex!important;flex-direction:column!important;
-  align-items:center!important;justify-content:space-between!important;
-  gap:8%!important;overflow:visible!important;pointer-events:none!important;
+  transform:translate(-50%,-50%)!important;
+  width:24%!important;height:22%!important;z-index:99999!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  align-items:center!important;justify-items:center!important;
+  column-gap:5%!important;row-gap:12%!important;
+  overflow:visible!important;pointer-events:none!important;
   background:transparent!important;border:0!important;box-shadow:none!important;
 }
-#deckPanel .table>.chip-rows>.chip-row{
-  position:relative!important;display:flex!important;flex:0 0 46%!important;
-  align-items:center!important;justify-content:space-evenly!important;
-  width:100%!important;height:46%!important;min-height:0!important;
-  margin:0!important;padding:0!important;background:transparent!important;
-}
+#deckPanel .table>.chip-rows>.chip-row{display:contents!important}
 #deckPanel .table>.chip-rows .poker-chip{
-  display:block!important;position:relative!important;flex:0 0 auto!important;
-  width:27%!important;height:auto!important;aspect-ratio:1/1!important;
-  border-radius:50%!important;border:3px solid #d8c7a0!important;
-  box-sizing:border-box!important;overflow:hidden!important;
-  box-shadow:
-    inset 0 3px 4px #ffffff9c,
-    inset 0 -5px 6px #0009,
-    0 2px 0 #403321,
-    0 4px 7px #000b!important;
+  display:block!important;position:relative!important;
+  width:78%!important;height:auto!important;aspect-ratio:1/1!important;
+  min-width:0!important;max-width:none!important;flex:none!important;
+  border-radius:50%!important;box-sizing:border-box!important;overflow:hidden!important;
+  border:3px solid #e5d5ad!important;
+  box-shadow:inset 0 3px 5px #ffffffb0,inset 0 -6px 8px #000a,
+    0 2px 0 #3b2b1a,0 5px 8px #000c!important;
 }
 #deckPanel .table>.chip-rows .poker-chip:before{
-  content:""!important;position:absolute!important;inset:12%!important;
-  border-radius:50%!important;border:2px dashed #fff9!important;
-  box-shadow:inset 0 1px 2px #0005,0 1px 1px #fff5!important;
+  content:""!important;position:absolute!important;inset:13%!important;
+  border-radius:50%!important;border:2px dashed #fff!important;
+  box-shadow:inset 0 1px 3px #0008,0 1px 1px #fff8!important;
 }
 #deckPanel .table>.chip-rows .poker-chip:after{
-  content:""!important;position:absolute!important;left:12%!important;top:9%!important;
-  width:42%!important;height:22%!important;border-radius:50%!important;
-  background:linear-gradient(180deg,#ffffff85,#ffffff00)!important;
-  transform:rotate(-28deg)!important;filter:blur(.4px)!important;
+  content:""!important;position:absolute!important;left:13%!important;top:8%!important;
+  width:48%!important;height:25%!important;border-radius:50%!important;
+  background:linear-gradient(180deg,#ffffffb5,#ffffff00)!important;
+  transform:rotate(-28deg)!important;filter:blur(.5px)!important;
 }
-#deckPanel .table>.chip-rows .poker-chip.black{background:radial-gradient(circle at 34% 27%,#777 0%,#303030 38%,#111 72%,#050505 100%)!important;border-color:#a9a9a9!important}
-#deckPanel .table>.chip-rows .poker-chip.white{background:radial-gradient(circle at 34% 27%,#fff 0%,#eee 42%,#c8c8c8 76%,#999 100%)!important;border-color:#e4e0d4!important}
-#deckPanel .table>.chip-rows .poker-chip.green{background:radial-gradient(circle at 34% 27%,#a5f0bd 0%,#399b62 42%,#17623a 76%,#0c3b24 100%)!important;border-color:#b4d7b9!important}
-#deckPanel .table>.chip-rows .poker-chip.blue{background:radial-gradient(circle at 34% 27%,#b5e4ff 0%,#438acb 42%,#1d5792 76%,#10365f 100%)!important;border-color:#b4d2e8!important}
-#deckPanel .table>.chip-rows .poker-chip.red{background:radial-gradient(circle at 34% 27%,#ffb2a5 0%,#d84c4b 42%,#9b222d 76%,#5d101b 100%)!important;border-color:#e3b0a6!important}
-#deckPanel .table>.chip-rows .poker-chip.yellow{background:radial-gradient(circle at 34% 27%,#fff4b8 0%,#e4b94e 42%,#b17b25 76%,#704713 100%)!important;border-color:#f0d99b!important}
+#deckPanel .table>.chip-rows .poker-chip.black{background:radial-gradient(circle at 32% 25%,#858585 0%,#393939 42%,#111 78%,#020202 100%)!important;border-color:#bcbcbc!important}
+#deckPanel .table>.chip-rows .poker-chip.white{background:radial-gradient(circle at 32% 25%,#fff 0%,#f0f0f0 42%,#c9c9c9 78%,#888 100%)!important;border-color:#f0e9d8!important}
+#deckPanel .table>.chip-rows .poker-chip.green{background:radial-gradient(circle at 32% 25%,#b4f5c7 0%,#45a96c 42%,#17613a 78%,#07351e 100%)!important;border-color:#c0e2c5!important}
+#deckPanel .table>.chip-rows .poker-chip.blue{background:radial-gradient(circle at 32% 25%,#c5ebff 0%,#4c9bd8 42%,#1c5793 78%,#0b3159 100%)!important;border-color:#c1dfef!important}
+#deckPanel .table>.chip-rows .poker-chip.red{background:radial-gradient(circle at 32% 25%,#ffc0b3 0%,#e25350 42%,#9a202c 78%,#510b16 100%)!important;border-color:#edc0b5!important}
+#deckPanel .table>.chip-rows .poker-chip.yellow{background:radial-gradient(circle at 32% 25%,#fff7c7 0%,#ebc45b 42%,#ae7824 78%,#68400e 100%)!important;border-color:#f5e0a6!important}
 </style>
 </head>
-<body data-kabu-build="2026-12-25-K-3d-chips-2x3">
+<body data-kabu-build="2026-12-25-L-chip-grid-3d">
 <div id="introSplash" aria-label="Главное меню KABU">
  <div class="menu-art-stage">
   <img class="menu-art" src="1798128057226.jpg?v=20261225" alt="Главное меню KABU">
