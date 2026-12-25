@@ -1292,10 +1292,10 @@ function attemptInfiltration(pi,index,card){
    say('Успешное вклинивание чужой картой! Ход продолжается.');showKabuFx(true);finish();
   }
  }else{
-  const penalty=deck.length?deck.pop():{r:'2',s:'♣'};if(!human.penalties)human.penalties=[];human.penalties.push(penalty);
+  if(!deck.length&&discard.length>1){const visibleTop=discard.pop();deck=shuffle(discard);discard=[visibleTop];}const penalty=deck.length?deck.pop():null;if(penalty){if(!human.penalties)human.penalties=[];human.penalties.push(penalty);logAction('За ошибку добавлена штрафная карта: '+label(penalty)+'.');}else{logAction('Ошибка вклинивания, но колода и доступный сброс пусты — штрафную карту взять невозможно.');}
   logAction('Неудачное вклинивание: '+target.name+', карта №'+(index+1)+'. Получена штрафная карта.');showKabuFx(false);
   pending.consumed=true;clearInfiltrationTimer();pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;selectedInfiltrationSlot=null;render();
-  showModal('Ошибка вклинивания','В сбросе: '+label(top)+'. Выбрана карта: '+label(chosen)+'. Добавлена закрытая штрафная карта.',[{label:'Понятно',gold:true,run:pending.done}]);
+  showModal('Ошибка вклинивания','В сбросе: '+label(top)+'. Выбрана карта: '+label(chosen)+'. '+(penalty?'Добавлена закрытая штрафная карта.':'В колоде нет карт для штрафа.'),[{label:'Понятно',gold:true,run:pending.done}]);
  }
 }
 
