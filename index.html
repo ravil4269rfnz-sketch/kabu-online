@@ -447,6 +447,11 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #players[data-player-count="6"] #hand{left:50%!important;top:52.5%!important}
 
 
+
+/* 3-player: lower only the upper card row; keep the lower row fixed. */
+#tableRoom #players[data-player-count="3"] .player.bot-seat .seat-cards > .seat-card:nth-child(-n+2){
+  transform:translateY(18px)!important;
+}
 /* FINAL FIX — 3-player opponent cards match the player's hand scale. */
 #tableRoom #players[data-player-count="3"] .player.bot-seat .seat-cards{
   width:77.1%!important;
