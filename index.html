@@ -322,6 +322,28 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #players[data-player-count="5"] .player.seat-bot-2{left:70%!important;top:8%!important}
 #players[data-player-count="5"] .player.seat-bot-3{left:14%!important;top:20%!important}
 #players[data-player-count="5"] .player.seat-bot-4{left:86%!important;top:20%!important}
+
+/* KABU seating refinement v2026-12-25-III
+   Opponent cards sit ABOVE their avatar. Wider 2x2 hands are spaced around
+   the table so the 5- and 6-player layouts do not overlap. */
+#players .player.bot-seat{height:100%!important}
+#players .player.bot-seat .seat-profile{position:absolute!important;top:28%!important;left:50%!important;transform:translateX(-50%)!important;width:100%!important}
+#players .player.bot-seat .seat-cards{top:0!important;left:50%!important;width:77.1%!important}
+#players[data-player-count="3"] .player.bot-seat .seat-profile{top:18%!important}
+#players[data-player-count="3"] .player.bot-seat .seat-cards{top:0!important;width:48.3%!important}
+#players[data-player-count="2"] .player.seat-bot-1{left:50%!important;top:7%!important}
+#players[data-player-count="4"] .player.seat-bot-1{left:50%!important;top:5%!important}
+#players[data-player-count="4"] .player.seat-bot-2{left:15%!important;top:14%!important}
+#players[data-player-count="4"] .player.seat-bot-3{left:85%!important;top:14%!important}
+#players[data-player-count="5"] .player.seat-bot-1{left:37.5%!important;top:6%!important}
+#players[data-player-count="5"] .player.seat-bot-2{left:62.5%!important;top:6%!important}
+#players[data-player-count="5"] .player.seat-bot-3{left:12%!important;top:13%!important}
+#players[data-player-count="5"] .player.seat-bot-4{left:88%!important;top:13%!important}
+#players[data-player-count="6"] .player.seat-bot-1{left:30%!important;top:5%!important}
+#players[data-player-count="6"] .player.seat-bot-2{left:50%!important;top:4%!important}
+#players[data-player-count="6"] .player.seat-bot-3{left:70%!important;top:5%!important}
+#players[data-player-count="6"] .player.seat-bot-4{left:10%!important;top:13%!important}
+#players[data-player-count="6"] .player.seat-bot-5{left:90%!important;top:13%!important}
 </style>
 </head>
 <body data-kabu-build="2026-12-25-G">
