@@ -57,7 +57,7 @@ jobs:
           sudo apt-get install -y imagemagick librsvg2-bin
           RES=android/app/src/main/res
           mkdir -p "$RES/drawable-nodpi" "$RES/mipmap-anydpi-v26"
-          rsvg-convert -w 432 -h 432 assets/kabu-icon.svg -o "$RES/drawable-nodpi/kabu_icon.png"
+          rsvg-convert -w 432 -h 432 assets/kabu-icon-foreground.svg -o "$RES/drawable-nodpi/kabu_icon.png"
           for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
             set -- $spec
             mkdir -p "$RES/mipmap-$1"
