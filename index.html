@@ -1717,5 +1717,67 @@ body.game-active #tableRoom #deckPanel #deckN{
  #hudScore.hitbox-score{font-size:clamp(7px,2vw,9px)!important}
 }
 </style>
+<style id="kabu-stage-user-patch">
+/* Точечная раскладка игрового стола 9:16 */
+.table-stage,#tableRoom.table-stage{
+  position:relative!important;
+  width:min(100vw,calc(100dvh * 9 / 16))!important;
+  height:auto!important;
+  aspect-ratio:9 / 16!important;
+  max-width:100vw!important;
+  max-height:100dvh!important;
+  margin:0 auto!important;
+  overflow:hidden!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  --card-back-shadow:0 2px 0 rgba(215,207,188,.9),0 4px 8px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.32);
+}
+#gameplayBackground{object-fit:fill!important}
+.hud-hitbox{position:absolute!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;cursor:pointer!important;z-index:40!important}
+#gameOpenSettings.hitbox-settings{top:2.2%!important;left:1.5%!important;width:9%!important;height:5.2%!important;transform:none!important}
+#hudScore.hitbox-score{top:2.2%!important;left:17%!important;width:66%!important;height:5%!important;transform:none!important}
+#gameOpenChat.hitbox-chat{top:2.2%!important;left:89%!important;width:9%!important;height:5.2%!important;transform:none!important}
+#btnBackToMenu{position:absolute!important;top:2.4%!important;left:11%!important;width:7%!important;aspect-ratio:1!important;height:auto!important;transform:none!important;z-index:50!important}
+/* Боты: фактическая разметка .player.bot-seat > .seat-cards */
+#players[data-player-count="3"] .player.bot-seat{height:13%!important}
+#players[data-player-count="3"] .player.bot-seat:nth-child(2) .seat-cards,
+#players[data-player-count="3"] .player.bot-seat:nth-child(3) .seat-cards{
+  position:absolute!important;top:42.3%!important;left:50%!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:4px 5px!important;width:17.5vw!important;max-width:17.5%!important;
+  transform:translateX(-50%) perspective(650px) rotateX(18deg)!important;
+  transform-origin:center top!important;margin:0!important;padding:0!important;
+}
+#players[data-player-count="3"] .player.bot-seat .seat-card{
+  width:100%!important;height:auto!important;aspect-ratio:5 / 7!important;
+  border-radius:7%!important;box-shadow:var(--card-back-shadow)!important;
+}
+/* Центр стола: фактические элементы .pile внутри #deckPanel */
+#deckPanel .pile:first-child{left:34%!important;top:39.5%!important;width:13.5%!important}
+#deckPanel .pile:last-child{left:66%!important;top:39.5%!important;width:13.5%!important}
+#deckPanel .pile .card,#deckPanel #topDiscard{
+  width:100%!important;height:auto!important;aspect-ratio:5 / 7!important;
+  border-radius:7%!important;box-shadow:var(--card-back-shadow)!important;
+}
+/* Рука игрока — фактический контейнер #hand */
+#hand{
+  position:absolute!important;top:54%!important;left:50%!important;
+  width:22.5%!important;display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:6px 8px!important;
+  transform:translateX(-50%) perspective(700px) rotateX(10deg)!important;
+  transform-origin:center bottom!important;
+}
+#hand .slot,#hand .slot .card{
+  width:100%!important;height:auto!important;aspect-ratio:5 / 7!important;
+  border-radius:7%!important;box-shadow:var(--card-back-shadow)!important;
+}
+@media(max-width:390px){
+  #players[data-player-count="3"] .player.bot-seat:nth-child(2) .seat-cards,
+  #players[data-player-count="3"] .player.bot-seat:nth-child(3) .seat-cards{gap:3px 4px!important}
+  #hand{gap:5px 6px!important}
+}
+</style>
 
 </body></html>
