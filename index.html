@@ -336,34 +336,28 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #players[data-player-count="2"] .player[data-seat-index="1"] .seat-cards > .seat-card:nth-child(-n+2){grid-row:2!important}
 #players[data-player-count="2"] .player[data-seat-index="1"] .seat-cards > .seat-card:nth-child(n+3){grid-row:1!important}
 
-/* KABU 4-player cross layout: top and bottom seats face each other;
-   the remaining two seats occupy the left and right sides of the table. */
-#players[data-player-count="4"] .player[data-seat-index="1"]{
-  left:50%!important;top:0!important;width:24%!important;height:100%!important;z-index:20!important;
-}
-#players[data-player-count="4"] .player[data-seat-index="1"] .seat-profile{
-  position:absolute!important;top:9.2%!important;left:50%!important;width:100%!important;transform:translateX(-50%)!important;
-}
-#players[data-player-count="4"] .player[data-seat-index="1"] .seat-cards{
-  position:absolute!important;top:23%!important;left:50%!important;width:77.1%!important;
-  transform:translateX(-50%) perspective(480px) rotateX(38deg)!important;transform-origin:center top!important;z-index:10!important;
-}
+/* KABU 4-player layout: human alone at the near/bottom side;
+   all three computers share the opposite side in one evenly spaced row. */
+#players[data-player-count="4"] .player[data-seat-index="1"],
 #players[data-player-count="4"] .player[data-seat-index="2"],
 #players[data-player-count="4"] .player[data-seat-index="3"]{
-  top:36%!important;width:32%!important;height:30%!important;z-index:20!important;
+  top:0!important;width:24%!important;height:100%!important;z-index:20!important;
 }
-/* Swap the side seats: player 3 moves to the far/right edge,
-   player 4 takes the near/left edge; keep both card fans facing the table. */
-#players[data-player-count="4"] .player[data-seat-index="2"]{left:86%!important}
-#players[data-player-count="4"] .player[data-seat-index="3"]{left:14%!important}
+#players[data-player-count="4"] .player[data-seat-index="1"]{left:17%!important}
+#players[data-player-count="4"] .player[data-seat-index="2"]{left:50%!important}
+#players[data-player-count="4"] .player[data-seat-index="3"]{left:83%!important}
+#players[data-player-count="4"] .player[data-seat-index="1"] .seat-profile,
+#players[data-player-count="4"] .player[data-seat-index="2"] .seat-profile,
+#players[data-player-count="4"] .player[data-seat-index="3"] .seat-profile{
+  position:absolute!important;top:9.2%!important;left:50%!important;width:100%!important;transform:translateX(-50%)!important;
+}
+#players[data-player-count="4"] .player[data-seat-index="1"] .seat-cards,
 #players[data-player-count="4"] .player[data-seat-index="2"] .seat-cards,
 #players[data-player-count="4"] .player[data-seat-index="3"] .seat-cards{
-  position:absolute!important;top:42%!important;left:50%!important;width:58%!important;
+  position:absolute!important;top:23%!important;left:50%!important;width:77.1%!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 5px!important;
-  transform:translateX(-50%) perspective(480px) rotateX(28deg)!important;transform-origin:center top!important;z-index:10!important;
+  transform:translateX(-50%) perspective(480px) rotateX(38deg)!important;transform-origin:center top!important;z-index:10!important;
 }
-#players[data-player-count="4"] .player[data-seat-index="2"] .seat-cards{left:0%!important}
-#players[data-player-count="4"] .player[data-seat-index="3"] .seat-cards{left:100%!important}
 #players[data-player-count="4"] .human-seat{left:50%!important;top:70.8%!important}
 #players[data-player-count="4"] #hand{left:50%!important;top:52.5%!important}
 </style>
