@@ -441,6 +441,19 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 }
 #players[data-player-count="6"] .human-seat{left:50%!important;top:70.8%!important}
 #players[data-player-count="6"] #hand{left:50%!important;top:52.5%!important}
+
+/* KABU green poker felt: background-only skin. Keep all table objects and seat geometry untouched. */
+#tableRoom.table-stage{
+  background-color:#075438!important;
+  background-image:
+    radial-gradient(ellipse at 50% 43%,rgba(45,135,91,.26) 0%,rgba(10,91,58,.10) 48%,rgba(0,35,25,.38) 100%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0px,rgba(255,255,255,.018) 1px,rgba(0,0,0,.018) 2px,rgba(0,0,0,.018) 3px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0px,rgba(255,255,255,.012) 1px,rgba(0,0,0,.012) 2px,rgba(0,0,0,.012) 4px),
+    linear-gradient(145deg,#0b6845 0%,#075238 48%,#03432f 100%)!important;
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%!important;
+  background-position:center!important;
+}
+#tableRoom>#gameplayBackground{display:none!important}
 </style>
 </head>
 <body data-kabu-build="2026-12-25-G">
