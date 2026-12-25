@@ -307,6 +307,21 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
  #hand.has-penalties{width:27.75%!important;left:54.625%!important}
  #drawnCardToast .drawn-toast-card{width:min(86vw,300px)!important;padding:15px 12px!important}
 }
+
+/* KABU table seating v2026-12-25-II
+   Opponent hands use the same table-relative width as the human hand (18.5%).
+   Keep the proven three-player layout unchanged. */
+#players .player.bot-seat{height:100%!important}
+#players .player.bot-seat .seat-cards{width:77.1%!important}
+#players[data-player-count="3"] .player.bot-seat .seat-cards{width:48.3%!important}
+#players[data-player-count="2"] .player.seat-bot-1{left:50%!important;top:8%!important}
+#players[data-player-count="4"] .player.seat-bot-1{left:50%!important;top:8%!important}
+#players[data-player-count="4"] .player.seat-bot-2{left:14%!important;top:22%!important}
+#players[data-player-count="4"] .player.seat-bot-3{left:86%!important;top:22%!important}
+#players[data-player-count="5"] .player.seat-bot-1{left:30%!important;top:8%!important}
+#players[data-player-count="5"] .player.seat-bot-2{left:70%!important;top:8%!important}
+#players[data-player-count="5"] .player.seat-bot-3{left:14%!important;top:20%!important}
+#players[data-player-count="5"] .player.seat-bot-4{left:86%!important;top:20%!important}
 </style>
 </head>
 <body data-kabu-build="2026-12-25-G">
