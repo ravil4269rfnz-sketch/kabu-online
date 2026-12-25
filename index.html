@@ -112,7 +112,7 @@ body{background:radial-gradient(ellipse at center,#142b3d 0,#071321 78%)}main{ma
 </section>
 <div class="game-viewport" id="gameViewport"><section id="tableRoom" class="game-stage" aria-label="Игровой стол KABU"><img id="gameplayBackground" src="./1798175588518.jpg?v=kabu-approved-canvas-20261225-4" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:0;pointer-events:none"><section class="panel" id="scorePanel"><div class="row score-topline"><button class="gold score-open" id="openScore" type="button">📊 СЧЁТ · нажми, чтобы посмотреть</button><div class="round-actions"><span class="muted" id="round">Раунд 1</span><button id="btnTopChat" type="button" aria-label="Открыть чат" title="Чат">💬</button><button id="btnBackToMenu" type="button" aria-label="Вернуться в главное меню" title="В меню">←</button></div></div><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section><section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted pile-caption">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="pile"><span class="muted pile-caption">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
 <section class="panel" id="handPanel"><div class="row"><h2 id="handTitle">Твои карты</h2><span class="muted" id="handScore">Очки: —</span></div><div class="hint" id="hint">Твой ход: возьми карту из колоды или открытого сброса. Новая карта из колоды видна только тебе. Затем выбери одну свою карту для замены или сбрось новую карту.</div><div class="hand" id="hand"></div><div class="draw-area" id="drawArea"><div class="draw-note">ТВОЯ ВЗЯТАЯ КАРТА — ВИДНА ТОЛЬКО ТЕБЕ</div><div class="card" id="drawnCard">—</div><button class="gold" id="discardDrawnBtn">Сбросить взятую карту</button></div><div class="btns"><button id="restart">Новая игра</button><button id="peek">Посмотреть нижние 2</button><button id="draw">Взять из колоды</button><button id="take">Взять сброс</button><button class="gold" id="kabu">Объявить KABU</button><button id="infiltrate">Вклиниться</button><button id="skipInfiltrate" disabled>Пропустить</button></div></section>
-<div id="kabuFx" aria-live="polite"></div><div id="particleLayer"></div><div id="memoryToast" class="memory-toast" role="status" aria-live="polite"><span>Запомните 2 нижние карты</span><button id="rememberBtn" type="button">ЗАПОМНИЛ</button><div class="memory-progress" aria-hidden="true"></div></div><button id="gameOpenSettings" type="button" aria-label="Настройки"></button><button id="gameOpenChat" type="button" aria-label="Чат"></button>
+<div id="kabuFx" aria-live="polite"></div><div id="particleLayer"></div><div id="drawnCardToast" class="drawn-card-toast" role="status" aria-live="polite" aria-hidden="true"><span class="drawn-toast-label">ВЗЯТАЯ КАРТА</span><span id="drawnToastPreview" class="drawn-toast-preview">—</span><button id="drawnToastDiscard" type="button">Сбросить</button></div><div id="memoryToast" class="memory-toast" role="status" aria-live="polite"><span>Запомните 2 нижние карты</span><button id="rememberBtn" type="button">ЗАПОМНИЛ</button><div class="memory-progress" aria-hidden="true"></div></div><button id="gameOpenSettings" type="button" aria-label="Настройки"></button><button id="gameOpenChat" type="button" aria-label="Чат"></button>
 <div id="chatPanel" aria-label="Чат игроков"><div class="row"><b style="color:#f3d18a">💬 Чат KABU · офлайн</b><button id="closeChat">✕</button></div><div class="hint" style="font-size:10px">Пиши любые сообщения до 300 символов. Нажми ➤ или Enter для отправки. У каждого компьютера свой характер и манера общения.</div><div class="quick-phrases"><button data-phrase="Хороший ход!">Хороший ход!</button><button data-phrase="Попался!">Попался!</button><button data-phrase="Не повезло!">Не повезло!</button><button data-phrase="Кабу!">Кабу!</button><button data-phrase="Удачи!">Удачи!</button></div><div class="reaction-picker" id="chatEmojis"><button data-emoji="😂">😂</button><button data-emoji="😎">😎</button><button data-emoji="😡">😡</button><button data-emoji="😱">😱</button><button data-emoji="👍">👍</button><button data-emoji="❤️">❤️</button><button data-emoji="🤔">🤔</button><button data-emoji="🔥">🔥</button></div><div id="chatLog" aria-live="polite"><div class="chat-line"><b>KABU:</b> Добро пожаловать за игровой стол!</div></div><div id="chatComposer"><input id="chatInput" type="text" inputmode="text" autocomplete="off" maxlength="300" aria-label="Текст сообщения" placeholder="Напиши своё сообщение…"><button class="gold" id="sendChat">➤</button></div></div>
 <div id="settingsPanel"><div class="row"><b style="color:#f3d18a">⚙️ Настройки эффектов</b><button id="closeSettings">✕</button></div><label>Громкость звуков <input id="sfxVolume" type="range" min="0" max="100" value="75"></label><label>Фоновая музыка <input id="musicVolume" type="range" min="0" max="100" value="65"></label><label>Анимации <input id="motionToggle" type="checkbox" checked></label><button id="soundToggle" type="button">♫ Звук: вкл.</button><button id="gameBackMenu" type="button" aria-label="Вернуться в главное меню">← В МЕНЮ</button><div class="hint">Музыка усилена. Настройки громкости действуют сразу; звук включается после первого касания экрана.</div></div>
 <div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle">KABU</h3><p id="modalText"></p><div id="modalChoices" class="btns"></div></div></div>
@@ -197,6 +197,7 @@ function returnToMainMenu(){
 $('btnBackToMenu').addEventListener('click',returnToMainMenu);
 $('btnTopChat').addEventListener('click',()=>$('gameOpenChat').click());
 $('topDiscard').addEventListener('click',handleDiscardPileClick);
+$('drawnToastDiscard').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();discardDrawnCard()});
 $('topDiscard').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&$('topDiscard').classList.contains('is-interactive')){e.preventDefault();handleDiscardPileClick()}});
 $('gameBackMenu').addEventListener('click',returnToMainMenu);;$('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
 $('startComputer').addEventListener('click',()=>{document.querySelectorAll('.menu-option,.mode-option').forEach(x=>x.classList.remove('selected','chosen'));$('modeComputer').classList.add('selected');$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';start();window.scrollTo({top:0,behavior:'auto'})},300)});
@@ -398,6 +399,7 @@ function syncActionButtonsByPhase(state){
  setBtn('discardDrawnBtn',active&&!!state.canDiscardDrawn,true);
 }
 function render(){
+ syncDrawnCardToast();
  $('round').textContent='Раунд '+round;$('deckN').textContent=deck.length+' карт';
  let d=discard.length?discard[discard.length-1]:null;
  $('topDiscard').innerHTML=d?faceMarkup(d):'—';$('topDiscard').className='card '+(d&&red(d)?'red':'');
@@ -424,6 +426,18 @@ function render(){
  syncDiscardPileAffordance();
  $('infiltrate').textContent=infiltrationMode?'Выбери карту…':'Вклиниться'; $('hand').style.pointerEvents=infiltrationMode?'auto':'auto';
 }
+function hideDrawnCardToast(){
+ const toast=$('drawnCardToast');if(!toast)return;
+ toast.classList.remove('is-visible');toast.setAttribute('aria-hidden','true');
+}
+function syncDrawnCardToast(){
+ const toast=$('drawnCardToast'),preview=$('drawnToastPreview');
+ if(!toast)return;
+ const visible=!!(phase==='play'&&turn===0&&drawn&&drawnSource==='deck'&&!actionLock);
+ if(preview)preview.textContent=visible?label(drawn):'—';
+ toast.classList.toggle('is-visible',visible);
+ toast.setAttribute('aria-hidden',visible?'false':'true');
+}
 function syncDiscardPileAffordance(){
  const pile=$('topDiscard');if(!pile)return;
  const canDrop=phase==='play'&&turn===0&&!!drawn&&drawnSource==='deck'&&!actionLock;
@@ -442,7 +456,7 @@ function handleDiscardPileClick(){
   const slot=selectedInfiltrationSlot;selectedInfiltrationSlot=null;
   attemptInfiltration(0,slot,pendingInfiltration.card);return;
  }
- if(drawn&&drawnSource==='deck'){discardDrawn();return;}
+ if(drawn&&drawnSource==='deck'){discardDrawnCard();return;}
  if(!drawn&&discard.length){takeDiscard();return;}
 }
 function peekOwn(){
@@ -472,7 +486,18 @@ function confirmRemember(){
 function drawFromDeck(){if(actionLock||turn!==0||phase!=='play'||drawn)return;if(!deck.length){say('Колода закончилась — перемешиваем сброс, оставляя верхнюю карту.');let top=discard.pop();deck=shuffle(discard);discard=[top];if(!deck.length)return}drawn=deck.pop();drawnSource='deck';kabuSound('draw');$('drawnCard').classList.remove('card-enter');void $('drawnCard').offsetWidth;$('drawnCard').classList.add('card-enter');say('Карта показана только тебе. Нажми на одну из четырёх своих карт, чтобы заменить её, или сбрось взятую карту.');render()}
 function takeDiscard(){if(actionLock||turn!==0||phase!=='play'||drawn||!discard.length)return;drawn=discard.pop();drawnSource='discard';kabuSound('take');$('drawnCard').classList.remove('card-enter');void $('drawnCard').offsetWidth;$('drawnCard').classList.add('card-enter');say('Ты взял верхнюю карту открытого сброса. Выбери одну из четырёх своих карт для замены.');render()}
 function replace(i){if(actionLock||turn!==0||phase!=='play'||!drawn||!slotGet(players[0],i))return;actionLock=true;render();let old=slotGet(players[0],i),taken=drawn;slotSet(players[0],i,taken);kabuSound('swap');discard.push(old);drawn=null;drawnSource=null;selected=-1;logAction('Ты заменил карту: '+slotName(i)+'; в сброс открыта '+label(old)+'. Проверяем действие сброшенной карты.');say('Замена выполнена. Сброшенная карта '+label(old)+' открыта всем; проверяем её специальное действие.');render();resolveAction(old,0,()=>offerInfiltration(old,()=>nextTurn()))}
-function discardDrawn(){if(drawnSource!=='deck')return;if(actionLock||turn!==0||phase!=='play'||!drawn)return;actionLock=true;let c=drawn;drawn=null;drawnSource=null;kabuSound('drop');discard.push(c);selected=-1;logAction('Ты сбросил '+label(c)+' из колоды в открытый сброс.');render();say('Карта открыта всем. Выполняется её специальное действие.');resolveAction(c,0,()=>offerInfiltration(c,()=>nextTurn()))}
+function discardDrawnCard(){
+ if(actionLock||turn!==0||phase!=='play'||!drawn||drawnSource!=='deck')return;
+ actionLock=true;
+ const c=drawn;
+ drawn=null;drawnSource=null;
+ hideDrawnCardToast();
+ kabuSound('drop');discard.push(c);selected=-1;
+ logAction('Ты сбросил '+label(c)+' из колоды в открытый сброс.');
+ render();say('Карта открыта всем. Выполняется её специальное действие.');
+ resolveAction(c,0,()=>offerInfiltration(c,()=>nextTurn()));
+}
+function discardDrawn(){return discardDrawnCard()}
 function nextTurn(){actionLock=false;drawn=null;drawnSource=null;selected=-1;infiltrationUsed=false;turn=(turn+1)%players.length;render();if(turn!==0){say(players[turn].name+' думает и делает ход…');botReaction();kabuScheduleTurn(botTurn,2800)}else say('Твой ход. Не спеши: выбери действие.')}
 function cardButtons(title,text,items,onPick,back){
  $('modalTitle').textContent=title;$('modalText').textContent=text;const box=$('modalChoices');box.innerHTML='';
@@ -1264,5 +1289,46 @@ body.game-active #tableRoom #players .bot-seat .seat-card:before{
     padding:3px 5px!important;
     font-size:clamp(7px,1.65vw,9px)!important;
   }
+}
+
+/* Draw-from-deck decision toast: gameplay-only, non-blocking over the table. */
+body.game-active #tableRoom .drawn-card-toast{
+ position:absolute!important;
+ left:50%!important;top:52.2%!important;transform:translateX(-50%) translateY(6px)!important;
+ z-index:32!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:7px!important;width:max-content!important;max-width:78%!important;min-height:30px!important;
+ padding:5px 7px!important;border:1px solid #d9b66f!important;border-radius:9px!important;
+ background:linear-gradient(145deg,#302316f5,#100c08f5)!important;
+ color:#ffe9b8!important;box-shadow:0 3px 0 #60451f,0 7px 16px #000b,inset 0 1px 0 #fff3!important;
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+ transition:opacity .16s ease,transform .16s ease,visibility .16s!important;
+}
+body.game-active #tableRoom .drawn-card-toast.is-visible{
+ opacity:1!important;visibility:visible!important;transform:translateX(-50%) translateY(0)!important;
+}
+body.game-active #tableRoom .drawn-toast-label{
+ color:#d7bd86!important;font-size:clamp(6px,1.35vw,8px)!important;
+ font-weight:900!important;letter-spacing:.07em!important;white-space:nowrap!important;
+}
+body.game-active #tableRoom .drawn-toast-preview{
+ min-width:25px!important;color:#fff8e8!important;font:900 clamp(12px,2.5vw,16px)/1 Georgia,serif!important;
+ text-align:center!important;white-space:nowrap!important;text-shadow:0 1px 2px #000!important;
+}
+body.game-active #tableRoom #drawnToastDiscard{
+ min-height:24px!important;padding:4px 9px!important;border:1px solid #f0d18a!important;border-radius:6px!important;
+ background:linear-gradient(145deg,#b88736,#684313)!important;color:#fff2cb!important;
+ font-size:clamp(8px,1.7vw,10px)!important;font-weight:900!important;line-height:1!important;
+ white-space:nowrap!important;pointer-events:auto!important;touch-action:manipulation!important;
+}
+body.game-active #tableRoom #topDiscard.is-drop-target{
+ outline:2px solid #f2cf7b!important;outline-offset:3px!important;
+ box-shadow:0 0 0 4px #f2cf7b33,0 0 18px #f2cf7b88!important;
+ cursor:pointer!important;
+}
+body.game-active #tableRoom #topDiscard.is-interactive{cursor:pointer!important;pointer-events:auto!important}
+@media(max-width:420px){
+ body.game-active #tableRoom .drawn-card-toast{
+  top:52%!important;max-width:84%!important;gap:5px!important;padding:4px 6px!important;
+ }
 }
 </style></body></html>
