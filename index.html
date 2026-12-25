@@ -838,7 +838,7 @@ function offerInfiltration(card,done){
 function skipInfiltration(){if(!pendingInfiltration)return;clearInfiltrationTimer();const fn=pendingInfiltration.done;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;selectedInfiltrationSlot=null;render();fn()}
 function startInfiltrationPick(){
  const reason=kabuInfiltrationBlockReason();
- if(reason){say(reason);console.info('KABU INFILTRATE: отказ',{reason,phase,topDiscard:discard.at(-1)||null,pending:!!pendingInfiltration,windowOpen:!!pendingInfiltration,disabled:$('infiltrate')?.disabled});return;}
+ if(reason){say(reason);console.info('KABU INFILTRATE: отказ',{reason,phase,topDiscard:discard.length?discard[discard.length-1]:null,pending:!!pendingInfiltration,windowOpen:!!pendingInfiltration,disabled:$('infiltrate')?.disabled});return;}
  if(infiltrationMode){
   infiltrationMode=false;infiltrationTarget=-1;selectedInfiltrationSlot=null;
   say('Выбор вклинивания отменён. Окно ещё открыто — можно начать снова.');
@@ -902,7 +902,7 @@ function attemptInfiltration(pi,index,card){
  }else{
   const penalty=deck.length?deck.pop():{r:'2',s:'♣'};if(!human.penalties)human.penalties=[];human.penalties.push(penalty);
   logAction('Неудачное вклинивание: '+target.name+', карта №'+(index+1)+'. Получена штрафная карта.');showKabuFx(false);
-  clearInfiltrationTimer();pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;selectedInfiltrationSlot=null;render();
+  pending.consumed=true;clearInfiltrationTimer();pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;selectedInfiltrationSlot=null;render();
   showModal('Ошибка вклинивания','В сбросе: '+label(top)+'. Выбрана карта: '+label(chosen)+'. Добавлена закрытая штрафная карта.',[{label:'Понятно',gold:true,run:pending.done}]);
  }
 }
