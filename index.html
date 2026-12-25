@@ -352,16 +352,18 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #players[data-player-count="4"] .player[data-seat-index="3"]{
   top:36%!important;width:32%!important;height:30%!important;z-index:20!important;
 }
-#players[data-player-count="4"] .player[data-seat-index="2"]{left:14%!important}
-#players[data-player-count="4"] .player[data-seat-index="3"]{left:86%!important}
+/* Swap the side seats: player 3 moves to the far/right edge,
+   player 4 takes the near/left edge; keep both card fans facing the table. */
+#players[data-player-count="4"] .player[data-seat-index="2"]{left:86%!important}
+#players[data-player-count="4"] .player[data-seat-index="3"]{left:14%!important}
 #players[data-player-count="4"] .player[data-seat-index="2"] .seat-cards,
 #players[data-player-count="4"] .player[data-seat-index="3"] .seat-cards{
   position:absolute!important;top:42%!important;left:50%!important;width:58%!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 5px!important;
   transform:translateX(-50%) perspective(480px) rotateX(28deg)!important;transform-origin:center top!important;z-index:10!important;
 }
-#players[data-player-count="4"] .player[data-seat-index="2"] .seat-cards{left:100%!important}
-#players[data-player-count="4"] .player[data-seat-index="3"] .seat-cards{left:0%!important}
+#players[data-player-count="4"] .player[data-seat-index="2"] .seat-cards{left:0%!important}
+#players[data-player-count="4"] .player[data-seat-index="3"] .seat-cards{left:100%!important}
 #players[data-player-count="4"] .human-seat{left:50%!important;top:70.8%!important}
 #players[data-player-count="4"] #hand{left:50%!important;top:52.5%!important}
 </style>
