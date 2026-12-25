@@ -127,6 +127,9 @@ body.game-active #socialDock{display:none!important;visibility:hidden!important;
 
 
 /* KABU UI FIX v2026.12.25.3 — consolidated table controls and modal layers */
+#scorePanel{position:absolute!important;inset:0!important}
+#scorePanel:before{content:"";position:absolute;top:0;left:0;right:0;height:1.35%;z-index:39;pointer-events:none;background:linear-gradient(180deg,#124a35 0%,rgba(18,74,53,.96) 72%,rgba(18,74,53,0) 100%)}
+
 .card.face-up,#deckPanel #topDiscard.face-up{position:relative!important;overflow:visible!important;backface-visibility:hidden!important;background:#f7f2e7!important;color:#1b1f24!important;border:1px solid #cfc5b3!important}
 .card.face-up.red,#deckPanel #topDiscard.face-up.red{color:#c0262d!important}
 .card.face-up .face-index{position:absolute!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;z-index:2!important;font-family:Georgia,"Times New Roman",serif!important;font-weight:900!important;line-height:.88!important;font-size:clamp(9px,2.7vw,15px)!important}
