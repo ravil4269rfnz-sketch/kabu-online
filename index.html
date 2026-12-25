@@ -1357,9 +1357,11 @@ body.game-active #tableRoom #scorePanel #openScore{
   font-size:11px!important;line-height:1!important;
 }
 body.game-active #tableRoom #scorePanel .round-actions{
-  order:2!important;display:flex!important;align-items:center!important;
-  justify-content:flex-end!important;flex:0 0 auto!important;gap:5px!important;
+  display:contents!important;
 }
+body.game-active #tableRoom #scorePanel #round{order:2!important}
+body.game-active #tableRoom #scorePanel #btnTopChat{order:3!important}
+body.game-active #tableRoom #scorePanel #btnBackToMenu{order:0!important}
 body.game-active #tableRoom #scorePanel #round{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   white-space:nowrap!important;font-size:11px!important;font-weight:900!important;
