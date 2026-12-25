@@ -107,7 +107,7 @@ body{background:radial-gradient(ellipse at center,#142b3d 0,#071321 78%)}main{ma
 </section>
 <div class="game-viewport" id="gameViewport"><section id="tableRoom" class="game-stage" aria-label="Игровой стол KABU"><img id="gameplayBackground" src="./1798175588518.jpg?v=kabu-approved-canvas-20261225-4" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:0;pointer-events:none"><section class="panel" id="scorePanel"><div class="row"><button class="gold score-open" id="openScore" type="button">📊 СЧЁТ · нажми, чтобы посмотреть</button><span class="muted" id="round">Раунд 1</span></div><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section><section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="pile"><span class="muted">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
 <section class="panel" id="handPanel"><div class="row"><h2 id="handTitle">Твои карты</h2><span class="muted" id="handScore">Очки: —</span></div><div class="hint" id="hint">Твой ход: возьми карту из колоды или открытого сброса. Новая карта из колоды видна только тебе. Затем выбери одну свою карту для замены или сбрось новую карту.</div><div class="hand" id="hand"></div><div class="draw-area" id="drawArea"><div class="draw-note">ТВОЯ ВЗЯТАЯ КАРТА — ВИДНА ТОЛЬКО ТЕБЕ</div><div class="card" id="drawnCard">—</div><button class="gold" id="discardDrawnBtn">Сбросить взятую карту</button></div><div class="btns"><button id="restart">Новая игра</button><button id="peek">Посмотреть нижние 2</button><button id="draw">Взять из колоды</button><button id="take">Взять сброс</button><button class="gold" id="kabu">Объявить KABU</button><button id="infiltrate">Вклиниться</button><button id="skipInfiltrate" disabled>Пропустить</button></div></section>
-<div id="kabuFx" aria-live="polite"></div><div id="particleLayer"></div><button id="gameOpenSettings" type="button" aria-label="Настройки"></button><button id="gameOpenChat" type="button" aria-label="Чат"></button>
+<div id="kabuFx" aria-live="polite"></div><div id="particleLayer"></div><div id="memoryToast" class="memory-toast" role="status" aria-live="polite"><span>Запомните 2 нижние карты</span><button id="rememberBtn" type="button">ЗАПОМНИЛ</button><div class="memory-progress" aria-hidden="true"></div></div><button id="gameOpenSettings" type="button" aria-label="Настройки"></button><button id="gameOpenChat" type="button" aria-label="Чат"></button>
 <div id="chatPanel" aria-label="Чат игроков"><div class="row"><b style="color:#f3d18a">💬 Чат KABU · офлайн</b><button id="closeChat">✕</button></div><div class="hint" style="font-size:10px">Пиши любые сообщения до 300 символов. Нажми ➤ или Enter для отправки. У каждого компьютера свой характер и манера общения.</div><div class="quick-phrases"><button data-phrase="Хороший ход!">Хороший ход!</button><button data-phrase="Попался!">Попался!</button><button data-phrase="Не повезло!">Не повезло!</button><button data-phrase="Кабу!">Кабу!</button><button data-phrase="Удачи!">Удачи!</button></div><div class="reaction-picker" id="chatEmojis"><button data-emoji="😂">😂</button><button data-emoji="😎">😎</button><button data-emoji="😡">😡</button><button data-emoji="😱">😱</button><button data-emoji="👍">👍</button><button data-emoji="❤️">❤️</button><button data-emoji="🤔">🤔</button><button data-emoji="🔥">🔥</button></div><div id="chatLog" aria-live="polite"><div class="chat-line"><b>KABU:</b> Добро пожаловать за игровой стол!</div></div><div id="chatComposer"><input id="chatInput" type="text" inputmode="text" autocomplete="off" maxlength="300" aria-label="Текст сообщения" placeholder="Напиши своё сообщение…"><button class="gold" id="sendChat">➤</button></div></div>
 <div id="settingsPanel"><div class="row"><b style="color:#f3d18a">⚙️ Настройки эффектов</b><button id="closeSettings">✕</button></div><label>Громкость звуков <input id="sfxVolume" type="range" min="0" max="100" value="75"></label><label>Фоновая музыка <input id="musicVolume" type="range" min="0" max="100" value="65"></label><label>Анимации <input id="motionToggle" type="checkbox" checked></label><button id="soundToggle" type="button">♫ Звук: вкл.</button><button id="gameBackMenu" type="button" aria-label="Вернуться в главное меню">← В МЕНЮ</button><div class="hint">Музыка усилена. Настройки громкости действуют сразу; звук включается после первого касания экрана.</div></div>
 <div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle">KABU</h3><p id="modalText"></p><div id="modalChoices" class="btns"></div></div></div>
@@ -286,8 +286,8 @@ function kabuAnimateInitialDeal(){
  const playerEls=[...document.querySelectorAll('#players .player')];
  const seats=players.map((p,i)=>{
    const tableCards=[...(playerEls[i]?.querySelectorAll('.seat-card')||[])].slice(0,4);
-   const handCards=[];
-   return Array.from({length:4},(_,card)=>[tableCards[card],handCards[card]].filter(Boolean));
+   const handCards=i===0?[...document.querySelectorAll('#hand .slot .card')].slice(0,4):[];
+   return Array.from({length:4},(_,card)=>[...([tableCards[card]].filter(Boolean)),...(i===0?[handCards[card]].filter(Boolean):[])]);
  });
  const ordered=[];
  // Каждый физический бросок карты одновременно отображается на столе;
@@ -302,13 +302,13 @@ function kabuAnimateInitialDeal(){
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  const deal=async()=>{
    try{
-     kabuSound('shuffle');await wait(550);
+     const deckStack=document.querySelector('#deckPanel .pile:first-child');deckStack?.classList.add('shuffling');kabuSound('shuffle');await wait(520);deckStack?.classList.remove('shuffling');
      for(const t of ordered){
        caption.textContent='РАЗДАЧА · '+(t.player===0?'ТЫ':players[t.player].name)+' · КАРТА '+(t.card+1)+' ИЗ 4';
        const flights=t.points.map(point=>{
          const card=document.createElement('div');card.className='kabu-flying-card';card.setAttribute('aria-hidden','true');
          layer.appendChild(card);card.style.left=sx+'px';card.style.top=sy+'px';
-         const dx=point.x-sx,dy=point.y-sy,duration=720;
+         const dx=point.x-sx,dy=point.y-sy,duration=92;
          const animation=card.animate([
            {transform:'translate(-50%,-50%) rotate(-18deg) scale(.72)',opacity:0},
            {transform:`translate(calc(-50% + ${dx*.48}px),calc(-50% + ${dy*.48}px)) rotate(9deg) scale(1.04)`,opacity:1,offset:.58},
@@ -323,7 +323,7 @@ function kabuAnimateInitialDeal(){
          {transform:'translate(-50%,-50%) rotate(-35deg) scale(.82)',opacity:0},
          {transform:`translate(calc(-50% + ${dx*.42-9}px),calc(-50% + ${dy*.42-20}px)) rotate(8deg) scale(1.08)`,opacity:1,offset:.52},
          {transform:`translate(calc(-50% + ${dx-8}px),calc(-50% + ${dy-20}px)) rotate(28deg) scale(.92)`,opacity:0}
-       ],{duration:790,easing:'cubic-bezier(.22,.72,.22,1)',fill:'forwards'});
+       ],{duration:105,easing:'cubic-bezier(.22,.72,.22,1)',fill:'forwards'});
        kabuSound('deal');
        await Promise.all([...flights.map(f=>f.animation.finished.catch(()=>{})),handAnimation.finished.catch(()=>{})]);
        flights.forEach(f=>f.card.remove());hand.remove();
@@ -331,47 +331,49 @@ function kabuAnimateInitialDeal(){
          point.el.style.removeProperty('visibility');point.el.style.removeProperty('opacity');point.el.classList.add('dealt');
          point.el.animate([{filter:'brightness(1.8)',transform:'scale(1.16)'},{filter:'brightness(1)',transform:'scale(1)'}],{duration:260,easing:'ease-out'});
        });
-       await wait(210);
+       await wait(12);
      }
-     caption.textContent='ВСЕМ '+players.length+' ИГРОКАМ РАЗДАНО ПО 4 КАРТЫ';await wait(650);
+     caption.textContent='ВСЕМ '+players.length+' ИГРОКАМ РАЗДАНО ПО 4 КАРТЫ';await wait(260);
    }finally{
      ordered.forEach(t=>t.points.forEach(point=>{point.el.style.removeProperty('visibility');point.el.style.removeProperty('opacity');point.el.classList.add('dealt')}));
      document.body.classList.remove('dealing');layer.remove();
    }
  };
- deal();
+ return deal();
 }
 function placeGamePanels(inGame){const target=inGame?$('tableRoom'):document.body;['chatPanel','settingsPanel'].forEach(id=>target.appendChild($(id)))}
 placeGamePanels(false);
-async function start(){const bg=$('gameplayBackground');if(bg){if(!bg.complete)await new Promise(resolve=>{bg.addEventListener('load',resolve,{once:true});bg.addEventListener('error',resolve,{once:true})});if(bg.decode)try{await bg.decode()}catch(e){}}placeGamePanels(true);document.body.classList.add('game-active');document.getElementById('tableRoom').style.setProperty('display','block','important');gameResultSaved=false;closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;peeked=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Игра началась. Посмотри две нижние карты.';render();document.getElementById('kabuDealLayer')?.remove();document.body.classList.remove('dealing');}
+async function start(){const bg=$('gameplayBackground');if(bg){if(!bg.complete)await new Promise(resolve=>{bg.addEventListener('load',resolve,{once:true});bg.addEventListener('error',resolve,{once:true})});if(bg.decode)try{await bg.decode()}catch(e){}}placeGamePanels(true);document.body.classList.add('game-active');document.getElementById('tableRoom').style.setProperty('display','block','important');gameResultSaved=false;closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;peeked=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Игра началась. Посмотри две нижние карты.';render();document.body.classList.remove('dealing');await kabuAnimateInitialDeal();peekOwn();}
 function render(){
  $('round').textContent='Раунд '+round;$('deckN').textContent=deck.length+' карт';
  let d=discard.length?discard[discard.length-1]:null;
  $('topDiscard').textContent=d?label(d):'—';$('topDiscard').className='card '+(d&&red(d)?'red':'');
- const seatLayouts={2:[{x:50,y:25}],3:[{x:27,y:30},{x:73,y:30}],4:[{x:19,y:38},{x:81,y:38},{x:50,y:23}],5:[{x:16,y:43},{x:84,y:43},{x:31,y:25},{x:69,y:25}],6:[{x:14,y:48},{x:86,y:48},{x:25,y:28},{x:75,y:28},{x:50,y:22}]};const opp=seatLayouts[players.length]||seatLayouts[6];$('players').innerHTML=players.map((p,i)=>{const seat=i===0?{x:50,y:76}:opp[i-1];const {x,y}=seat;const avatars=['♛','🦊','🦅','🐺','🦁','🐉'];const profile=i?botProfiles[(i-1)%botProfiles.length]:null;return `<div class="player ${i===turn?'active':''} ${kabuMotion?'deal-in':''}" style="left:${x}%;top:${y}%"><div class="player-avatar avatar-${i%6}" data-react-player="${i}">${avatars[i%6]}</div><b>${p.name}</b>${profile?`<span class="player-personality">${profile.tag}</span>`:''}<small><span class="chip-dot"></span>${p.score} очков</small>${i===0?'':`<div class="seat-cards">${p.cards.map((c,j)=>`<div class="seat-card ${infiltrationMode?'target':''}" data-player="${i}" data-card="${j}" data-position="${j+1}"></div>`).join('')}</div>`}</div>`}).join('');
+ const seatLayouts={2:[{x:50,y:25}],3:[{x:27,y:30},{x:73,y:30}],4:[{x:19,y:38},{x:81,y:38},{x:50,y:23}],5:[{x:16,y:43},{x:84,y:43},{x:31,y:25},{x:69,y:25}],6:[{x:14,y:48},{x:86,y:48},{x:25,y:28},{x:75,y:28},{x:50,y:22}]};const opp=seatLayouts[players.length]||seatLayouts[6];$('players').innerHTML=players.map((p,i)=>{const seat=i===0?{x:50,y:76}:opp[i-1];const {x,y}=seat;const avatars=['♛','🦊','🦅','🐺','🦁','🐉'];const profile=i?botProfiles[(i-1)%botProfiles.length]:null;return `<div class="player ${i===turn?'active':''} ${kabuMotion?'deal-in':''}" style="left:${x}%;top:${y}%"><div class="player-avatar avatar-${i%6}" data-react-player="${i}">${avatars[i%6]}</div><b>${p.name}</b>${profile?`<span class="player-personality">${profile.tag}</span>`:''}<small><span class="chip-dot"></span>${p.score} очков</small>${i===0?'':`<div class="seat-cards">${p.cards.map((c,j)=>`<div class="seat-card ${infiltrationMode?'target':''}" data-player="${i}" data-card="${j}" data-position="${j+1}"><span class="position-token">${j+1}</span></div>`).join('')}</div>`}</div>`}).join('');
  $('players').querySelectorAll('.player').forEach(el=>el.onclick=()=>{if(infiltrationMode){openInfiltrationCards(+el.querySelector('[data-react-player]')?.dataset.reactPlayer)}});
  $('players').querySelectorAll('[data-react-player]').forEach(el=>el.onclick=e=>{e.stopPropagation();const i=+el.dataset.reactPlayer;if(infiltrationMode)openInfiltrationCards(i);else openReactionPicker(i)});
  $('handTitle').textContent='Твои карты';
  $('handScore').textContent=players[0]?'4 карты: 2 сверху и 2 снизу':'Очки: —';
  $('hand').innerHTML='';
- if(players.length){players[0].cards.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='';let e=document.createElement('div');e.className='card '+(i<2?'back ':'')+(selected===i?'pick ':'')+(kabuMotion?'deal-in':'');e.textContent=i>=2?label(c):'';if(c){let badge=document.createElement('span');badge.className='position-number';badge.textContent=String(i+1);e.appendChild(badge)}if(!c){e.className='card empty-slot';e.setAttribute('aria-label','Пустое место '+(i+1));slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot);return;}e.setAttribute('aria-label','Закрытая карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){attemptInfiltration(0,i,pendingInfiltration.card)}else if(drawn){replace(i)}else{selected=i;render()}};slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot)})}
+ if(players.length){players[0].cards.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='';let e=document.createElement('div');const faceUp=phase==='peek'&&i>=2;e.className='card '+(!faceUp?'back ':'')+(selected===i?'pick ':'')+(kabuMotion?'deal-in':'');e.textContent=faceUp?label(c):'';if(!c){e.className='card empty-slot';e.setAttribute('aria-label','Пустое место '+(i+1));slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot);return;}e.setAttribute('aria-label','Закрытая карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){attemptInfiltration(0,i,pendingInfiltration.card)}else if(drawn){replace(i)}else{selected=i;render()}};slot.appendChild(num);slot.appendChild(e);let token=document.createElement('span');token.className='position-token hand-token';token.textContent=String(i+1);slot.appendChild(token);$('hand').appendChild(slot)})}
  if(turn===0&&players[0]&&(players[0].penalties||[]).length){players[0].penalties.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='Штрафная '+(i+1);let e=document.createElement('div');e.className='card back';e.textContent='!';e.setAttribute('aria-label','Закрытая штрафная карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration)attemptInfiltration(0,4+i,pendingInfiltration.card);else if(drawn)replace(4+i);};slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot)})}
  const area=$('drawArea');if(drawn&&turn===0){$('drawnCard').textContent=label(drawn);$('drawnCard').className='card'+(red(drawn)?' red':'');area.classList.add('show')}else{area.classList.remove('show')}
- $('peek').disabled=turn!==0||peeked||phase!=='peek';$('draw').disabled=actionLock||turn!==0||phase!=='play'||!!drawn;$('take').disabled=actionLock||turn!==0||phase!=='play'||!!drawn||!discard.length;$('kabu').disabled=actionLock||turn!==0||phase==='last'||phase==='between'||phase==='setup';
+ $('peek').disabled=turn!==0||peeked||phase!=='peek';$('draw').disabled=actionLock||turn!==0||phase!=='play'||!!drawn;$('take').disabled=actionLock||turn!==0||phase!=='play'||!!drawn||!discard.length;$('kabu').disabled=actionLock||turn!==0||phase!=='play';
  $('infiltrate').disabled=!pendingInfiltration||infiltrationMode; $('infiltrate').textContent=infiltrationMode?'Выбери карту…':'Вклиниться'; $('skipInfiltrate').disabled=!pendingInfiltration; $('hand').style.pointerEvents=infiltrationMode?'auto':'auto';
 }
 function peekOwn(){
  if(turn!==0||peeked||phase!=='peek'||!players.length)return;
- peeked=true;
- const p=players[0];
- $('modalTitle').textContent='Твои нижние карты';
- $('modalText').textContent='Запомни эти две карты. После закрытия они снова будут закрыты.';
- const box=$('modalChoices');box.innerHTML='';
- const cards=document.createElement('div');cards.className='peek-cards';
- [p.cards[2],p.cards[3]].forEach(c=>{const el=document.createElement('div');el.className='card'+(red(c)?' red':'');el.textContent=label(c);cards.appendChild(el)});
- $('modalText').after(cards);
- const b=document.createElement('button');b.className='gold';b.textContent='Запомнил';b.onclick=()=>{cards.remove();closeModal();phase='play';say('Твой ход. Возьми карту из колоды или открытого сброса.');render()};box.appendChild(b);
- $('modal').classList.add('show');
+ const toast=$('memoryToast');if(!toast)return;
+ toast.style.display='flex';toast.style.pointerEvents='auto';
+ $('handPanel').classList.add('memory-lock');
+ $('draw').disabled=$('take').disabled=$('kabu').disabled=$('infiltrate').disabled=$('skipInfiltrate').disabled=true;
+}
+function confirmRemember(){
+ if(turn!==0||phase!=='peek'||peeked)return;
+ peeked=true;const toast=$('memoryToast');
+ if(toast){toast.classList.add('leaving');toast.style.pointerEvents='none';setTimeout(()=>{toast.style.display='none';toast.classList.remove('leaving')},260)}
+ $('handPanel').classList.remove('memory-lock');phase='play';render();
+ document.querySelectorAll('#hand .slot:nth-child(n+3) .card').forEach(card=>{card.classList.add('flip-down');setTimeout(()=>card.classList.remove('flip-down'),620)});
+ say('Твой ход. Возьми карту из колоды или открытого сброса.');
 }
 
 function drawFromDeck(){if(actionLock||turn!==0||phase!=='play'||drawn)return;if(!deck.length){say('Колода закончилась — перемешиваем сброс, оставляя верхнюю карту.');let top=discard.pop();deck=shuffle(discard);discard=[top];if(!deck.length)return}drawn=deck.pop();kabuSound('draw');$('drawnCard').classList.remove('card-enter');void $('drawnCard').offsetWidth;$('drawnCard').classList.add('card-enter');say('Карта показана только тебе. Нажми на одну из четырёх своих карт, чтобы заменить её, или сбрось взятую карту.');render()}
@@ -575,7 +577,7 @@ function openScoreboard(){const rows=scoreBreakdown(),st=loadCareerStats();const
 function finishRound(){let rows=[];players.forEach((p,i)=>{let s=total(p),add=i===0?(s<=5?0:20):s;const before=p.score;p.score+=add;let reset=p.score===99;if(reset)p.score=0;rows.push({name:p.name,cards:s,add,before,total:p.score,reset})});let loser=players.find(p=>p.score>=100);if(loser&&!gameResultSaved){const st=saveCareerResult(loser!==players[0]);if(loser!==players[0]){kabuAward('firstWin','Первая победа');if(st.wins>=3)kabuAward('threeWins','Три победы');if(st.wins>=10)kabuAward('tenWins','Десять побед');}}let lines=rows.map((r,i)=>(i+1)+'. '+r.name+'\n   Карты: '+r.cards+' очков\n   Начислено: +'+r.add+'\n   Было: '+r.before+' → Стало: '+r.total+(r.reset?' (сброс 99 до 0)':'')).join('\n\n');showModal(loser?(loser===players[0]?'ПАРТИЯ ОКОНЧЕНА':'🏆 ПОБЕДА!'):'Итоги раунда',lines+(loser?'\n\n'+(loser===players[0]?'Ты проиграл. В следующий раз отыграемся!':'Ты выиграл! '+loser.name+' набрал 100 очков.') :''),[{label:loser?'Новая игра':'Следующий раунд',gold:true,run:()=>{if(loser){start()}else{round++;players.forEach(p=>{p.cards=deck.splice(0,4);p.penalties=[]});if(deck.length<players.length*4)deck=newDeck();discard=[deck.pop()];turn=0;peeked=false;phase='peek';render();say('Новый раунд. Посмотри две нижние карты.')}}}]);if(loser){const dlg=document.querySelector('#modal .dialog');if(dlg)dlg.classList.add(loser===players[0]?'kabu-defeat':'kabu-victory');if(loser!==players[0]){kabuSound('win');kabuGoldBurst()}}phase='between';render()}
 function openReactionPicker(target=0){showModal('Выбери эмоцию','Реакция появится над выбранным игроком.',[]);const box=$('modalChoices');box.className='reaction-picker';['😂','😎','😡','😱','👍','👎','❤️','🤔','🔥','👏'].forEach(em=>{const b=document.createElement('button');b.textContent=em;b.onclick=()=>{closeModal();reactPlayer(target,em)};box.appendChild(b)})}
 $('openChat').onclick=()=>{$('settingsPanel').classList.remove('show');$('chatPanel').classList.toggle('show');if($('chatPanel').classList.contains('show'))setTimeout(()=>$('chatInput').focus(),80)};$('closeChat').onclick=()=>$('chatPanel').classList.remove('show');$('openSettings').onclick=()=>{$('chatPanel').classList.remove('show');$('settingsPanel').classList.toggle('show')};$('closeSettings').onclick=()=>$('settingsPanel').classList.remove('show');$('gameOpenChat').onclick=()=>{$('settingsPanel').classList.remove('show');$('chatPanel').classList.toggle('show');if($('chatPanel').classList.contains('show'))setTimeout(()=>$('chatInput').focus(),80)};$('gameOpenSettings').onclick=()=>{$('chatPanel').classList.remove('show');$('settingsPanel').classList.toggle('show')};$('sendChat').onclick=()=>sendChatMessage($('chatInput').value);$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMessage($('chatInput').value)}});document.querySelectorAll('[data-phrase]').forEach(b=>b.onclick=()=>sendChatMessage(b.dataset.phrase));document.querySelectorAll('[data-emoji]').forEach(b=>b.onclick=()=>reactPlayer(0,b.dataset.emoji));$('sfxVolume').oninput=e=>{kabuSfxVolume=+e.target.value/100};$('musicVolume').oninput=e=>{kabuMusicVolume=+e.target.value/100;ambientNodes.forEach(n=>{try{n.gain.setTargetAtTime(.34*kabuMusicVolume,n.context.currentTime,.1)}catch(x){}})};$('motionToggle').onchange=e=>{kabuMotion=e.target.checked;document.body.classList.toggle('no-motion',!kabuMotion)};
-$('openScore').onclick=openScoreboard;$('openStatsMenu').onclick=openCareerStats;$('openAchievements').onclick=kabuOpenAchievements;$('new').onclick=start;$('restart').onclick=()=>{if(confirm('Начать новую партию?'))start()};$('modeComputer').onclick=()=>{document.querySelectorAll('.mode-option').forEach(x=>x.classList.remove('selected'));$('modeComputer').classList.add('selected')};$('peek').onclick=peekOwn;$('draw').onclick=drawFromDeck;$('take').onclick=takeDiscard;$('discardDrawnBtn').onclick=discardDrawn;$('kabu').onclick=announceKabu;$('infiltrate').onclick=startInfiltrationPick;$('skipInfiltrate').onclick=skipInfiltration;
+$('openScore').onclick=openScoreboard;$('openStatsMenu').onclick=openCareerStats;$('openAchievements').onclick=kabuOpenAchievements;$('new').onclick=start;$('restart').onclick=()=>{if(confirm('Начать новую партию?'))start()};$('modeComputer').onclick=()=>{document.querySelectorAll('.mode-option').forEach(x=>x.classList.remove('selected'));$('modeComputer').classList.add('selected')};$('peek').onclick=peekOwn;$('rememberBtn').onclick=confirmRemember;$('draw').onclick=drawFromDeck;$('take').onclick=takeDiscard;$('discardDrawnBtn').onclick=discardDrawn;$('kabu').onclick=announceKabu;$('infiltrate').onclick=startInfiltrationPick;$('skipInfiltrate').onclick=skipInfiltration;
 </script><style id="kabu-game-stage">
 /* Единая сцена 928×1600. Все координаты ниже — проценты от .game-stage. */
 body.game-active{height:100vh;min-height:100vh;overflow:hidden;background:#140d08!important}
@@ -655,4 +657,57 @@ body.game-active .kabu-deal-caption{font-size:11px!important}
 /* Панели настроек/чата вне игры остаются привязаны к меню; в игре они находятся в сцене. */
 body:not(.game-active) #chatPanel,body:not(.game-active) #settingsPanel{position:fixed!important;left:auto!important;top:auto!important;right:10px!important;bottom:66px!important;width:min(350px,calc(100vw - 20px))!important;max-height:62vh!important;z-index:100002!important}
 body:not(.game-active) #settingsPanel #gameBackMenu{display:none!important}
+
+/* KABU stage finish: leather tray alignment, premium cards, memory flow and external position tokens. */
+.game-stage{position:relative!important}
+#deckPanel .pile{top:44.3%!important;width:11.2%!important;gap:0!important;transform:translate(-50%,-50%)!important}
+#deckPanel .pile:first-child{left:34.6%!important}
+#deckPanel .pile:last-child{left:66.1%!important}
+#deckPanel .pile .muted{display:none!important}
+#deckPanel .pile .card{width:100%!important;aspect-ratio:5/7!important;height:auto!important;border-radius:6px!important;overflow:hidden!important}
+#deckPanel .pile:first-child .card.back{box-shadow:0 2px 0 #7c572e,0 4px 0 #4b321e,0 6px 10px #000b,inset 0 0 0 2px #e5c47b!important}
+#deckPanel .pile:first-child .card.back:after{font-size:1.05em!important}
+#deckPanel #deckN{display:block!important;position:absolute!important;right:-7px!important;top:-7px!important;z-index:4!important;min-width:23px!important;padding:3px 5px!important;border:1px solid #f2d48b!important;border-radius:12px!important;background:#20150d!important;color:#ffe6a2!important;font-size:9px!important;font-weight:900!important;white-space:nowrap!important;box-shadow:0 2px 5px #000a!important}
+#deckPanel #topDiscard{background:#fffdf6!important;color:#17120e!important}
+body.game-active .card.back{color:#f7df9e!important;background:linear-gradient(145deg,#17130f,#393027 48%,#100d0a)!important;border:1.5px solid #d8b66b!important;box-shadow:inset 0 0 0 2px #f4d99522,inset 0 0 0 4px #b58a4655,0 3px 8px #000b!important}
+body.game-active .card.back:before{content:"";position:absolute;inset:4px;border:1px solid #d9b66f;border-radius:3px;background:repeating-linear-gradient(45deg,transparent 0 5px,#d9b45d18 5px 6px);pointer-events:none}
+body.game-active .card.back:after{content:"K";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Georgia,serif;font-weight:900;font-size:.72em;color:#f4d58d;text-shadow:0 1px 4px #000}
+body.game-active #hand .card:not(.back),body.game-active #topDiscard,body.game-active #drawnCard{position:relative!important;background:linear-gradient(145deg,#fffefa,#f4f0e7)!important;color:#16120e!important;border:1px solid #d8c9a8!important;border-radius:6px!important;box-shadow:0 3px 8px #0009,inset 0 0 0 2px #ffffff!important;font-family:Georgia,serif!important;font-weight:900!important}
+body.game-active #hand .card:not(.back):before,body.game-active #topDiscard:before{content:"";position:absolute;inset:3px;border:1px solid #d9d0bd;border-radius:3px;pointer-events:none}
+body.game-active #hand .card.red,body.game-active #topDiscard.red{color:#b52224!important}
+#hand .slot{position:relative!important}
+.position-token{position:absolute!important;display:grid!important;place-items:center!important;width:13px!important;height:13px!important;z-index:12!important;border:1px solid #e7c77d!important;border-radius:50%!important;background:linear-gradient(145deg,#443019,#17100a)!important;color:#ffe3a0!important;font-size:8px!important;font-weight:900!important;line-height:1!important;box-shadow:0 1px 4px #000b!important;opacity:.72!important;pointer-events:none!important}
+#hand .hand-token{width:15px!important;height:15px!important;font-size:9px!important}
+#hand .slot:nth-child(1) .hand-token{left:-9px!important;top:-9px!important}
+#hand .slot:nth-child(2) .hand-token{right:-9px!important;top:-9px!important}
+#hand .slot:nth-child(3) .hand-token{left:-9px!important;bottom:-9px!important}
+#hand .slot:nth-child(4) .hand-token{right:-9px!important;bottom:-9px!important}
+#players .seat-cards{position:relative!important;display:grid!important;grid-template-columns:repeat(2,clamp(17px,2.8%,25px))!important;grid-template-rows:repeat(2,clamp(24px,4.2%,34px))!important;gap:3px!important;margin:4px auto 0!important;padding:0!important}
+#players .seat-card{position:relative!important;width:100%!important;height:100%!important;border:1px solid #d8b66b!important;border-radius:3px!important;background:linear-gradient(145deg,#17130f,#393027 48%,#100d0a)!important;box-shadow:inset 0 0 0 1px #d9b45d55,0 2px 4px #0008!important}
+#players .seat-card:after{content:"K";position:absolute;inset:0;display:grid;place-items:center;color:#f4d58d;font:900 10px Georgia,serif;text-shadow:0 1px 3px #000}
+#players .seat-card .position-token{width:12px!important;height:12px!important;font-size:7px!important}
+#players .seat-card:nth-child(1) .position-token{left:-10px!important;top:-10px!important}
+#players .seat-card:nth-child(2) .position-token{right:-10px!important;top:-10px!important}
+#players .seat-card:nth-child(3) .position-token{left:-10px!important;bottom:-10px!important}
+#players .seat-card:nth-child(4) .position-token{right:-10px!important;bottom:-10px!important}
+#players .seat-card.target .position-token,#hand .slot .card.pick+.position-token{opacity:1!important;box-shadow:0 0 7px 2px #ffd66d!important}
+#players .player{width:22%!important;max-width:26%!important;padding:3px!important}
+#players .player b,#players .player small{max-width:none!important;padding:2px 7px!important;border:1px solid #b78b45!important;border-radius:8px!important;background:linear-gradient(145deg,#2d2114,#120d08)!important;color:#ffe8b4!important;font-size:clamp(8px,1.25vw,11px)!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+#players .player b{margin-top:3px!important}
+#players .player small{margin-top:2px!important}
+#players .player[data-react-player="0"]{width:28%!important}
+#players .player[data-react-player="0"] b,#players .player[data-react-player="0"] small{position:relative!important;z-index:4!important;margin-top:-7px!important;padding:3px 11px!important}
+#players .player[data-react-player="0"] .player-avatar{width:clamp(48px,10%,86px)!important;margin-bottom:0!important}
+.memory-toast{position:absolute!important;left:50%!important;top:66%!important;transform:translateX(-50%)!important;z-index:130!important;display:none;flex-direction:column!important;align-items:center!important;gap:7px!important;width:62%!important;padding:9px 12px!important;border:1px solid #e5c477!important;border-radius:10px!important;background:linear-gradient(145deg,#21170eF5,#0d0907F5)!important;color:#ffe8b0!important;text-align:center!important;box-shadow:0 0 12px #e3b95d55!important;animation:memoryPulse 1.6s ease-in-out infinite!important}
+.memory-toast span{font-size:clamp(10px,2vw,15px)!important;font-weight:800!important}
+.memory-toast button{min-height:30px!important;padding:5px 18px!important;border:1px solid #ffe3a0!important;border-radius:7px!important;background:linear-gradient(145deg,#b88736,#5e3b13)!important;color:#fff2c9!important;font-size:clamp(11px,2.2vw,15px)!important;font-weight:950!important;letter-spacing:.7px!important}
+.memory-toast.leaving{opacity:0!important;transform:translate(-50%,8px)!important;transition:opacity .24s,transform .24s!important}
+.memory-progress{width:100%!important;height:2px!important;border-radius:2px!important;background:#e2bd70!important;opacity:.75!important}
+@keyframes memoryPulse{50%{box-shadow:0 0 17px #e3b95d99}}
+#handPanel.memory-lock .btns button{filter:brightness(.45)!important;pointer-events:none!important}
+#hand .card.flip-down{transform:rotateY(90deg)!important;transition:transform .28s ease!important}
+#deckPanel .pile.shuffling .card{animation:deckRiffle .52s ease-in-out!important}
+@keyframes deckRiffle{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translate(-5px,-4px) rotateY(18deg) rotate(-5deg)}38%{transform:translate(5px,-3px) rotateY(-18deg) rotate(5deg)}62%{transform:translate(-2px,1px) rotateY(10deg)}82%{transform:translate(2px,0) rotateY(-8deg)}}
+@media(max-width:420px){#players .player{width:25%!important}#players .seat-cards{grid-template-columns:repeat(2,19px)!important;grid-template-rows:repeat(2,27px)!important}.memory-toast{width:72%!important;top:65%!important}}
+@media(orientation:landscape){#deckPanel .pile{top:44.3%!important;width:11.2%!important}.memory-toast{top:65%!important;width:48%!important}}
 </style></body></html>
