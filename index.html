@@ -335,6 +335,30 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 /* В режиме на двоих поменять местами верхний и нижний ряды карт соперника. */
 #players[data-player-count="2"] .player[data-seat-index="1"] .seat-cards > .seat-card:nth-child(-n+2){grid-row:2!important}
 #players[data-player-count="2"] .player[data-seat-index="1"] .seat-cards > .seat-card:nth-child(n+3){grid-row:1!important}
+
+/* KABU 4-player layout: four corner seats, two on each side. */
+#players[data-player-count="4"] .player[data-seat-index="1"],
+#players[data-player-count="4"] .player[data-seat-index="2"],
+#players[data-player-count="4"] .player[data-seat-index="3"]{
+  width:24%!important;
+  height:44%!important;
+  z-index:20!important;
+}
+#players[data-player-count="4"] .player[data-seat-index="1"]{left:25%!important;top:8%!important}
+#players[data-player-count="4"] .player[data-seat-index="2"]{left:75%!important;top:8%!important}
+#players[data-player-count="4"] .player[data-seat-index="3"]{left:25%!important;top:48%!important}
+#players[data-player-count="4"] .player[data-seat-index="1"] .seat-cards,
+#players[data-player-count="4"] .player[data-seat-index="2"] .seat-cards,
+#players[data-player-count="4"] .player[data-seat-index="3"] .seat-cards{
+  top:21%!important;
+  left:50%!important;
+  width:78%!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:4px 5px!important;
+  transform:translateX(-50%) perspective(480px) rotateX(38deg)!important;
+}
+#players[data-player-count="4"] .human-seat{left:75%!important;top:70.8%!important}
+#handPanel:has(#hand) #hand{left:75%!important;top:52.5%!important}
 </style>
 </head>
 <body data-kabu-build="2026-12-25-G">
