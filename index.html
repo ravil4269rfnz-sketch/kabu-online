@@ -557,6 +557,9 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 }
 
 /* Directly positioned chips: left and right columns, three per column. */
+/* Four-player mode only: lower the chip basket by 2mm. */
+#tableRoom[data-player-count="4"] #deckPanel .table>.chip-rows{top:calc(50% - 4mm)!important;}
+
 #deckPanel .table>.chip-rows{position:absolute!important;left:50%!important;top:calc(50% - 6mm)!important;transform:translate(-50%,-50%)!important;display:block!important;width:10%!important;height:auto!important;aspect-ratio:2/3!important;overflow:visible!important;z-index:19!important;}
 #deckPanel .table>.chip-rows>.poker-chip{position:absolute!important;width:42%!important;height:auto!important;aspect-ratio:1/1!important;min-width:0!important;max-width:none!important;transform:none!important;margin:0!important;}
 #deckPanel .table>.chip-rows>.poker-chip:nth-child(1){left:0!important;top:0!important}
