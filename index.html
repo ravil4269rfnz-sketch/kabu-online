@@ -1096,7 +1096,7 @@ function confirmRemember(){
  },250);
 }
 
-function drawFromDeck(){if(actionLock||turn!==0||phase!=='play'||drawn)return;if(!deck.length){say('Колода закончилась — перемешиваем сброс, оставляя верхнюю карту.');let top=discard.pop();deck=shuffle(discard);discard=[top];if(!deck.length)return}drawn=deck.pop();drawnSource='deck';drawnChoiceDismissed=false;kabuSound('draw');$('drawnCard').classList.remove('card-enter');void $('drawnCard').offsetWidth;$('drawnCard').classList.add('card-enter');say('Карта показана только тебе. Нажми на одну из четырёх своих карт, чтобы заменить её, или сбрось взятую карту.');render()}
+function drawFromDeck(){if(actionLock||turn!==0||phase!=='play'||drawn)return;if(!deck.length){if(discard.length>1){say('Колода закончилась — перемешиваем доступный сброс, оставляя верхнюю карту.');let top=discard.pop();deck=shuffle(discard);discard=[top]}else{say('В колоде больше нет доступных карт.');return}}if(!deck.length)return;drawn=deck.pop();drawnSource='deck';drawnChoiceDismissed=false;kabuSound('draw');$('drawnCard').classList.remove('card-enter');void $('drawnCard').offsetWidth;$('drawnCard').classList.add('card-enter');say('Карта показана только тебе. Нажми на одну из четырёх своих карт, чтобы заменить её, или сбрось взятую карту.');render()}
 function takeDiscard(){if(actionLock||turn!==0||phase!=='play'||drawn||!discard.length)return;drawn=discard.pop();drawnSource='discard';drawnChoiceDismissed=true;kabuSound('take');$('drawnCard').classList.remove('card-enter');void $('drawnCard').offsetWidth;$('drawnCard').classList.add('card-enter');say('Ты взял верхнюю карту открытого сброса. Выбери одну из четырёх своих карт для замены.');render()}
 function replace(i){if(actionLock||turn!==0||phase!=='play'||!drawn||!slotGet(players[0],i))return;actionLock=true;render();let old=slotGet(players[0],i),taken=drawn;slotSet(players[0],i,taken);kabuSound('swap');discard.push(old);drawn=null;drawnSource=null;drawnChoiceDismissed=false;selected=-1;logAction('Ты заменил карту: '+slotName(i)+'; в сброс открыта '+label(old)+'. Проверяем действие сброшенной карты.');say('Замена выполнена. Сброшенная карта '+label(old)+' открыта всем; проверяем её специальное действие.');render();resolveAction(old,0,()=>offerInfiltration(old,()=>nextTurn()))}
 function discardDrawnCard(){
@@ -1180,8 +1180,8 @@ function resolveAction(c,who,done){
    ]);
   }else{
    let doSwap=botDifficulty==='easy'?Math.random()<.45:botDifficulty==='hard'?Math.random()<.9:Math.random()<.7;
-   if(doSwap){let t=players.map((p,i)=>i).filter(i=>i!==who)[Math.floor(Math.random()*(players.length-1))],a=randomSlot(players[who]),b=randomSlot(players[t]);if(a<0||b<0){done();return;}[players[who].cards[a],players[t].cards[b]]=[players[t].cards[b],players[who].cards[a]];say(players[who].name+' выполнил слепой обмен.');}
-   else say(players[who].name+' отказался от слепого обмена.');done();
+   if(doSwap){let t=players.map((p,i)=>i).filter(i=>i!==who)[Math.floor(Math.random()*(players.length-1))],a=randomSlot(players[who]),b=randomSlot(players[t]);if(a<0||b<0){done();return;}const ownCard=slotGet(players[who],a),otherCard=slotGet(players[t],b);[players[who].cards[a],players[t].cards[b]]=[otherCard,ownCard];logAction(players[who].name+' сыграл '+label(c)+': обменял свою карту №'+(a+1)+' с картой №'+(b+1)+' игрока '+players[t].name+'. Обе карты остались закрытыми.');say(players[who].name+' обменял карту №'+(a+1)+' с '+players[t].name+' (карта №'+(b+1)+').');render();}
+   else{logAction(players[who].name+' сыграл '+label(c)+' и отказался от слепого обмена; карты не менялись.');say(players[who].name+' отказался от слепого обмена.');}done();
   }return;
  }
  done();
@@ -1282,10 +1282,8 @@ function botTurn(){
  if(!p||!p.cards||!p.cards.some(Boolean)){nextTurn();return;}
  // Сравниваем открытую карту со своей худшей картой. Взятую из сброса
  // карту бот обязан заменить; если сброс невыгоден — берёт одну из колоды.
- if(!deck.length){
-  if(discard.length>1){const top=discard.pop();deck=shuffle(discard);discard=[top];}
-  else {deck=newDeck();}
- }
+ if(!deck.length&&discard.length>1){const top=discard.pop();deck=shuffle(discard);discard=[top];}
+ if(!deck.length){say(p.name+' пропускает ход: в колоде нет доступных карт.');nextTurn();return;}
  const worst=p.cards.map((x,i)=>({i,v:x?val(x):-Infinity})).sort((a,b)=>b.v-a.v)[0];
  const open=discard.length?discard[discard.length-1]:null;
  let openAdvantage=!!open&&val(open)<worst.v;
@@ -1302,13 +1300,13 @@ function botTurn(){
  const replaceIndex=worst.i;
  if(p.cards[replaceIndex]&&(useOpen||val(c)<val(p.cards[replaceIndex]))){
   const old=p.cards[replaceIndex];p.cards[replaceIndex]=c;discard.push(old);
-  const source=useOpen?'взял выгодную карту из открытого сброса '+label(c):'взял карту из колоды';
-  logAction(p.name+' '+source+' и заменил карту на месте '+(replaceIndex+1)+' (раскладка 2×2). В сброс открыл '+label(old)+'.');
-  render();say(p.name+' заменил карту на месте '+(replaceIndex+1)+'. В сбросе: '+label(old)+'.');
+  const source=useOpen?'взял из открытого сброса '+label(c):'взял из колоды '+label(c);
+  logAction(p.name+' '+source+'; заменил карту №'+(replaceIndex+1)+' ('+label(old)+') на '+label(c)+'. В сброс отправлена '+label(old)+'.');
+  render();say(p.name+' заменил карту №'+(replaceIndex+1)+': '+label(old)+' → '+label(c)+'. В сбросе: '+label(old)+'.');
   kabuScheduleTurn(()=>resolveAction(old,actor,()=>offerInfiltration(old,()=>nextTurn())),1000);
  }else{
-  discard.push(c);logAction(p.name+' взял карту из колоды ('+label(c)+') и сбросил её: улучшить руку не удалось.');
-  render();say(p.name+' взял карту из колоды и сбросил её.');
+  discard.push(c);logAction(p.name+' взял из колоды '+label(c)+' и оставил руку без изменений; '+label(c)+' отправлена в открытый сброс.');
+  render();say(p.name+' взял '+label(c)+' и сбросил её: рука не улучшилась.');
   kabuScheduleTurn(()=>resolveAction(c,actor,()=>offerInfiltration(c,()=>nextTurn())),1000);
  }
 }
@@ -1327,7 +1325,7 @@ function lastTurn(){
  const actor=turn,p=players[actor];
  if(!p||!Array.isArray(p.cards)){turn=(actor+1)%players.length;render();kabuScheduleTurn(lastTurn,1800);return}
  if(!deck.length&&discard.length>1){const visible=discard.pop();deck=shuffle(discard);discard=[visible]}
- const c=deck.pop();
+ const c=deck.length?deck.pop():null;
  if(c){
   const wi=p.cards.map((x,i)=>({i,v:x?val(x):-Infinity})).sort((a,b)=>b.v-a.v)[0];
   if(wi.v===-Infinity){discard.push(c);logAction(p.name+' сбросил карту.');resolveAction(c,actor,()=>{turn=(actor+1)%players.length;render();kabuScheduleTurn(lastTurn,1800)});return;}
