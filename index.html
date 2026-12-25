@@ -358,6 +358,22 @@ function kabuAnimateInitialDeal(){
 function placeGamePanels(inGame){const target=inGame?$('tableRoom'):document.body;['chatPanel','settingsPanel'].forEach(id=>target.appendChild($(id)))}
 placeGamePanels(false);
 async function start(){const run=++kabuGameRunId;kabuCancelTurnTimers();clearInfiltrationTimer();pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;kabuCancelInitialDeal();kabuCancelPeek();if(kabuOnlineLeaving)return;const bg=$('gameplayBackground');if(bg){if(!bg.complete)await new Promise(resolve=>{bg.addEventListener('load',resolve,{once:true});bg.addEventListener('error',resolve,{once:true})});if(bg.decode)try{await bg.decode()}catch(e){}}if(run!==kabuGameRunId||kabuOnlineLeaving)return;placeGamePanels(true);document.body.classList.add('game-active');document.getElementById('tableRoom').style.setProperty('display','block','important');gameResultSaved=false;kabuCallerIndex=null;clearInfiltrationTimer();closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;drawnSource=null;peeked=false;peekVisible=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Игра началась. Посмотри две нижние карты.';render();document.body.classList.remove('dealing');await kabuAnimateInitialDeal();if(run===kabuGameRunId&&!kabuOnlineLeaving&&phase==='peek')peekOwn();}
+
+function syncActionButtonsByPhase(state){
+ const {phase,isMyTurn,canDrawDeck,canDrawDiscard,canSkip,canKabu,canInfiltrate}=state;
+ const setBtn=(id,enabled,cta=false)=>{
+  const el=$(id);if(!el)return;
+  el.disabled=!enabled;el.classList.toggle('is-locked',!enabled);
+  el.classList.toggle('is-cta',!!(enabled&&cta));
+ };
+ const active=phase==='playerTurn'&&!!isMyTurn;
+ const offer=phase==='infiltration';
+ setBtn('draw',active&&!!canDrawDeck,true);
+ setBtn('take',active&&!!canDrawDiscard);
+ setBtn('skipInfiltrate',offer&&!!canSkip);
+ setBtn('kabu',active&&!!canKabu);
+ setBtn('infiltrate',offer&&!!canInfiltrate,true);
+}
 function render(){
  $('round').textContent='Раунд '+round;$('deckN').textContent=deck.length+' карт';
  let d=discard.length?discard[discard.length-1]:null;
@@ -371,8 +387,17 @@ function render(){
  if(players.length){players[0].cards.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='';let e=document.createElement('div');const faceUp=phase==='peek'&&peekVisible&&i>=2;e.className='card '+(!faceUp?'back ':'')+(selected===i?'pick ':'')+(kabuMotion?'deal-in':'');e.innerHTML=faceUp?faceMarkup(c):'';if(!c){e.className='card empty-slot';e.setAttribute('aria-label','Пустое место '+(i+1));slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot);return;}e.setAttribute('aria-label','Закрытая карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){attemptInfiltration(0,i,pendingInfiltration.card)}else if(drawn){replace(i)}else{selected=i;render()}};slot.appendChild(num);slot.appendChild(e);let token=document.createElement('span');token.className='position-token hand-token';token.textContent=String(i+1);slot.appendChild(token);$('hand').appendChild(slot)})}
  if(turn===0&&players[0]&&(players[0].penalties||[]).length){players[0].penalties.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='Штрафная '+(i+1);let e=document.createElement('div');e.className='card back';e.textContent='!';e.setAttribute('aria-label','Закрытая штрафная карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration)attemptInfiltration(0,4+i,pendingInfiltration.card);else if(drawn)replace(4+i);};slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot)})}
  const area=$('drawArea');if(drawn&&turn===0){$('drawnCard').textContent=label(drawn);$('drawnCard').className='card'+(red(drawn)?' red':'');area.classList.add('show')}else{area.classList.remove('show')}$('discardDrawnBtn').classList.toggle('can-discard',!!(drawn&&turn===0&&drawnSource==='deck'));$('discardDrawnBtn').disabled=!(drawn&&turn===0&&drawnSource==='deck')||actionLock;
- $('peek').disabled=turn!==0||peeked||phase!=='peek';$('draw').disabled=actionLock||turn!==0||phase!=='play'||!!drawn;$('take').disabled=actionLock||turn!==0||phase!=='play'||!!drawn||!discard.length;$('kabu').disabled=actionLock||turn!==0||phase!=='play';
- $('infiltrate').disabled=!pendingInfiltration||infiltrationMode; $('infiltrate').textContent=infiltrationMode?'Выбери карту…':'Вклиниться'; $('skipInfiltrate').disabled=!pendingInfiltration; $('hand').style.pointerEvents=infiltrationMode?'auto':'auto';
+ $('peek').disabled=turn!==0||peeked||phase!=='peek';
+ syncActionButtonsByPhase({
+   phase:pendingInfiltration?'infiltration':phase==='peek'?'memorize':phase==='play'?(turn===0?'playerTurn':'botTurn'):phase==='between'||phase==='last'?'roundEnd':'dealing',
+   isMyTurn:turn===0,
+   canDrawDeck:!actionLock&&!drawn,
+   canDrawDiscard:!actionLock&&!drawn&&discard.length>0,
+   canSkip:!!pendingInfiltration,
+   canKabu:!actionLock&&!drawn,
+   canInfiltrate:!!pendingInfiltration&&!infiltrationMode
+ });
+ $('infiltrate').textContent=infiltrationMode?'Выбери карту…':'Вклиниться'; $('hand').style.pointerEvents=infiltrationMode?'auto':'auto';
 }
 function peekOwn(){
  if(turn!==0||peeked||phase!=='peek'||!players.length||kabuOnlineLeaving)return;
