@@ -323,15 +323,16 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #players[data-player-count="5"] .player.seat-bot-3{left:14%!important;top:20%!important}
 #players[data-player-count="5"] .player.seat-bot-4{left:86%!important;top:20%!important}
 
-/* KABU seating refinement v2026-12-25-III
-   Opponent cards sit ABOVE their avatar. Wider 2x2 hands are spaced around
-   the table so the 5- and 6-player layouts do not overlap. */
-#players .player.bot-seat{height:100%!important}
-#players .player.bot-seat .seat-profile{position:absolute!important;top:28%!important;left:50%!important;transform:translateX(-50%)!important;width:100%!important}
-#players .player.bot-seat .seat-cards{top:0!important;left:50%!important;width:77.1%!important}
-#players[data-player-count="3"] .player.bot-seat .seat-profile{top:18%!important}
-#players[data-player-count="3"] .player.bot-seat .seat-cards{top:0!important;width:48.3%!important}
-#players[data-player-count="2"] .player.seat-bot-1{left:50%!important;top:7%!important}
+/* KABU seating correction v2026-12-25-IV
+   Keep opponent hands anchored to their compact seat container, not the
+   full-screen table overlay. Cards stay on the tabletop; profiles flow below. */
+#players .player.bot-seat{height:auto!important}
+#players .player.bot-seat .seat-profile{position:relative!important;top:auto!important;left:auto!important;transform:none!important;width:100%!important}
+#players .player.bot-seat .seat-cards{top:18.6%!important;left:50%!important;width:77.1%!important}
+#players[data-player-count="2"] .player.seat-bot-1{left:50%!important;top:9.2%!important}
+#players[data-player-count="3"] .player.seat-bot-1,
+#players[data-player-count="3"] .player.seat-bot-2{top:9.2%!important;height:auto!important}
+#players[data-player-count="3"] .player.bot-seat .seat-cards{top:18.6%!important;width:48.3%!important}
 #players[data-player-count="4"] .player.seat-bot-1{left:50%!important;top:5%!important}
 #players[data-player-count="4"] .player.seat-bot-2{left:15%!important;top:14%!important}
 #players[data-player-count="4"] .player.seat-bot-3{left:85%!important;top:14%!important}
