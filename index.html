@@ -1981,4 +1981,18 @@ body.game-active #tableRoom{
  background-position:center!important;background-repeat:no-repeat!important;background-size:100% 100%!important;
 }
 body.game-active #tableRoom>#kabuFullArtwork{display:none!important}
+/* Fix legacy felt oval: its #players.table-seats selector outranked the earlier #players reset. */
+@media(max-width:1100px){
+ body.game-active #tableRoom #players.table-seats{
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  outline:0!important;background:transparent!important;box-shadow:none!important;
+ }
+ body.game-active #tableRoom #players.table-seats::before,
+ body.game-active #tableRoom #players.table-seats::after{
+  display:none!important;content:none!important;background:none!important;box-shadow:none!important;
+ }
+}
+
 </style></body></html>
