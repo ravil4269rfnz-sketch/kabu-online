@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".28" stop-color="#d99a27"/><stop offset=".55" stop-color="#fff1a0"/><stop offset=".8" stop-color="#a96612"/><stop offset="1" stop-color="#ffe28a"/></linearGradient>
+ <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#102b50"/><stop offset="1" stop-color="#031329"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7770"/><stop offset="1" stop-color="#8d0716"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="512" height="512" rx="82" fill="#020812"/>
+<rect x="13" y="13" width="486" height="486" rx="72" fill="url(#bg)" stroke="url(#gold)" stroke-width="12"/>
+<rect x="29" y="29" width="454" height="454" rx="59" fill="none" stroke="#bd8428" stroke-width="3"/>
+<path d="M76 385 Q38 265 87 153 Q111 108 145 145 Q177 173 206 128 Q256 80 306 128 Q335 173 367 145 Q402 108 425 153 Q474 265 436 385 Q401 454 256 458 Q111 454 76 385Z" fill="#061a33" stroke="url(#gold)" stroke-width="8"/>
+<path d="M114 169 L145 114 L183 155 L222 91 L256 142 L290 91 L329 155 L367 114 L398 169 L382 181 Q256 218 130 181Z" fill="url(#gold)" stroke="#7d4b0e" stroke-width="5" stroke-linejoin="round"/>
+<path d="M145 114 L145 79 L171 111 M222 91 L222 53 L256 91 L290 53 L290 91 M367 114 L367 79 L341 111" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="url(#red)" stroke="#6e1018" stroke-width="3"><path d="M256 111 l13 16 -13 17 -13 -17Z"/><path d="M166 145 l10 12 -10 13 -10 -13Z"/><path d="M346 145 l10 12 -10 13 -10 -13Z"/></g>
+<path d="M102 200 Q256 246 410 200" fill="none" stroke="url(#gold)" stroke-width="6"/>
+<text x="256" y="377" text-anchor="middle" font-family="Georgia,serif" font-size="280" font-weight="bold" fill="#000814" opacity=".6" filter="url(#shadow)">K</text>
+<text x="256" y="367" text-anchor="middle" font-family="Georgia,serif" font-size="280" font-weight="bold" fill="url(#gold)" stroke="#74450e" stroke-width="4" paint-order="stroke">K</text>
+<path d="M210 410 Q256 438 302 410" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<path d="M256 400 l17 22 -17 22 -17 -22Z" fill="url(#red)" stroke="url(#gold)" stroke-width="5"/>
+</svg>
