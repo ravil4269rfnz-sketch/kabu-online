@@ -398,6 +398,48 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 }
 #players[data-player-count="5"] .human-seat{left:50%!important;top:70.8%!important}
 #players[data-player-count="5"] #hand{left:50%!important;top:52.5%!important}
+
+/* KABU 6-player layout: keep the approved three-player top row,
+   and place one opponent on each side of the human seat. */
+#players[data-player-count="6"] .player[data-seat-index="1"],
+#players[data-player-count="6"] .player[data-seat-index="2"],
+#players[data-player-count="6"] .player[data-seat-index="3"]{
+  top:0!important;width:24%!important;height:100%!important;z-index:20!important;
+}
+#players[data-player-count="6"] .player[data-seat-index="1"]{left:17%!important;top:0!important}
+#players[data-player-count="6"] .player[data-seat-index="2"]{left:50%!important;top:0!important}
+#players[data-player-count="6"] .player[data-seat-index="3"]{left:83%!important;top:0!important}
+#players[data-player-count="6"] .player[data-seat-index="1"] .seat-profile,
+#players[data-player-count="6"] .player[data-seat-index="2"] .seat-profile,
+#players[data-player-count="6"] .player[data-seat-index="3"] .seat-profile{
+  position:absolute!important;top:9.2%!important;left:50%!important;width:100%!important;transform:translateX(-50%)!important;
+}
+#players[data-player-count="6"] .player[data-seat-index="1"] .seat-cards,
+#players[data-player-count="6"] .player[data-seat-index="2"] .seat-cards,
+#players[data-player-count="6"] .player[data-seat-index="3"] .seat-cards{
+  position:absolute!important;top:23%!important;left:50%!important;width:77.1%!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 5px!important;
+  transform:translateX(-50%) perspective(480px) rotateX(38deg)!important;transform-origin:center top!important;z-index:10!important;
+}
+/* Side opponents mirror the approved fifth-player seat: cards raised above the avatar. */
+#players[data-player-count="6"] .player[data-seat-index="4"],
+#players[data-player-count="6"] .player[data-seat-index="5"]{
+  top:0!important;width:24%!important;height:100%!important;z-index:20!important;
+}
+#players[data-player-count="6"] .player[data-seat-index="4"]{left:17%!important}
+#players[data-player-count="6"] .player[data-seat-index="5"]{left:83%!important}
+#players[data-player-count="6"] .player[data-seat-index="4"] .seat-profile,
+#players[data-player-count="6"] .player[data-seat-index="5"] .seat-profile{
+  position:absolute!important;top:59%!important;left:50%!important;width:100%!important;transform:translateX(-50%)!important;
+}
+#players[data-player-count="6"] .player[data-seat-index="4"] .seat-cards,
+#players[data-player-count="6"] .player[data-seat-index="5"] .seat-cards{
+  position:absolute!important;top:42%!important;left:50%!important;width:77.1%!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 5px!important;
+  transform:translateX(-50%) perspective(480px) rotateX(-38deg)!important;transform-origin:center bottom!important;z-index:10!important;
+}
+#players[data-player-count="6"] .human-seat{left:50%!important;top:70.8%!important}
+#players[data-player-count="6"] #hand{left:50%!important;top:52.5%!important}
 </style>
 </head>
 <body data-kabu-build="2026-12-25-G">
