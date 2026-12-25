@@ -386,6 +386,7 @@ function render(){
 function peekOwn(){
  if(turn!==0||peeked||phase!=='peek'||!players.length||kabuOnlineLeaving)return;
  peekVisible=true;render();
+ document.querySelectorAll('#hand .slot:nth-child(n+3) .card').forEach(card=>card.animate([{transform:'perspective(700px) rotateY(-90deg)'},{transform:'perspective(700px) rotateY(0deg)'}],{duration:280,easing:'ease-out',fill:'both'}));
  const toast=$('memoryToast');if(toast){toast.classList.remove('leaving');toast.style.display='flex';toast.style.pointerEvents='auto'}
  $('handPanel').classList.add('memory-lock');
  $('draw').disabled=$('take').disabled=$('kabu').disabled=$('infiltrate').disabled=$('skipInfiltrate').disabled=true;
@@ -793,4 +794,12 @@ body.game-active .card.back:after{font-size:clamp(16px,2.2vw,23px)!important}
 @media(min-width:421px){
  #players .player{max-width:19%!important}
 }
+
+/* Consistent 2x2 card identity and readable opponent backs at every stage size. */
+#players .seat-cards{grid-template-columns:repeat(2,clamp(14px,2.35vw,22px))!important;grid-template-rows:repeat(2,clamp(20px,3.25vw,31px))!important;gap:clamp(2px,.35vw,4px)!important}
+#players .seat-card{position:relative!important;width:clamp(14px,2.35vw,22px)!important;height:clamp(20px,3.25vw,31px)!important;overflow:visible!important;transform-style:preserve-3d!important;backface-visibility:hidden!important}
+#players .seat-card:before{content:""!important;position:absolute!important;inset:2px!important;border:1px solid #e8c878!important;border-radius:2px!important;background:repeating-linear-gradient(45deg,#173f68 0 4px,#20527e 4px 8px)!important;pointer-events:none!important}
+#players .seat-card:after{content:"K"!important;position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;color:#ffe7ad!important;font-family:Georgia,serif!important;font-style:italic!important;font-weight:900!important;font-size:clamp(7px,1.05vw,10px)!important;line-height:1!important;text-shadow:0 1px 2px #071321,0 0 5px #f4d58a99!important;pointer-events:none!important}
+#players .seat-card .position-token{z-index:6!important;width:clamp(9px,1.3vw,13px)!important;height:clamp(9px,1.3vw,13px)!important;font-size:clamp(6px,.8vw,8px)!important}
+#hand .slot .card{transform-style:preserve-3d!important;backface-visibility:hidden!important}
 </style></body></html>
