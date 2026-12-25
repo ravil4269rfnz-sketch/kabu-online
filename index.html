@@ -95,7 +95,7 @@ body{background:radial-gradient(ellipse at center,#142b3d 0,#071321 78%)}main{ma
 <div class="mode-row"><label class="muted" for="difficulty">Сложность компьютера</label><select id="difficulty"><option value="easy">Лёгкая</option><option value="normal" selected>Средняя</option><option value="hard">Сложная</option></select></div>
 <div class="mode-row"><div><h2 style="margin:0">Новая партия</h2><div class="muted">Выбери количество участников</div></div><div class="row"><label class="muted">Игроки</label><select id="count"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><button class="gold" id="new">Начать</button></div></div>
 </section>
-<div class="game-viewport" id="gameViewport"><section id="tableRoom" class="game-stage" aria-label="Игровой стол KABU"><img id="gameplayBackground" src="./1798175588518.jpg?v=kabu-approved-canvas-20261225-4" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:0;pointer-events:none"><section class="panel" id="scorePanel"><div class="row"><button class="gold score-open" id="openScore" type="button">📊 СЧЁТ · нажми, чтобы посмотреть</button><span class="muted" id="round">Раунд 1</span></div><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section><section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="pile"><span class="muted">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
+<div class="game-viewport" id="gameViewport"><section id="tableRoom" class="game-stage" aria-label="Игровой стол KABU"><img id="gameplayBackground" src="./1798175588518.jpg?v=kabu-approved-canvas-20261225-4" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:0;pointer-events:none"><section class="panel" id="scorePanel"><div class="row"><button class="gold score-open" id="openScore" type="button">📊 СЧЁТ · нажми, чтобы посмотреть</button><span class="muted" id="round">Раунд 1</span></div><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section><section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted pile-caption">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="pile"><span class="muted pile-caption">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
 <section class="panel" id="handPanel"><div class="row"><h2 id="handTitle">Твои карты</h2><span class="muted" id="handScore">Очки: —</span></div><div class="hint" id="hint">Твой ход: возьми карту из колоды или открытого сброса. Новая карта из колоды видна только тебе. Затем выбери одну свою карту для замены или сбрось новую карту.</div><div class="hand" id="hand"></div><div class="draw-area" id="drawArea"><div class="draw-note">ТВОЯ ВЗЯТАЯ КАРТА — ВИДНА ТОЛЬКО ТЕБЕ</div><div class="card" id="drawnCard">—</div><button class="gold" id="discardDrawnBtn">Сбросить взятую карту</button></div><div class="btns"><button id="restart">Новая игра</button><button id="peek">Посмотреть нижние 2</button><button id="draw">Взять из колоды</button><button id="take">Взять сброс</button><button class="gold" id="kabu">Объявить KABU</button><button id="infiltrate">Вклиниться</button><button id="skipInfiltrate" disabled>Пропустить</button></div></section>
 <div id="kabuFx" aria-live="polite"></div><div id="particleLayer"></div><div id="memoryToast" class="memory-toast" role="status" aria-live="polite"><span>Запомните 2 нижние карты</span><button id="rememberBtn" type="button">ЗАПОМНИЛ</button><div class="memory-progress" aria-hidden="true"></div></div><button id="gameOpenSettings" type="button" aria-label="Настройки"></button><button id="gameOpenChat" type="button" aria-label="Чат"></button>
 <div id="chatPanel" aria-label="Чат игроков"><div class="row"><b style="color:#f3d18a">💬 Чат KABU · офлайн</b><button id="closeChat">✕</button></div><div class="hint" style="font-size:10px">Пиши любые сообщения до 300 символов. Нажми ➤ или Enter для отправки. У каждого компьютера свой характер и манера общения.</div><div class="quick-phrases"><button data-phrase="Хороший ход!">Хороший ход!</button><button data-phrase="Попался!">Попался!</button><button data-phrase="Не повезло!">Не повезло!</button><button data-phrase="Кабу!">Кабу!</button><button data-phrase="Удачи!">Удачи!</button></div><div class="reaction-picker" id="chatEmojis"><button data-emoji="😂">😂</button><button data-emoji="😎">😎</button><button data-emoji="😡">😡</button><button data-emoji="😱">😱</button><button data-emoji="👍">👍</button><button data-emoji="❤️">❤️</button><button data-emoji="🤔">🤔</button><button data-emoji="🔥">🔥</button></div><div id="chatLog" aria-live="polite"><div class="chat-line"><b>KABU:</b> Добро пожаловать за игровой стол!</div></div><div id="chatComposer"><input id="chatInput" type="text" inputmode="text" autocomplete="off" maxlength="300" aria-label="Текст сообщения" placeholder="Напиши своё сообщение…"><button class="gold" id="sendChat">➤</button></div></div>
@@ -378,7 +378,7 @@ function render(){
  $('round').textContent='Раунд '+round;$('deckN').textContent=deck.length+' карт';
  let d=discard.length?discard[discard.length-1]:null;
  $('topDiscard').innerHTML=d?faceMarkup(d):'—';$('topDiscard').className='card '+(d&&red(d)?'red':'');
- const seatLayouts={2:[{x:50,y:25}],3:[{x:27,y:29},{x:73,y:29}],4:[{x:19,y:32},{x:81,y:32},{x:50,y:22}],5:[{x:16,y:35},{x:84,y:35},{x:31,y:23},{x:69,y:23}],6:[{x:14,y:38},{x:86,y:38},{x:25,y:25},{x:75,y:25},{x:50,y:20}]};const opp=seatLayouts[players.length]||seatLayouts[6];$('players').dataset.playerCount=players.length;$('players').innerHTML=players.map((p,i)=>{const seat=i===0?{x:50,y:76}:opp[i-1];const {x,y}=seat;const avatars=['♛','🦊','🦅','🐺','🦁','🐉'];const profile=i?botProfiles[(i-1)%botProfiles.length]:null;return `<div class="player ${i===turn?'active':''} ${kabuMotion?'deal-in':''}" style="left:${x}%;top:${y}%"><div class="player-avatar avatar-${i%6}" data-react-player="${i}">${avatars[i%6]}</div><b>${p.name}</b>${profile?`<span class="player-personality">${profile.tag}</span>`:''}<small><span class="chip-dot"></span>${p.score} очков</small>${i===0?'':`<div class="seat-cards">${p.cards.map((c,j)=>`<div class="seat-card ${infiltrationMode?'target':''}" data-player="${i}" data-card="${j}" data-position="${j+1}"><span class="position-token">${j+1}</span></div>`).join('')}</div>`}</div>`}).join('');
+ const seatLayouts={2:[{x:50,y:18}],3:[{x:27,y:21},{x:73,y:21}],4:[{x:19,y:22},{x:81,y:22},{x:50,y:15}],5:[{x:16,y:24},{x:84,y:24},{x:31,y:15},{x:69,y:15}],6:[{x:14,y:27},{x:86,y:27},{x:25,y:17},{x:75,y:17},{x:50,y:12}]};const opp=seatLayouts[players.length]||seatLayouts[6];$('players').dataset.playerCount=players.length;$('players').innerHTML=players.map((p,i)=>{const seat=i===0?{x:50,y:76}:opp[i-1];const {x,y}=seat;const avatars=['♛','🦊','🦅','🐺','🦁','🐉'];const profile=i?botProfiles[(i-1)%botProfiles.length]:null;return `<div class="player ${i===turn?'active':''} ${i===0?'human-seat':'bot-seat'} ${kabuMotion?'deal-in':''}" style="left:${x}%;top:${y}%"><div class="player-avatar avatar-${i%6}" data-react-player="${i}">${avatars[i%6]}</div><b>${p.name}</b>${profile?`<span class="player-personality">${profile.tag}</span>`:''}<small><span class="chip-dot"></span>${p.score} очков</small>${i===0?'':`<div class="seat-cards">${p.cards.map((c,j)=>`<div class="seat-card ${infiltrationMode?'target':''}" data-player="${i}" data-card="${j}" data-position="${j+1}"><span class="position-token">${j+1}</span></div>`).join('')}</div>`}</div>`}).join('');
  $('players').querySelectorAll('.player').forEach(el=>el.onclick=()=>{if(infiltrationMode){openInfiltrationCards(+el.querySelector('[data-react-player]')?.dataset.reactPlayer)}});
  $('players').querySelectorAll('[data-react-player]').forEach(el=>el.onclick=e=>{e.stopPropagation();const i=+el.dataset.reactPlayer;if(infiltrationMode)openInfiltrationCards(i);else openReactionPicker(i)});
  $('handTitle').textContent='Твои карты';
@@ -942,5 +942,74 @@ body.game-active #gameOpenSettings,
 body.game-active #gameOpenChat{
   top:1.5%!important;height:3.2%!important;
   min-height:0!important;margin:0!important;transform:none!important;
+}
+
+/* KABU table rebuild: felt captions, gold player medallions and full-size opponent backs.
+   Gameplay only; intro splash and rule/action logic remain untouched. */
+body.game-active #tableRoom #deckPanel .pile{top:43.5%!important}
+body.game-active #tableRoom #deckPanel .pile>.pile-caption{
+ display:block!important;position:absolute!important;top:calc(100% + 7px)!important;bottom:auto!important;
+ left:50%!important;transform:translateX(-50%)!important;width:max-content!important;max-width:34vw!important;
+ padding:3px 7px!important;border:1px solid #496653!important;border-radius:5px!important;
+ background:linear-gradient(180deg,#244b3b 0%,#0e1f17 100%)!important;color:#0e1f17!important;
+ font-size:clamp(7px,1.65vw,10px)!important;font-weight:950!important;line-height:1.15!important;
+ letter-spacing:.07em!important;text-align:center!important;white-space:nowrap!important;
+ text-shadow:0 1px 0 #78917c,0 -1px 0 #06120b!important;
+ box-shadow:inset 0 1px 0 #ffffff16,0 2px 4px #0008!important;z-index:5!important;pointer-events:none!important;
+}
+body.game-active #tableRoom #players .bot-seat{
+ width:30%!important;max-width:32%!important;min-width:0!important;padding:2px!important;gap:1px!important;z-index:5!important;
+}
+body.game-active #tableRoom #players .player-avatar{
+ display:grid!important;place-items:center!important;flex:none!important;
+ width:clamp(35px,4.4vw,47px)!important;height:clamp(35px,4.4vw,47px)!important;
+ min-width:0!important;aspect-ratio:1/1!important;margin:0 auto 3px!important;
+ border:2px solid #f2d18a!important;border-radius:50%!important;
+ background:radial-gradient(circle at 34% 25%,#fff0bd 0%,#d5a34e 34%,#805322 66%,#241609 100%)!important;
+ color:#fff4d4!important;font-size:clamp(18px,2.7vw,27px)!important;line-height:1!important;
+ text-shadow:0 2px 3px #241609,0 0 8px #fff0bd88!important;
+ box-shadow:0 0 0 3px #6d4a1e,0 0 0 4px #e8bd63aa,0 5px 12px #000b,inset 0 2px 4px #fff5c455!important;
+}
+body.game-active #tableRoom #players .bot-seat b,
+body.game-active #tableRoom #players .bot-seat small{
+ display:block!important;max-width:100%!important;margin:1px 0!important;padding:1px 5px!important;
+ border:1px solid #b78b45!important;border-radius:6px!important;
+ background:linear-gradient(180deg,#2d2114ef,#120d08ee)!important;color:#ffe8b4!important;
+ font-size:clamp(8px,1.2vw,11px)!important;line-height:1.15!important;white-space:nowrap!important;
+ text-shadow:0 1px 3px #000!important;
+}
+body.game-active #tableRoom #players .bot-seat .seat-cards{
+ display:grid!important;position:relative!important;
+ grid-template-columns:repeat(2,clamp(22px,3.2vw,30px))!important;
+ grid-template-rows:repeat(2,clamp(31px,4.5vw,42px))!important;
+ gap:3px!important;width:max-content!important;height:auto!important;margin:5px auto 0!important;padding:0!important;
+ transform:none!important;scale:none!important;justify-content:center!important;align-content:start!important;
+}
+body.game-active #tableRoom #players .bot-seat .seat-card{
+ display:block!important;position:relative!important;width:100%!important;height:100%!important;min-width:0!important;
+ aspect-ratio:5/7!important;overflow:visible!important;transform:none!important;scale:none!important;
+ border:2px solid #e8c878!important;border-radius:5px!important;
+ background:linear-gradient(145deg,#1d5684 0%,#123957 48%,#081d32 100%)!important;
+ box-shadow:inset 0 0 0 2px #ffffff16,inset 0 0 0 4px #d8b66b44,0 3px 7px #000b!important;
+}
+body.game-active #tableRoom #players .bot-seat .seat-card:before{
+ content:""!important;position:absolute!important;inset:3px!important;border:1px solid #f0d58d!important;border-radius:2px!important;
+ background:repeating-linear-gradient(45deg,transparent 0 4px,#e8c87824 4px 5px)!important;pointer-events:none!important;
+}
+body.game-active #tableRoom #players .bot-seat .seat-card:after{
+ content:"K"!important;position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;
+ color:#ffe7ad!important;font:italic 900 clamp(12px,1.65vw,17px)/1 Georgia,serif!important;
+ text-shadow:0 2px 3px #071321,0 0 7px #f4d58a99!important;pointer-events:none!important;
+}
+body.game-active #tableRoom #players .bot-seat .seat-card .position-token{
+ width:clamp(10px,1.25vw,13px)!important;height:clamp(10px,1.25vw,13px)!important;
+ font-size:clamp(6px,.8vw,8px)!important;z-index:7!important;
+}
+@media(max-width:420px){
+ body.game-active #tableRoom #players .bot-seat{width:32%!important;max-width:34%!important}
+ body.game-active #tableRoom #players .bot-seat .seat-cards{
+  grid-template-columns:repeat(2,22px)!important;grid-template-rows:repeat(2,31px)!important;gap:2px!important;
+ }
+ body.game-active #tableRoom #players .player-avatar{width:35px!important;height:35px!important}
 }
 </style></body></html>
