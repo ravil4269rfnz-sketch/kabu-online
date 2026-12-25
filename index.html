@@ -250,7 +250,7 @@ function red(c){return ['♥','♦'].includes(c.s)}
 function total(p){return p.cards.reduce((n,c)=>n+(c?val(c):0),0)+(p.penalties||[]).reduce((n,c)=>n+val(c),0)}
 function say(t){$('msg').textContent=t}
 function showKabuFx(ok){if(players&&players.length>1){const ix=turn===0?1+Math.floor(Math.random()*(players.length-1)):0;if(ix>0){const pr=botProfiles[(ix-1)%botProfiles.length];const line=ok?(pr.style==='bold'?'Эй! Так нечестно! 😤':'Красиво сыграно! 👏'):(pr.style==='joker'?'Ахаха! Мимо! 😂':'Не угадал! 😏');botSay(ix,line)}}const el=$('kabuFx');if(!el)return;el.className='';el.innerHTML=ok?'💪<small>УДАЧНОЕ ВКЛИНИВАНИЕ!</small>':'🔺❗<small>НЕУДАЧНАЯ ПОПЫТКА</small>';kabuSound(ok?'win':'fail');if(ok)burstGold();void el.offsetWidth;el.className=ok?'show':'show error';setTimeout(()=>{el.className=''},1350)}
-function burstGold(){if(!kabuMotion)return;const layer=$('particleLayer');if(!layer)return;const cx=innerWidth/2,cy=innerHeight*.43;for(let i=0;i<24;i++){const e=document.createElement('i');e.className='gold-particle';e.style.left=cx+'px';e.style.top=cy+'px';e.style.setProperty('--dx',(Math.cos(i*Math.PI/12)*(45+Math.random()*100))+'px');e.style.setProperty('--dy',(Math.sin(i*Math.PI/12)*(45+Math.random()*100))+'px');layer.appendChild(e);setTimeout(()=>e.remove(),1100)}}
+function burstGold(){if(!kabuMotion)return;const layer=$('particleLayer');if(!layer)return;const stage=$('tableRoom'),r=stage.getBoundingClientRect(),cx=r.width/2,cy=r.height*.43;for(let i=0;i<24;i++){const e=document.createElement('i');e.className='gold-particle';e.style.left=cx+'px';e.style.top=cy+'px';e.style.setProperty('--dx',(Math.cos(i*Math.PI/12)*(45+Math.random()*100))+'px');e.style.setProperty('--dy',(Math.sin(i*Math.PI/12)*(45+Math.random()*100))+'px');layer.appendChild(e);setTimeout(()=>e.remove(),1100)}}
 function addChat(who,msg,kind=''){const log=$('chatLog');if(!log)return;const line=document.createElement('div');line.className='chat-line '+kind;const b=document.createElement('b');b.textContent=who+': ';line.appendChild(b);line.appendChild(document.createTextNode(msg));log.appendChild(line);log.scrollTop=log.scrollHeight;while(log.children.length>60)log.firstChild.remove()}
 function reactPlayer(index,emoji){const p=players[index];if(!p)return;const el=$('players').querySelectorAll('.player')[index];if(!el)return;el.querySelector('.player-reaction')?.remove();const bubble=document.createElement('span');bubble.className='player-reaction';bubble.textContent=emoji;el.appendChild(bubble);setTimeout(()=>bubble.remove(),1800);if(index===0)addChat('Ты',emoji);else addChat(p.name,emoji)}
 function botReaction(){if(!players.length||players.length<2||Math.random()>.42)return;const idx=1+Math.floor(Math.random()*(players.length-1));const pool=['😏','😂','😮','🤔','👍','🔥'];reactPlayer(idx,pool[Math.floor(Math.random()*pool.length)])}
@@ -269,7 +269,7 @@ function closeModal(){$('modal').classList.remove('show');document.querySelector
 const KABU_ACH_KEY='kabu_achievements_v1';
 function kabuLoadAchievements(){try{return Object.assign({firstWin:false,threeWins:false,tenWins:false,firstKabu:false,firstInfiltration:false,fiveInfiltrations:false,infiltrations:0},JSON.parse(localStorage.getItem(KABU_ACH_KEY)||'{}'))}catch(e){return {firstWin:false,threeWins:false,tenWins:false,firstKabu:false,firstInfiltration:false,fiveInfiltrations:false,infiltrations:0}}}
 function kabuSaveAchievements(a){try{localStorage.setItem(KABU_ACH_KEY,JSON.stringify(a))}catch(e){}}
-function kabuAchievementToast(label){let el=document.querySelector('.kabu-ach-toast');if(!el){el=document.createElement('div');el.className='kabu-ach-toast';document.body.appendChild(el)}el.textContent='🏅 ДОСТИЖЕНИЕ · '+label;el.classList.add('show');clearTimeout(window.kabuAchTimer);window.kabuAchTimer=setTimeout(()=>el.classList.remove('show'),3000)}
+function kabuAchievementToast(label){let el=document.querySelector('.kabu-ach-toast');if(!el){el=document.createElement('div');el.className='kabu-ach-toast';(document.body.classList.contains('game-active')?$('tableRoom'):document.body).appendChild(el)}el.textContent='🏅 ДОСТИЖЕНИЕ · '+label;el.classList.add('show');clearTimeout(window.kabuAchTimer);window.kabuAchTimer=setTimeout(()=>el.classList.remove('show'),3000)}
 function kabuAward(key,label){const a=kabuLoadAchievements();if(a[key])return;a[key]=true;kabuSaveAchievements(a);kabuAchievementToast(label);kabuSound('win')}
 function kabuOpenAchievements(){const a=kabuLoadAchievements();const rows=[['firstWin','🏆 Первая победа'],['threeWins','🥉 Три победы'],['tenWins','👑 Десять побед'],['firstKabu','🃏 Первое объявление KABU'],['firstInfiltration','🎯 Первое успешное вклинивание'],['fiveInfiltrations','⚡ Пять успешных вклиниваний']];showModal('ЗАЛ ДОСТИЖЕНИЙ',rows.map(([k,n])=>(a[k]?'✅ ':'🔒 ')+n).join('\n')+'\n\nУспешных вклиниваний: '+(a.infiltrations||0)+'\nДостижения сохраняются на этом устройстве.',[{label:'Закрыть',gold:true,run:()=>{}}])}
 function kabuTrackInfiltration(){const a=kabuLoadAchievements();a.infiltrations=(a.infiltrations||0)+1;kabuSaveAchievements(a);kabuAward('firstInfiltration','Первое успешное вклинивание');if(a.infiltrations>=5)kabuAward('fiveInfiltrations','Пять успешных вклиниваний')}
@@ -277,11 +277,12 @@ function kabuGoldBurst(){const layer=$('particleLayer');if(!layer)return;for(let
 
 function kabuAnimateInitialDeal(){
  const previous=document.getElementById('kabuDealLayer');if(previous)previous.remove();
- const layer=document.createElement('div');layer.id='kabuDealLayer';document.body.appendChild(layer);
+ const layer=document.createElement('div');layer.id='kabuDealLayer';const stage=$('tableRoom');stage.appendChild(layer);
+ const stageRect=stage.getBoundingClientRect();
  const deckEl=document.querySelector('.table .pile .card.back');
  const deckRect=deckEl?.getBoundingClientRect();
- const sx=deckRect?deckRect.left+deckRect.width/2:innerWidth/2;
- const sy=deckRect?deckRect.top+deckRect.height/2:innerHeight/2;
+ const sx=deckRect?deckRect.left+deckRect.width/2-stageRect.left:stageRect.width*.265;
+ const sy=deckRect?deckRect.top+deckRect.height/2-stageRect.top:stageRect.height*.39;
  const caption=document.createElement('div');caption.className='kabu-deal-caption';caption.textContent='ДИЛЕР РАЗДАЁТ · '+players.length+' ИГРОКА';layer.appendChild(caption);
  const playerEls=[...document.querySelectorAll('#players .player')];
  const seats=players.map((p,i)=>{
@@ -295,7 +296,7 @@ function kabuAnimateInitialDeal(){
  for(let cardIndex=0;cardIndex<4;cardIndex++){
    for(let playerIndex=0;playerIndex<players.length;playerIndex++){
      const targets=seats[playerIndex]?.[cardIndex]||[];
-     const points=targets.map(el=>{const r=el.getBoundingClientRect();el.style.setProperty('visibility','hidden','important');el.style.setProperty('opacity','0','important');return {el,x:r.left+r.width/2,y:r.top+r.height/2}});
+     const points=targets.map(el=>{const r=el.getBoundingClientRect();el.style.setProperty('visibility','hidden','important');el.style.setProperty('opacity','0','important');return {el,x:r.left+r.width/2-stageRect.left,y:r.top+r.height/2-stageRect.top}});
      if(points.length)ordered.push({points,player:playerIndex,card:cardIndex});
    }
  }
@@ -628,4 +629,10 @@ body.game-active #backToStart{display:none!important;pointer-events:none!importa
 body.game-active .card.back{color:#f7df9e!important;background:linear-gradient(135deg,#050d18,#142d45 48%,#07101b)!important;border:2px solid #e6c477!important;box-shadow:inset 0 0 0 2px #ffffff12,inset 0 0 0 4px #d9b45d55,0 3px 8px #000b!important}
 body.game-active .card.back:before{content:"";position:absolute;inset:5px;border:1px solid #e8c878;border-radius:3px;background:repeating-linear-gradient(45deg,transparent 0 5px,#d9b45d18 5px 6px);pointer-events:none}
 body.game-active .card.back:after{content:"K";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Georgia,serif;font-weight:900;font-size:.72em;color:#f4d58d;text-shadow:0 1px 4px #000}
+
+body.game-active #kabuFx{position:absolute!important;left:50%!important;top:42%!important;z-index:70!important}
+body.game-active .kabu-ach-toast{position:absolute!important;top:12%!important;left:50%!important;width:min(340px,90%)!important;z-index:99!important}
+body.game-active #kabuDealLayer{position:absolute!important;inset:0!important;z-index:120!important;pointer-events:none!important;overflow:hidden!important}
+body.game-active .kabu-flying-card,body.game-active .kabu-dealer-hand{position:absolute!important}
+body.game-active .kabu-deal-caption{position:absolute!important;left:50%!important;top:12%!important}
 </style></body></html>
