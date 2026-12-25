@@ -172,9 +172,21 @@ body.game-active #socialDock{display:none!important;visibility:hidden!important;
 #handPanel .btns button:active{transform:scale(.97)!important;filter:brightness(1.12)!important}
 #handPanel #restart{display:none!important;pointer-events:none!important}
 
-
-
-
+/* KABU modal root: escape transformed/overflow-clipped table stacking contexts */
+#modal.modal{position:fixed!important;inset:0!important;z-index:9000!important;background:rgba(0,0,0,.72)!important;display:none;align-items:center!important;justify-content:center!important;padding:16px!important;pointer-events:none!important;isolation:isolate!important}
+#modal.modal.show{display:flex!important;pointer-events:auto!important}
+#modal .dialog{position:relative!important;z-index:9001!important;pointer-events:auto!important;width:min(92vw,380px)!important;max-width:min(92vw,380px)!important;max-height:88dvh!important;overflow:auto!important;margin:auto!important}
+#modal #modalChoices{position:relative!important;z-index:9002!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:9px!important;pointer-events:auto!important}
+#modal #modalChoices>.modal-reveal{flex:0 0 100%!important;grid-column:1/-1!important;position:relative!important;z-index:9001!important;display:flex!important;justify-content:center!important;pointer-events:none!important;margin:10px auto 12px!important}
+#modal #modalChoices>button{position:relative!important;z-index:9002!important;display:inline-flex!important;flex:0 0 auto!important;width:auto!important;min-width:112px!important;max-width:82%!important;min-height:42px!important;height:auto!important;padding:10px 20px!important;margin:2px auto!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important}
+#modal #modalChoices>button:disabled{opacity:1!important;pointer-events:auto!important}
+#modal .modal-reveal .card{position:relative!important;z-index:9001!important;flex:0 0 auto!important;width:82px!important;height:112px!important;max-width:none!important;pointer-events:none!important}
+#modal .dialog h3,#modal .dialog p{position:relative!important;z-index:9001!important}
+#modal .dialog button:active{transform:scale(.97)!important;filter:brightness(1.12)!important}
+#handPanel .btns{position:absolute!important;z-index:80!important;pointer-events:auto!important}
+#handPanel .btns button:not(#restart){position:relative!important;z-index:81!important;pointer-events:auto!important;touch-action:manipulation!important}
+#handPanel .btns button:active{transform:scale(.97)!important;filter:brightness(1.12)!important}
+#handPanel #restart{display:none!important;pointer-events:none!important}
 
 </style>
 </head>
@@ -405,8 +417,10 @@ const botProfiles=[
 function botSay(index,custom){const p=players[index];if(!p)return;const profile=botProfiles[(index-1)%botProfiles.length];const msg=custom||profile.lines[Math.floor(Math.random()*profile.lines.length)];addChat(p.name+' · '+profile.tag,msg,'bot-chat');}
 function sendChatMessage(value){const input=$('chatInput');const msg=String(value||'').trim().slice(0,300);if(!msg)return;addChat('Ты',msg,'user-chat');input.value='';input.focus();if(players.length>1){const idx=1+Math.floor(Math.random()*(players.length-1));setTimeout(()=>{const p=players[idx];const profile=botProfiles[(idx-1)%botProfiles.length];let answer=profile.lines[Math.floor(Math.random()*profile.lines.length)];if(/кабу/i.test(msg))answer=profile.style==='bold'?'Рано праздновать! 😏':'Посмотрим на твои карты…';else if(/[?？]$/.test(msg))answer=profile.style==='calm'?'Скоро узнаем.':'А ты как думаешь? 😉';botSay(idx,answer)},650+Math.random()*1000)}}
 function logAction(t){historyLog.unshift(t);historyLog=historyLog.slice(0,10);$('history').innerHTML=historyLog.map(x=>'<div>'+x+'</div>').join('')}
-function showModal(title,text,buttons){const mc=$('modalChoices');if(mc)mc.className='btns';document.querySelectorAll('.modal-reveal,.peek-cards,.card-grid').forEach(x=>x.remove());$('modalTitle').textContent=title;$('modalText').textContent=text;let box=$('modalChoices');box.innerHTML='';buttons.forEach(b=>{let el=document.createElement('button');el.textContent=b.label;el.className=b.gold?'gold':'';el.onclick=()=>{closeModal();b.run()};box.appendChild(el)});$('modal').classList.add('show')}
-function closeModal(){$('modal').classList.remove('show');document.querySelectorAll('.modal-reveal,.peek-cards').forEach(x=>x.remove())}
+function kabuEnsureModalRoot(){const modal=$('modal');if(modal&&modal.parentElement!==document.body)document.body.appendChild(modal);return modal}
+function kabuShowModalRoot(){const modal=kabuEnsureModalRoot();if(modal){modal.classList.add('show');modal.style.display='flex';modal.style.pointerEvents='auto'}return modal}
+function showModal(title,text,buttons){const modal=kabuEnsureModalRoot();if(!modal)return;const mc=$('modalChoices');if(mc)mc.className='btns';document.querySelectorAll('.modal-reveal,.peek-cards,.card-grid').forEach(x=>x.remove());$('modalTitle').textContent=title;$('modalText').textContent=text;let box=$('modalChoices');if(!box)return;box.innerHTML='';buttons.forEach(b=>{let el=document.createElement('button');el.type='button';el.textContent=b.label;el.className=b.gold?'gold':'';el.disabled=false;el.style.pointerEvents='auto';el.onclick=()=>{closeModal();b.run()};box.appendChild(el)});kabuShowModalRoot()}
+function closeModal(){const modal=kabuEnsureModalRoot();if(modal){modal.classList.remove('show');modal.style.display='none';modal.style.pointerEvents='none'}document.querySelectorAll('.modal-reveal,.peek-cards').forEach(x=>x.remove())}
 const KABU_ACH_KEY='kabu_achievements_v1';
 function kabuLoadAchievements(){const defaults={firstWin:false,threeWins:false,tenWins:false,firstKabu:false,firstInfiltration:false,fiveInfiltrations:false,infiltrations:0};const raw=loadJsonSafe(KABU_ACH_KEY,{});return {firstWin:raw.firstWin===true,threeWins:raw.threeWins===true,tenWins:raw.tenWins===true,firstKabu:raw.firstKabu===true,firstInfiltration:raw.firstInfiltration===true,fiveInfiltrations:raw.fiveInfiltrations===true,infiltrations:kabuSafeCounter(raw.infiltrations)}}
 function kabuSaveAchievements(a){try{localStorage.setItem(KABU_ACH_KEY,JSON.stringify(a))}catch(e){}}
@@ -615,7 +629,7 @@ function cardButtons(title,text,items,onPick,back){
  $('modalTitle').textContent=title;$('modalText').textContent=text;const box=$('modalChoices');box.innerHTML='';
  items.forEach(item=>{const b=document.createElement('button');b.textContent=item.label;b.className=(item.gold?'gold ':'')+(item.card?'card-choice':'');b.onclick=()=>{closeModal();onPick(item.value)};box.appendChild(b)});
  if(back){const b=document.createElement('button');b.textContent='Назад';b.onclick=()=>{closeModal();back()};box.appendChild(b)}
- $('modal').classList.add('show');
+ kabuShowModalRoot();
 }
 function allSlots(p){return [...p.cards,...(p.penalties||[])]}
 function slotGet(p,i){return i<4?p.cards[i]:(p.penalties||[])[i-4]}
@@ -625,7 +639,7 @@ function pickOwnCard(title,callback){
  $('modalTitle').textContent=title;$('modalText').textContent='Выбери свою карту на схеме 2×2. Карта остаётся закрытой.';
  const box=$('modalChoices');box.innerHTML='';const grid=document.createElement('div');grid.className='card-grid own';
  allSlots(players[0]).forEach((c,i)=>{if(!c){const e=document.createElement('div');e.className='empty-slot';grid.appendChild(e);return;}const b=document.createElement('button');b.innerHTML='◆<small>'+slotName(i)+'</small>';b.onclick=()=>{closeModal();callback(i)};grid.appendChild(b)});
- box.appendChild(grid);$('modal').classList.add('show');
+ box.appendChild(grid);kabuShowModalRoot();
 }
 function pickOpponent(title,callback,revealCard=true){
  const opponents=players.map((p,i)=>({p,i})).filter(x=>x.i!==0);
@@ -636,7 +650,7 @@ function pickOpponent(title,callback,revealCard=true){
    if(!revealCard){closeModal();callback(pi,ix);return;}
    const chosen=slotGet(players[pi],ix);$('modalTitle').textContent='Просмотрена карта №'+(ix+1);$('modalText').textContent='Игрок: '+players[pi].name+'\nКарта №'+(ix+1)+' · '+label(chosen)+'\nНоминал: '+val(chosen)+' очк.';box.innerHTML='';const reveal=document.createElement('div');reveal.className='modal-reveal';const face=document.createElement('div');face.className='card'+(red(chosen)?' red':'');face.textContent=label(chosen);reveal.appendChild(face);box.appendChild(reveal);const next=document.createElement('button');next.className='gold';next.textContent='Продолжить';next.onclick=()=>{closeModal();callback(pi,ix)};box.appendChild(next);
   };grid.appendChild(b)});
-  box.appendChild(grid);const back=document.createElement('button');back.textContent='Назад к игрокам';back.onclick=()=>{closeModal();pickOpponent(title,callback,revealCard)};box.appendChild(back);$('modal').classList.add('show');
+  box.appendChild(grid);const back=document.createElement('button');back.textContent='Назад к игрокам';back.onclick=()=>{closeModal();pickOpponent(title,callback,revealCard)};box.appendChild(back);kabuShowModalRoot();
  });
 }
 function resolveAction(c,who,done){
@@ -659,7 +673,7 @@ function resolveAction(c,who,done){
      const ok=document.createElement('button');ok.className='gold';ok.textContent='Понятно';ok.onclick=()=>{closeModal();logAction('Ты посмотрел свою карту на месте '+(i+1)+' после сброса '+label(c)+'.');say('Карта снова закрыта.');render();done()};box.appendChild(ok);
     };grid.appendChild(b);
    });
-   box.appendChild(grid);$('modal').classList.add('show');
+   box.appendChild(grid);kabuShowModalRoot();
   }else{say(players[who].name+' посмотрел одну из своих карт.');done()}
   return;
  }
@@ -709,7 +723,7 @@ function openInfiltrationCards(pi){
   b.onclick=()=>{closeModal();attemptInfiltration(pi,i,pendingInfiltration.card)};box.appendChild(b);
  });
  const cancel=document.createElement('button');cancel.textContent='Назад к игрокам';cancel.style.gridColumn='1 / -1';cancel.onclick=()=>{closeModal();say('Выбери игрока на столе.');};box.appendChild(cancel);
- $('modal').classList.add('show');
+ kabuShowModalRoot();
 }
 
 function attemptInfiltration(pi,index,card){
