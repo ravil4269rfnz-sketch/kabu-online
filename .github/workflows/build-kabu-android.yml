@@ -1,0 +1,76 @@
+name: Build KABU Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "package.json"
+      - "capacitor.config.json"
+      - ".github/workflows/build-kabu-android.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Prepare web app
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          npm install
+
+      - name: Generate Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Set portrait orientation
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const p = 'android/app/src/main/AndroidManifest.xml';
+          let s = fs.readFileSync(p, 'utf8');
+          const activity = /(<activity\\b[^>]*android:name="[^"]*MainActivity"[^>]*)(>)/;
+          if (!activity.test(s)) throw new Error('MainActivity entry not found in AndroidManifest.xml');
+          s = s.replace(activity, (m, start, end) =>
+            start.includes('android:screenOrientation=')
+              ? start.replace(/android:screenOrientation="[^"]*"/, 'android:screenOrientation="portrait"') + end
+              : start + ' android:screenOrientation="portrait"' + end
+          );
+          fs.writeFileSync(p, s);
+          NODE
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KABU-Android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
