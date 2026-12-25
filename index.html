@@ -378,7 +378,7 @@ function render(){
  $('round').textContent='Раунд '+round;$('deckN').textContent=deck.length+' карт';
  let d=discard.length?discard[discard.length-1]:null;
  $('topDiscard').innerHTML=d?faceMarkup(d):'—';$('topDiscard').className='card '+(d&&red(d)?'red':'');
- const seatLayouts={2:[{x:50,y:25}],3:[{x:27,y:30},{x:73,y:30}],4:[{x:19,y:38},{x:81,y:38},{x:50,y:23}],5:[{x:16,y:43},{x:84,y:43},{x:31,y:25},{x:69,y:25}],6:[{x:14,y:48},{x:86,y:48},{x:25,y:28},{x:75,y:28},{x:50,y:22}]};const opp=seatLayouts[players.length]||seatLayouts[6];$('players').dataset.playerCount=players.length;$('players').innerHTML=players.map((p,i)=>{const seat=i===0?{x:50,y:76}:opp[i-1];const {x,y}=seat;const avatars=['♛','🦊','🦅','🐺','🦁','🐉'];const profile=i?botProfiles[(i-1)%botProfiles.length]:null;return `<div class="player ${i===turn?'active':''} ${kabuMotion?'deal-in':''}" style="left:${x}%;top:${y}%"><div class="player-avatar avatar-${i%6}" data-react-player="${i}">${avatars[i%6]}</div><b>${p.name}</b>${profile?`<span class="player-personality">${profile.tag}</span>`:''}<small><span class="chip-dot"></span>${p.score} очков</small>${i===0?'':`<div class="seat-cards">${p.cards.map((c,j)=>`<div class="seat-card ${infiltrationMode?'target':''}" data-player="${i}" data-card="${j}" data-position="${j+1}"><span class="position-token">${j+1}</span></div>`).join('')}</div>`}</div>`}).join('');
+ const seatLayouts={2:[{x:50,y:25}],3:[{x:27,y:29},{x:73,y:29}],4:[{x:19,y:32},{x:81,y:32},{x:50,y:22}],5:[{x:16,y:35},{x:84,y:35},{x:31,y:23},{x:69,y:23}],6:[{x:14,y:38},{x:86,y:38},{x:25,y:25},{x:75,y:25},{x:50,y:20}]};const opp=seatLayouts[players.length]||seatLayouts[6];$('players').dataset.playerCount=players.length;$('players').innerHTML=players.map((p,i)=>{const seat=i===0?{x:50,y:76}:opp[i-1];const {x,y}=seat;const avatars=['♛','🦊','🦅','🐺','🦁','🐉'];const profile=i?botProfiles[(i-1)%botProfiles.length]:null;return `<div class="player ${i===turn?'active':''} ${kabuMotion?'deal-in':''}" style="left:${x}%;top:${y}%"><div class="player-avatar avatar-${i%6}" data-react-player="${i}">${avatars[i%6]}</div><b>${p.name}</b>${profile?`<span class="player-personality">${profile.tag}</span>`:''}<small><span class="chip-dot"></span>${p.score} очков</small>${i===0?'':`<div class="seat-cards">${p.cards.map((c,j)=>`<div class="seat-card ${infiltrationMode?'target':''}" data-player="${i}" data-card="${j}" data-position="${j+1}"><span class="position-token">${j+1}</span></div>`).join('')}</div>`}</div>`}).join('');
  $('players').querySelectorAll('.player').forEach(el=>el.onclick=()=>{if(infiltrationMode){openInfiltrationCards(+el.querySelector('[data-react-player]')?.dataset.reactPlayer)}});
  $('players').querySelectorAll('[data-react-player]').forEach(el=>el.onclick=e=>{e.stopPropagation();const i=+el.dataset.reactPlayer;if(infiltrationMode)openInfiltrationCards(i);else openReactionPicker(i)});
  $('handTitle').textContent='Твои карты';
@@ -895,6 +895,36 @@ body.game-active #players .seat-cards{
   margin:1px auto 0!important;
 }
 body.game-active #players .seat-card{width:100%!important;height:100%!important}
+/* KABU corrective override: stronger than the original #tableRoom-scoped HUD rules. */
+body.game-active #tableRoom #players .seat-cards{
+  grid-template-columns:repeat(2,clamp(12px,1.35vw,16px))!important;
+  grid-template-rows:repeat(2,clamp(17px,1.8vw,20px))!important;
+  column-gap:2px!important;row-gap:1px!important;
+  margin:-2px auto 0!important;
+}
+body.game-active #tableRoom #players[data-player-count="2"] .seat-cards,
+body.game-active #tableRoom #players[data-player-count="3"] .seat-cards{
+  grid-template-columns:repeat(2,clamp(14px,1.5vw,17px))!important;
+  grid-template-rows:repeat(2,clamp(18px,1.9vw,21px))!important;
+}
+body.game-active #tableRoom #deckPanel .pile{top:47.2%!important}
+body.game-active #tableRoom #deckPanel .pile:first-child{left:34%!important}
+body.game-active #tableRoom #deckPanel .pile:last-child{left:66%!important}
+body.game-active #tableRoom #deckPanel #deckN{
+  position:absolute!important;display:block!important;
+  top:35%!important;right:-78%!important;left:auto!important;bottom:auto!important;
+  transform:none!important;width:max-content!important;
+  padding:2px 5px!important;border:1px solid #d8b46d!important;
+  border-radius:8px!important;background:#17100de8!important;
+  color:#ffe8b0!important;font-size:clamp(7px,1.5vw,9px)!important;
+  line-height:1.15!important;white-space:nowrap!important;z-index:8!important;
+}
+body.game-active #tableRoom #gameOpenSettings,
+body.game-active #tableRoom #gameOpenChat{
+  top:1.5%!important;height:3.2%!important;
+  min-height:0!important;margin:0!important;transform:none!important;
+}
+
 /* Five opponents: use a tighter card grid so the upper side seats keep clear of pile captions. */
 body.game-active #players[data-player-count="6"] .seat-cards{
   grid-template-columns:repeat(2,clamp(12px,1.35vw,16px))!important;
