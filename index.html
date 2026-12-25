@@ -1428,6 +1428,60 @@ body.game-active #deckPanel,
 body.game-active #players.table-seats{background-color:transparent!important;background-image:none!important}
 body.game-active #players.table-seats{border:0!important;outline:0!important;box-shadow:none!important}
 body.game-active #players.table-seats:before{display:none!important}
+</style><style id="kabu-portrait-table-layout">
+@media (max-width:900px){
+ body.game-active{background:#090604!important;overflow:hidden!important}
+ body.game-active main{position:relative!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;background:#090604!important;overflow:hidden!important}
+ body.game-active main:before,body.game-active main:after{display:none!important;content:none!important}
+ body.game-active #tableRoom{
+  display:block!important;position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;width:min(100vw,57.99dvh)!important;height:auto!important;aspect-ratio:928/1600!important;
+  overflow:hidden!important;background:#090604 url("./1798175588518.jpg?v=4") center/100% 100% no-repeat!important
+ }
+ body.game-active #scorePanel{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ body.game-active #scorePanel>.row{position:absolute!important;top:1.5%!important;left:50%!important;transform:translateX(-50%)!important;z-index:50!important;margin:0!important;padding:3px 7px!important;max-width:75%!important;background:#24160ddd!important;border:1px solid #d3ad70!important;border-radius:6px!important}
+ body.game-active #openScore{font-size:8px!important}
+ body.game-active #round{font-size:7px!important}
+ body.game-active #players.table-seats{position:absolute!important;left:0!important;top:18%!important;width:100%!important;height:67%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+ body.game-active #players.table-seats:before{display:none!important;content:none!important}
+ body.game-active #players .player{position:absolute!important;width:23%!important;min-width:0!important;padding:3px 2px!important;border:1px solid #d8b66f!important;border-radius:7px!important;background:#28190fd9!important;box-shadow:0 2px 5px #0009!important;text-align:center!important}
+ body.game-active #players .player:nth-child(1){left:50%!important;top:83%!important;transform:translateX(-50%)!important}
+ body.game-active #players .player:nth-child(2){left:4%!important;top:45%!important}
+ body.game-active #players .player:nth-child(3){right:4%!important;left:auto!important;top:45%!important}
+ body.game-active #players .player:nth-child(4){left:50%!important;top:2%!important;transform:translateX(-50%)!important}
+ body.game-active #players .player:nth-child(5){left:18%!important;top:3%!important}
+ body.game-active #players .player:nth-child(6){right:18%!important;left:auto!important;top:3%!important}
+ body.game-active #players .player-avatar{width:27px!important;height:27px!important;margin:0 auto 2px!important;font-size:16px!important}
+ body.game-active #players .player b{font-size:8px!important}
+ body.game-active #players .player small{font-size:7px!important}
+ body.game-active #players .seat-cards{display:grid!important;grid-template-columns:repeat(2,10px)!important;grid-template-rows:repeat(2,14px)!important;gap:1px!important;margin:2px auto!important}
+ body.game-active #players .seat-card{width:10px!important;height:14px!important}
+ body.game-active #deckPanel{position:absolute!important;z-index:20!important;left:50%!important;top:44%!important;transform:translate(-50%,-50%)!important;width:48%!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ body.game-active #deckPanel .table{display:flex!important;justify-content:space-between!important;gap:0!important;padding:0!important}
+ body.game-active #deckPanel .pile{display:grid!important;justify-items:center!important;gap:0!important;width:42%!important}
+ body.game-active #deckPanel .pile .muted{display:none!important}
+ body.game-active #deckPanel .pile .card{width:clamp(34px,10vw,48px)!important;height:clamp(48px,14vw,67px)!important;border:2px ridge #d9b56e!important;border-radius:5px!important}
+ body.game-active #deckPanel #msg{position:absolute!important;top:100%!important;left:-30%!important;width:160%!important;margin:2px 0 0!important;padding:2px!important;background:#1a100bc9!important;color:#fff0ca!important;text-align:center!important;font-size:7px!important}
+ body.game-active #handPanel{position:absolute!important;inset:0!important;z-index:25!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+ body.game-active #handPanel>*{pointer-events:auto!important}
+ body.game-active #handPanel>.row{position:absolute!important;top:63%!important;left:50%!important;transform:translateX(-50%)!important;width:85%!important;justify-content:space-between!important;margin:0!important}
+ body.game-active #handTitle{font-size:8px!important;color:#ffe2a6!important}
+ body.game-active #handScore{font-size:7px!important;color:#ffe2a6!important}
+ body.game-active #handPanel .hint{display:none!important}
+ body.game-active #hand{position:absolute!important;top:67%!important;left:50%!important;transform:translateX(-50%)!important;display:grid!important;grid-template-columns:repeat(4,clamp(27px,8vw,39px))!important;grid-template-rows:clamp(39px,11vw,54px)!important;gap:4px!important;min-height:0!important;padding:0!important}
+ body.game-active #hand .slot,body.game-active #hand .slot .card{width:clamp(27px,8vw,39px)!important;height:clamp(39px,11vw,54px)!important}
+ body.game-active #drawArea{position:absolute!important;top:57%!important;left:50%!important;transform:translateX(-50%)!important;margin:0!important;padding:2px!important;background:#1b100cbb!important;gap:3px!important}
+ body.game-active #drawArea .draw-note{font-size:6px!important;color:#f1d495!important}
+ body.game-active #drawArea .card{width:27px!important;height:37px!important}
+ body.game-active #drawArea button{font-size:7px!important;padding:2px!important}
+ body.game-active #handPanel .btns{position:absolute!important;left:4%!important;right:4%!important;bottom:1.2%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;margin:0!important}
+ body.game-active #handPanel .btns button{min-width:0!important;min-height:26px!important;padding:3px 1px!important;border:1px solid #d4ad70!important;border-radius:5px!important;background:#104a37ed!important;color:#ffe6ac!important;font:900 7px Georgia,serif!important}
+ body.game-active #handPanel #kabu{background:#bd8738f2!important;color:#28180a!important;font-size:9px!important}
+ body.game-active #handPanel #infiltrate{background:#653823ed!important}
+ body.game-active #handPanel #restart,body.game-active #handPanel #peek{display:none!important}
+ body.game-active #history{display:none!important}
+ body.game-active #gameBackMenu{z-index:60!important;top:1%!important;left:2%!important;font-size:8px!important}
+}
 </style></head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
