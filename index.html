@@ -457,6 +457,8 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #tableRoom #players[data-player-count="3"] .player.bot-seat .seat-profile{
   transform:translateY(3mm)!important;
 }
+/* Slightly enlarge the player's own 2x2 hand without affecting penalty-card layout. */
+#hand:not(.has-penalties){width:20.5%!important;}
 /* FINAL FIX — 3-player opponent cards match the player's hand scale. */
 #tableRoom #players[data-player-count="3"] .player.bot-seat .seat-cards{
   width:77.1%!important;
