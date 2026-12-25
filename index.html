@@ -188,6 +188,10 @@ body.game-active #socialDock{display:none!important;visibility:hidden!important;
 #handPanel .btns button:active{transform:scale(.97)!important;filter:brightness(1.12)!important}
 #handPanel #restart{display:none!important;pointer-events:none!important}
 
+
+/* Status line stays below the HUD and cannot cover controls. */
+#tableRoom #msg{position:absolute!important;top:7.4%!important;left:4%!important;right:4%!important;z-index:48!important;display:block!important;max-height:3.2%!important;overflow:hidden!important;padding:3px 7px!important;border-radius:7px!important;background:rgba(7,42,32,.78)!important;color:#f2e5c8!important;font-size:clamp(8px,2vw,10px)!important;line-height:1.2!important;text-align:center!important;pointer-events:none!important;white-space:nowrap!important;text-overflow:ellipsis!important}
+#deckPanel .pile:first-child .pile-caption{position:relative!important;z-index:2!important;display:inline-block!important;padding:2px 7px!important;border:0!important;border-radius:5px!important;background:rgba(12,91,73,.96)!important;box-shadow:0 0 0 2px rgba(12,91,73,.96)!important;color:#f1dfb7!important}
 </style>
 </head>
 <body>
