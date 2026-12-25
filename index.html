@@ -470,9 +470,8 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 }
 #tableRoom #players[data-player-count="3"] .player.seat-bot-1 .seat-cards,#tableRoom #players[data-player-count="3"] .player.seat-bot-2 .seat-cards{left:50%!important}
 
-/* 4-player tuning: raise deck, discard and human seat/hand by a further 2 cm.
-   Net position is 1 cm below the original baseline. Opponents remain untouched. */
-#tableRoom[data-player-count="4"] #deckPanel .pile{top:calc(39.5% + 10mm)!important}
+/* 4-player tuning: keep the human seat/hand in place; raise deck and discard another 1.5 cm. */
+#tableRoom[data-player-count="4"] #deckPanel .pile{top:calc(39.5% - 5mm)!important}
 #tableRoom[data-player-count="4"] #players .human-seat{top:calc(70.8% + 10mm)!important}
 #tableRoom[data-player-count="4"] #hand{top:calc(52.5% + 10mm)!important}
 
