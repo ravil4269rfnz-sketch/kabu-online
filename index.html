@@ -577,18 +577,22 @@ function openReactionPicker(target=0){showModal('Выбери эмоцию','Р�
 $('openChat').onclick=()=>{$('settingsPanel').classList.remove('show');$('chatPanel').classList.toggle('show');if($('chatPanel').classList.contains('show'))setTimeout(()=>$('chatInput').focus(),80)};$('closeChat').onclick=()=>$('chatPanel').classList.remove('show');$('openSettings').onclick=()=>{$('chatPanel').classList.remove('show');$('settingsPanel').classList.toggle('show')};$('closeSettings').onclick=()=>$('settingsPanel').classList.remove('show');$('gameOpenChat').onclick=()=>{$('settingsPanel').classList.remove('show');$('chatPanel').classList.toggle('show');if($('chatPanel').classList.contains('show'))setTimeout(()=>$('chatInput').focus(),80)};$('gameOpenSettings').onclick=()=>{$('chatPanel').classList.remove('show');$('settingsPanel').classList.toggle('show')};$('sendChat').onclick=()=>sendChatMessage($('chatInput').value);$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMessage($('chatInput').value)}});document.querySelectorAll('[data-phrase]').forEach(b=>b.onclick=()=>sendChatMessage(b.dataset.phrase));document.querySelectorAll('[data-emoji]').forEach(b=>b.onclick=()=>reactPlayer(0,b.dataset.emoji));$('sfxVolume').oninput=e=>{kabuSfxVolume=+e.target.value/100};$('musicVolume').oninput=e=>{kabuMusicVolume=+e.target.value/100;ambientNodes.forEach(n=>{try{n.gain.setTargetAtTime(.34*kabuMusicVolume,n.context.currentTime,.1)}catch(x){}})};$('motionToggle').onchange=e=>{kabuMotion=e.target.checked;document.body.classList.toggle('no-motion',!kabuMotion)};
 $('openScore').onclick=openScoreboard;$('openStatsMenu').onclick=openCareerStats;$('openAchievements').onclick=kabuOpenAchievements;$('new').onclick=start;$('restart').onclick=()=>{if(confirm('Начать новую партию?'))start()};$('modeComputer').onclick=()=>{document.querySelectorAll('.mode-option').forEach(x=>x.classList.remove('selected'));$('modeComputer').classList.add('selected')};$('peek').onclick=peekOwn;$('draw').onclick=drawFromDeck;$('take').onclick=takeDiscard;$('discardDrawnBtn').onclick=discardDrawn;$('kabu').onclick=announceKabu;$('infiltrate').onclick=startInfiltrationPick;$('skipInfiltrate').onclick=skipInfiltration;
 </script><style id="kabu-game-stage">
+/* Единая сцена 928×1600. Все координаты ниже — проценты от .game-stage. */
 body.game-active{height:100vh;min-height:100vh;overflow:hidden;background:#140d08!important}
 @supports(height:100dvh){body.game-active{height:100dvh;min-height:100dvh}}
 body.game-active header,body.game-active main>section:not(#tableRoom),body.game-active .guide-panel{display:none!important}
-body.game-active main{display:block!important;position:relative!important;width:100vw!important;height:100vh!important;max-height:100vh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#140d08!important}
+body.game-active main{display:block!important;position:relative!important;width:100%!important;height:100vh!important;max-height:100vh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#140d08!important}
 @supports(height:100dvh){body.game-active main{height:100dvh!important;max-height:100dvh!important}}
-.game-viewport{position:relative;width:100vw;height:100vh;display:none;align-items:center;justify-content:center;overflow:hidden;background:#140d08}body.game-active .game-viewport{display:flex!important}
+.game-viewport{position:relative;width:100%;height:100vh;display:none;align-items:center;justify-content:center;overflow:hidden;background:#140d08}
 @supports(height:100dvh){.game-viewport{height:100dvh}}
-.game-stage,#tableRoom{display:block!important;position:relative!important;inset:auto!important;transform:none!important;width:min(100vw,57.999vh)!important;height:auto!important;aspect-ratio:928/1600!important;max-width:100vw!important;max-height:100vh!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#140d08!important;box-shadow:none!important;isolation:isolate}
-@supports(height:100dvh){.game-stage,#tableRoom{width:min(100vw,57.999dvh)!important;max-height:100dvh!important}}
+body.game-active .game-viewport{display:flex!important}
+.game-stage,#tableRoom{display:block!important;position:relative!important;inset:auto!important;transform:none!important;width:min(100%,calc(100vh * 928 / 1600))!important;height:auto!important;aspect-ratio:928/1600!important;max-width:100%!important;max-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#140d08!important;box-shadow:none!important;isolation:isolate}
+@supports(height:100dvh){.game-stage,#tableRoom{width:min(100%,calc(100dvh * 928 / 1600))!important}}
 #gameplayBackground{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;display:block!important;z-index:0!important;pointer-events:none!important}
 #tableRoom>.panel{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
-#scorePanel{z-index:2!important;pointer-events:none!important}#scorePanel>.row,#history,#handPanel>.row,#handPanel>.hint{display:none!important}
+#scorePanel{z-index:2!important;pointer-events:none!important}
+#scorePanel>.row,#history,#handPanel>.row,#handPanel>.hint{display:none!important}
+#openScore{display:none!important;pointer-events:none!important}
 #players{position:absolute!important;inset:0!important;z-index:3!important;display:block!important;width:100%!important;height:100%!important;pointer-events:none!important;background:transparent!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important}
 #players:before,#players:after{display:none!important;content:none!important}
 #players .player{position:absolute!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:17%!important;min-width:0!important;max-width:23%!important;margin:0!important;padding:2px!important;transform:translate(-50%,-50%)!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important;pointer-events:auto!important}
@@ -598,51 +602,57 @@ body.game-active main{display:block!important;position:relative!important;width:
 #players .player-personality{display:none!important}
 #players .seat-cards{display:grid!important;grid-template-columns:repeat(2,9px)!important;grid-template-rows:repeat(2,13px)!important;gap:2px!important;margin:2px auto 0!important}
 #players .seat-card{display:block!important;width:9px!important;height:13px!important;border:1px solid #e2bd79!important;border-radius:2px!important;background:linear-gradient(135deg,#081a30,#173f61 50%,#091a30)!important;box-shadow:inset 0 0 0 1px #d9b45d55!important;font-size:0!important}
-#deckPanel{z-index:5!important;pointer-events:none!important}#deckPanel .table{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important}
-#deckPanel .pile{position:absolute!important;top:39%!important;display:grid!important;justify-items:center!important;gap:0!important;min-width:0!important;transform:translate(-50%,-50%)!important}
-#deckPanel .pile:first-child{left:26.5%!important}#deckPanel .pile:last-child{left:59.5%!important}
+#deckPanel{z-index:5!important;pointer-events:none!important}
+#deckPanel .table{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important}
+#deckPanel .pile{position:absolute!important;top:39%!important;display:grid!important;justify-items:center!important;gap:0!important;width:14%!important;min-width:0!important;transform:translate(-50%,-50%)!important}
+#deckPanel .pile:first-child{left:26.5%!important}
+#deckPanel .pile:last-child{left:59.5%!important}
 #deckPanel .pile .muted,#deckPanel #msg{display:none!important}
-#deckPanel .pile .card{display:grid!important;place-items:center!important;width:14%!important;max-width:none!important;height:auto!important;aspect-ratio:5/7!important;border:1px solid #dfbd7b!important;border-radius:5px!important;font-size:clamp(10px,2.4vw,17px)!important;box-shadow:0 2px 7px #0009!important}
+#deckPanel .pile .card{display:grid!important;place-items:center!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:5/7!important;border:1px solid #dfbd7b!important;border-radius:5px!important;font-size:clamp(10px,2.4vw,17px)!important;box-shadow:0 2px 7px #0009!important}
 #handPanel{z-index:8!important;pointer-events:none!important}
 #hand{position:absolute!important;left:50%!important;top:58%!important;transform:translate(-50%,-50%)!important;display:grid!important;width:28%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,clamp(43px,7.5%,65px))!important;gap:3px!important;margin:0!important;padding:0!important;min-height:0!important;justify-content:center!important;pointer-events:auto!important}
-#hand .slot{display:block!important;width:100%!important;height:100%!important}#hand .slot .card{position:relative!important;display:grid!important;place-items:center!important;width:100%!important;height:100%!important;max-width:none!important;border:1px solid #e1bd78!important;border-radius:5px!important;font-size:clamp(12px,2.8vw,20px)!important;box-shadow:0 2px 6px #000b!important}
+#hand .slot{display:block!important;width:100%!important;height:100%!important}
+#hand .slot .card{position:relative!important;display:grid!important;place-items:center!important;width:100%!important;height:100%!important;max-width:none!important;border:1px solid #e1bd78!important;border-radius:5px!important;font-size:clamp(12px,2.8vw,20px)!important;box-shadow:0 2px 6px #000b!important}
 #handPanel .btns{position:absolute!important;inset:0!important;display:block!important;margin:0!important;padding:0!important;pointer-events:none!important}
-#handPanel .btns button{position:absolute!important;display:block!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important;line-height:0!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;z-index:15!important}
-#handPanel #restart,#handPanel #peek,#handPanel #discardDrawnBtn{display:none!important;pointer-events:none!important}
+#handPanel .btns button{display:none!important;pointer-events:none!important;opacity:1!important}
+#handPanel #draw,#handPanel #take,#handPanel #skipInfiltrate,#handPanel #kabu,#handPanel #infiltrate{position:absolute!important;display:block!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important;line-height:0!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;z-index:15!important}
 #handPanel #draw{left:3.5%!important;top:85.5%!important;width:45%!important;height:5.5%!important}
 #handPanel #take{left:51.5%!important;top:85.5%!important;width:45%!important;height:5.5%!important}
 #handPanel #skipInfiltrate{left:3.5%!important;top:92.5%!important;width:28%!important;height:5.5%!important}
 #handPanel #kabu{left:34%!important;top:92.5%!important;width:32%!important;height:5.5%!important}
 #handPanel #infiltrate{left:68.5%!important;top:92.5%!important;width:28%!important;height:5.5%!important}
-#handPanel .btns button:disabled{background:rgba(0,0,0,.38)!important;opacity:1!important;pointer-events:none!important}
+#handPanel #draw:disabled,#handPanel #take:disabled,#handPanel #skipInfiltrate:disabled,#handPanel #kabu:disabled,#handPanel #infiltrate:disabled{background:rgba(0,0,0,.38)!important;opacity:1!important;pointer-events:none!important}
 #handPanel #drawArea{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:20!important;pointer-events:auto!important}
-#handPanel #drawArea:not(.show){display:none!important}#handPanel #drawArea.show{display:flex!important}
-#socialDock{display:flex!important;pointer-events:auto!important}body.game-active #socialDock{display:none!important;pointer-events:none!important}
-#gameOpenSettings,#gameOpenChat{position:absolute!important;top:2.5%!important;display:block!important;width:8%!important;height:5%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:transparent!important;font-size:0!important;box-shadow:none!important;pointer-events:auto!important;z-index:25!important}
-#gameOpenSettings{left:2.5%!important}#gameOpenChat{right:2.5%!important}
+#handPanel #drawArea:not(.show){display:none!important}
+#handPanel #drawArea.show{display:flex!important}
+#handPanel #discardDrawnBtn{display:none!important;pointer-events:none!important}
+#socialDock{display:flex!important;pointer-events:auto!important}
+body.game-active #socialDock{display:none!important;pointer-events:none!important}
+#gameOpenSettings,#gameOpenChat{position:absolute!important;top:2.5%!important;display:block!important;width:8%!important;height:5%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:transparent!important;font-size:0!important;box-shadow:none!important;pointer-events:auto!important;z-index:25!important;touch-action:manipulation!important}
+#gameOpenSettings{left:2.5%!important}
+#gameOpenChat{right:2.5%!important}
 #chatPanel,#settingsPanel{position:absolute!important;left:5%!important;top:10%!important;right:5%!important;bottom:auto!important;width:90%!important;max-height:78%!important;overflow:auto!important;z-index:100002!important;display:none!important;padding:12px!important;border:1px solid #d9b875!important;border-radius:14px!important;background:#17100def!important;box-shadow:0 8px 30px #000b!important;pointer-events:auto!important}
-#chatPanel.show,#settingsPanel.show{display:block!important}
-#soundToggle{display:none!important;pointer-events:none!important}#settingsPanel #soundToggle{display:inline-flex!important;position:static!important;pointer-events:auto!important;margin:8px 0!important}
-#modal{position:absolute!important;inset:0!important;z-index:100003!important}#particleLayer{position:absolute!important;inset:0!important;z-index:50!important;pointer-events:none!important}
-body.game-active #backToStart{display:none!important;pointer-events:none!important}body.game-active #settingsPanel #gameBackMenu{display:inline-flex!important;position:static!important;min-height:34px!important;margin:8px 0!important;padding:8px 12px!important;border:1px solid #d9b56d!important;border-radius:8px!important;background:#263e51!important;color:#f5d995!important;font-size:11px!important;pointer-events:auto!important}
-@media(max-width:390px){#hand{width:30%!important}#players .player{width:19%!important}}
-
+#chatPanel.show,#settingsPanel.show{display:flex!important;flex-direction:column!important;gap:8px!important}
+#soundToggle{display:none!important;pointer-events:none!important}
+#settingsPanel #soundToggle{display:inline-flex!important;position:static!important;pointer-events:auto!important;margin:8px 0!important}
+#modal{position:absolute!important;inset:0!important;z-index:100003!important}
+#particleLayer{position:absolute!important;inset:0!important;z-index:50!important;pointer-events:none!important}
+body.game-active #backToStart{display:none!important;pointer-events:none!important}
+body.game-active #settingsPanel #gameBackMenu{display:inline-flex!important;position:static!important;min-height:34px!important;margin:8px 0!important;padding:8px 12px!important;border:1px solid #d9b56d!important;border-radius:8px!important;background:#263e51!important;color:#f5d995!important;font-size:11px!important;pointer-events:auto!important}
 body.game-active .card.back{color:#f7df9e!important;background:linear-gradient(135deg,#050d18,#142d45 48%,#07101b)!important;border:2px solid #e6c477!important;box-shadow:inset 0 0 0 2px #ffffff12,inset 0 0 0 4px #d9b45d55,0 3px 8px #000b!important}
 body.game-active .card.back:before{content:"";position:absolute;inset:5px;border:1px solid #e8c878;border-radius:3px;background:repeating-linear-gradient(45deg,transparent 0 5px,#d9b45d18 5px 6px);pointer-events:none}
 body.game-active .card.back:after{content:"K";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Georgia,serif;font-weight:900;font-size:.72em;color:#f4d58d;text-shadow:0 1px 4px #000}
-
 body.game-active #kabuFx{position:absolute!important;left:50%!important;top:42%!important;z-index:70!important}
 body.game-active .kabu-ach-toast{position:absolute!important;top:12%!important;left:50%!important;width:min(340px,90%)!important;z-index:99!important}
 body.game-active #kabuDealLayer{position:absolute!important;inset:0!important;z-index:120!important;pointer-events:none!important;overflow:hidden!important}
 body.game-active .kabu-flying-card,body.game-active .kabu-dealer-hand{position:absolute!important}
 body.game-active .kabu-deal-caption{position:absolute!important;left:50%!important;top:12%!important}
-
 body.game-active:before,body.game-active:after{display:none!important;content:none!important}
 body.game-active .kabu-flying-card{position:absolute!important;width:9%!important;height:auto!important;aspect-ratio:5/7!important}
 body.game-active .kabu-dealer-hand{position:absolute!important;font-size:54px!important}
 body.game-active #kabuFx{font-size:48px!important}
 body.game-active .kabu-deal-caption{font-size:11px!important}
-
+/* Панели настроек/чата вне игры остаются привязаны к меню; в игре они находятся в сцене. */
 body:not(.game-active) #chatPanel,body:not(.game-active) #settingsPanel{position:fixed!important;left:auto!important;top:auto!important;right:10px!important;bottom:66px!important;width:min(350px,calc(100vw - 20px))!important;max-height:62vh!important;z-index:100002!important}
 body:not(.game-active) #settingsPanel #gameBackMenu{display:none!important}
 </style></body></html>
