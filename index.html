@@ -282,8 +282,10 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #hand.has-penalties .slot:nth-child(2){grid-column:2!important;grid-row:1!important}
 #hand.has-penalties .slot:nth-child(3){grid-column:1!important;grid-row:2!important}
 #hand.has-penalties .slot:nth-child(4){grid-column:2!important;grid-row:2!important}
-#hand.has-penalties .slot:nth-child(5){grid-column:3!important;grid-row:1!important}
-#hand.has-penalties .slot:nth-child(6){grid-column:3!important;grid-row:2!important}
+#hand.has-penalties .slot:nth-child(n+5){grid-column:3!important}
+#hand.has-penalties .slot:nth-child(5){grid-row:1!important}
+#hand.has-penalties .slot:nth-child(6){grid-row:2!important}
+#hand.has-penalties .penalty-slot{justify-self:start!important;align-self:center!important}
 #hand .penalty-slot .card{border-color:#e8bd63!important;box-shadow:0 0 0 2px #e8bd6355,0 5px 12px #000b!important}
 #hand .penalty-slot small{position:absolute!important;left:50%!important;bottom:-13px!important;transform:translateX(-50%)!important;z-index:6!important;color:#ffd98b!important;font-size:7px!important;white-space:nowrap!important;text-shadow:0 1px 3px #000!important;pointer-events:none!important}
 #drawArea{display:none!important}
@@ -695,7 +697,7 @@ function render(){
  $('handScore').textContent=players[0]?'4 карты: 2 сверху и 2 снизу':'Очки: —';
  $('hand').innerHTML='';
  if(players.length){players[0].cards.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='';let e=document.createElement('div');const faceUp=phase==='peek'&&peekVisible&&i>=2;e.className='card '+(faceUp?'face-up ':'back ')+(faceUp&&red(c)?'red ':'')+(selected===i?'pick ':'')+(selectedInfiltrationSlot===i?'infiltration-selected ':'')+(kabuMotion?'deal-in':'');e.innerHTML=faceUp?faceMarkup(c):'';if(!c){e.className='card empty-slot';e.setAttribute('aria-label','Пустое место '+(i+1));slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot);return;}e.setAttribute('aria-label','Закрытая карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){selectedInfiltrationSlot=i;render();say('Карта выбрана. Нажми на открытый сброс, чтобы подтвердить вклинивание.')}else if(drawn){replace(i)}else{selected=i;render()}};slot.appendChild(num);slot.appendChild(e);let token=document.createElement('span');token.className='position-token hand-token';token.textContent=String(i+1);slot.appendChild(token);$('hand').appendChild(slot)})}
- if(players[0]&&(players[0].penalties||[]).length){players[0].penalties.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot penalty-slot';let num=document.createElement('small');num.textContent='Штрафная '+(i+1);let e=document.createElement('div');e.className='card back';e.textContent='!';e.setAttribute('aria-label','Закрытая штрафная карта '+(i+1));e.classList.toggle('infiltration-selected',selectedInfiltrationSlot===4+i);e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){selectedInfiltrationSlot=4+i;render();say('Штрафная карта выбрана. Нажми на открытый сброс, чтобы подтвердить вклинивание.')}else if(drawn)replace(4+i);};slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot)})}
+ if(players[0]&&(players[0].penalties||[]).length){players[0].penalties.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot penalty-slot';let num=document.createElement('small');num.textContent='Штрафная '+(i+1);let e=document.createElement('div');e.className='card back';e.textContent='!';e.setAttribute('aria-label','Закрытая штрафная карта '+(i+1));e.classList.toggle('infiltration-selected',selectedInfiltrationSlot===players[0].cards.length+i);e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){selectedInfiltrationSlot=players[0].cards.length+i;render();say('Штрафная карта выбрана. Нажми на открытый сброс, чтобы подтвердить вклинивание.')}else if(drawn)replace(4+i);};slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot)})}
  const area=$('drawArea');if(drawn&&turn===0){$('drawnCard').textContent=label(drawn);$('drawnCard').className='card'+(red(drawn)?' red':'');area.classList.add('show')}else{area.classList.remove('show')}$('discardDrawnBtn').classList.toggle('can-discard',!!(drawn&&turn===0&&drawnSource==='deck'));$('discardDrawnBtn').disabled=!(drawn&&turn===0&&drawnSource==='deck')||actionLock;
  const peekButton=$('peek');if(peekButton){const canPeek=turn===0&&!peeked&&phase==='peek';peekButton.disabled=!canPeek;peekButton.hidden=!canPeek;peekButton.textContent=peekVisible?'Запомнил':'Посмотреть нижние 2';}
  syncActionButtonsByPhase({
@@ -912,8 +914,10 @@ function attemptInfiltration(pi,index,card){
  if(pending.consumed){say('Эта карта сброса уже использована для вклинивания.');return;}
  const human=players[0],target=players[pi];
  if(!human||!target){say('Не удалось определить игрока для вклинивания.');return;}
- const penaltyIndex=index-target.cards.length;
- const chosen=penaltyIndex>=0?(target.penalties||[])[penaltyIndex]:target.cards[index];
+ const penaltyBase=target.cards.length;
+ const penaltyIndex=index>=penaltyBase?index-penaltyBase:-1;
+ const isPenalty=penaltyIndex>=0&&penaltyIndex<(target.penalties||[]).length;
+ const chosen=isPenalty?target.penalties[penaltyIndex]:target.cards[index];
  if(!chosen){say('Выбранная карта уже недоступна. Выбери другую.');return;}
  const top=discard[discard.length-1];
  // Одно окно и одна верхняя карта сброса могут быть обработаны только один раз.
@@ -924,8 +928,16 @@ function attemptInfiltration(pi,index,card){
  if(sameRank(chosen,top)){
   kabuTrackInfiltration();kabuSound('chip');
   if(pi===0){
-   if(penaltyIndex>=0)human.penalties.splice(penaltyIndex,1);else human.cards[index]=null;
-   discard.push(chosen);logAction('Ты успешно вклинился своей картой '+label(chosen)+'.');
+   if(isPenalty){
+    // Снимаем ровно одну выбранную штрафную карту; остальные сохраняются.
+    human.penalties.splice(penaltyIndex,1);
+   }else{
+    // Обычная карта освобождает только своё место в руке (2×2).
+    human.cards[index]=null;
+   }
+   discard.push(chosen);
+   console.info('KABU PENALTY COUNT', {removed:isPenalty?'penalty':'hand',penaltiesLeft:(human.penalties||[]).length,handCardsLeft:human.cards.filter(Boolean).length});
+   logAction('Ты успешно вклинился своей картой '+label(chosen)+'.');
    say('Успешное вклинивание!');showKabuFx(true);finish();
   }else{
    // Keep the original exchange rule; the selected opponent card is replaced
