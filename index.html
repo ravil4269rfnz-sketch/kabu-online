@@ -496,33 +496,38 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #tableRoom[data-player-count="5"] #handPanel>#peek.memory-peek-pill{top:calc(51.9% + 0mm)!important}
 
 
-/* Six neat rows of poker chips, ordered black, white, green, blue, red, yellow. */
-#deckPanel .chip-rows{
+/* Six visible, separate chip rows; no basket element or basket artwork. */
+#deckPanel .table{position:relative!important}
+#deckPanel .table>.chip-rows{
   position:absolute!important;left:50%!important;top:42.5%!important;
-  transform:translate(-50%,-50%)!important;width:15%!important;height:24%!important;
-  z-index:30!important;display:flex!important;flex-direction:column!important;
-  justify-content:space-between!important;gap:2%!important;pointer-events:none!important;
-  filter:drop-shadow(0 2px 3px #0009);
+  transform:translate(-50%,-50%)!important;width:16%!important;height:27%!important;
+  z-index:9999!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:space-between!important;
+  gap:0!important;overflow:visible!important;pointer-events:none!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
 }
-#deckPanel .chip-row{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:100%!important;height:14%!important;flex:none!important;
+#deckPanel .table>.chip-rows>.chip-row{
+  position:relative!important;display:flex!important;flex:0 0 15%!important;
+  align-items:center!important;justify-content:center!important;
+  width:100%!important;height:15%!important;min-height:0!important;
+  margin:0!important;padding:0!important;background:transparent!important;
 }
-#deckPanel .poker-chip{
-  display:block!important;position:relative!important;flex:0 0 auto!important;
-  width:21%!important;height:100%!important;aspect-ratio:1!important;border-radius:50%!important;
+#deckPanel .table>.chip-rows .poker-chip{
+  display:block!important;position:relative!important;flex:none!important;
+  width:22%!important;height:100%!important;min-width:0!important;max-width:none!important;
+  aspect-ratio:1!important;border-radius:50%!important;
   border:2px dashed #f7e8c7!important;
   box-shadow:inset 0 0 0 2px #ffffff45,inset 0 -2px 3px #0005,0 1px 2px #0009!important;
 }
-#deckPanel .poker-chip.black{background:radial-gradient(circle at 35% 30%,#666,#171717 65%,#050505)!important;border-color:#c9c9c9!important}
-#deckPanel .poker-chip.white{background:radial-gradient(circle at 35% 30%,#fff,#e5e5e5 65%,#aaa)!important;border-color:#777!important}
-#deckPanel .poker-chip.green{background:radial-gradient(circle at 35% 30%,#8ee0ad,#267b50 65%,#12452e)!important}
-#deckPanel .poker-chip.blue{background:radial-gradient(circle at 35% 30%,#a4d8ff,#286ab0 65%,#153d70)!important}
-#deckPanel .poker-chip.red{background:radial-gradient(circle at 35% 30%,#ff9b8c,#c52d36 65%,#78151f)!important}
-#deckPanel .poker-chip.yellow{background:radial-gradient(circle at 35% 30%,#fff0a8,#d6a63d 65%,#80551b)!important}
+#deckPanel .table>.chip-rows .poker-chip.black{background:radial-gradient(circle at 35% 30%,#666,#171717 65%,#050505)!important;border-color:#c9c9c9!important}
+#deckPanel .table>.chip-rows .poker-chip.white{background:radial-gradient(circle at 35% 30%,#fff,#e5e5e5 65%,#aaa)!important;border-color:#777!important}
+#deckPanel .table>.chip-rows .poker-chip.green{background:radial-gradient(circle at 35% 30%,#8ee0ad,#267b50 65%,#12452e)!important}
+#deckPanel .table>.chip-rows .poker-chip.blue{background:radial-gradient(circle at 35% 30%,#a4d8ff,#286ab0 65%,#153d70)!important}
+#deckPanel .table>.chip-rows .poker-chip.red{background:radial-gradient(circle at 35% 30%,#ff9b8c,#c52d36 65%,#78151f)!important}
+#deckPanel .table>.chip-rows .poker-chip.yellow{background:radial-gradient(circle at 35% 30%,#fff0a8,#d6a63d 65%,#80551b)!important}
 </style>
 </head>
-<body data-kabu-build="2026-12-25-I">
+<body data-kabu-build="2026-12-25-J-six-chip-rows">
 <div id="introSplash" aria-label="Главное меню KABU">
  <div class="menu-art-stage">
   <img class="menu-art" src="1798128057226.jpg?v=20261225" alt="Главное меню KABU">
