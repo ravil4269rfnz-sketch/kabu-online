@@ -626,7 +626,6 @@ function syncActionButtonsByPhase(state){
   if(on)el.removeAttribute('disabled');else el.setAttribute('disabled','');
   el.classList.toggle('is-locked',!on);el.classList.toggle('is-disabled',!on);
   el.classList.toggle('is-cta',!!(on&&cta));
-  el.style.pointerEvents=on?'auto':'none';
   el.setAttribute('aria-disabled',on?'false':'true');
  };
  const active=phase==='playerTurn'&&!!isMyTurn;
