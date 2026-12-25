@@ -429,19 +429,26 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
   grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 5px!important;
   transform:translateX(-50%) perspective(480px) rotateX(38deg)!important;transform-origin:center top!important;z-index:10!important;
 }
-/* Side opponents copy the approved five-player seat geometry.
-   The sixth player is the horizontal mirror on the human's right. */
-#players[data-player-count="6"] .player[data-seat-index="4"],
-#players[data-player-count="6"] .player[data-seat-index="5"]{
-  top:0!important;width:24%!important;height:100%!important;z-index:20!important;
+/* Player 4 in six-player mode is an exact copy of the approved five-player side seat.
+   Player 6 is added as its mirrored counterpart on the right. */
+#players[data-player-count="6"] .player[data-seat-index="4"]{
+  left:17%!important;top:0!important;width:24%!important;height:100%!important;z-index:20!important;
 }
-#players[data-player-count="6"] .player[data-seat-index="4"]{left:17%!important}
-#players[data-player-count="6"] .player[data-seat-index="5"]{left:83%!important}
-#players[data-player-count="6"] .player[data-seat-index="4"] .seat-profile,
+#players[data-player-count="6"] .player[data-seat-index="4"] .seat-profile{
+  position:absolute!important;top:70.8%!important;left:50%!important;width:100%!important;transform:translateX(-50%)!important;
+}
+#players[data-player-count="6"] .player[data-seat-index="4"] .seat-cards{
+  position:absolute!important;top:52.5%!important;left:50%!important;width:112.5%!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 5px!important;
+  transform:translateX(-50%) perspective(620px) rotateX(18deg)!important;
+  transform-origin:center bottom!important;z-index:10!important;
+}
+#players[data-player-count="6"] .player[data-seat-index="5"]{
+  left:83%!important;top:0!important;width:24%!important;height:100%!important;z-index:20!important;
+}
 #players[data-player-count="6"] .player[data-seat-index="5"] .seat-profile{
   position:absolute!important;top:70.8%!important;left:50%!important;width:100%!important;transform:translateX(-50%)!important;
 }
-#players[data-player-count="6"] .player[data-seat-index="4"] .seat-cards,
 #players[data-player-count="6"] .player[data-seat-index="5"] .seat-cards{
   position:absolute!important;top:52.5%!important;left:50%!important;width:112.5%!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 5px!important;
