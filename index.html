@@ -218,6 +218,15 @@ body.has-kabu-modal #tableRoom{pointer-events:none!important}
 #rulesBook .rules-sheet{display:flex!important;flex-direction:column!important;padding:16px!important;border:1px solid #e8bd6380!important;border-radius:18px!important;box-shadow:0 20px 60px #000c!important}
 #chatPanel .kabu-panel-card,#settingsPanel .kabu-panel-card{display:flex!important;flex-direction:column!important;gap:8px!important;padding:16px!important;border:1px solid #e6c477!important;border-radius:18px!important;box-shadow:0 20px 65px #000c!important}
 @media(max-width:390px){#hand{width:19%!important}#players .human-seat{top:70.5%!important}}
+
+/* KABU overlay visibility fix v2026.12.25.4
+   Panels must stay hidden until their own controls explicitly add .show. */
+#rulesBook.rules-book,
+#chatPanel,
+#settingsPanel{display:none!important}
+#rulesBook.rules-book.show,
+#chatPanel.show,
+#settingsPanel.show{display:flex!important}
 </style>
 </head>
 <body>
