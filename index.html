@@ -496,22 +496,22 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #tableRoom[data-player-count="5"] #handPanel>#peek.memory-peek-pill{top:calc(51.9% + 0mm)!important}
 
 
-/* Six vivid poker chips in one vertical column, centered safely between the two card piles. */
+/* Six compact vivid poker chips: two rows of three, clear of both card piles. */
 #deckPanel .table>.chip-rows{
   position:absolute!important;left:50%!important;top:50%!important;
   transform:translate(-50%,-50%)!important;
-  width:8.5%!important;height:42%!important;z-index:19!important;
-  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-  grid-template-rows:repeat(6,minmax(0,1fr))!important;
+  width:19%!important;height:20%!important;z-index:19!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
   align-items:center!important;justify-items:center!important;
-  row-gap:0!important;overflow:visible!important;
-  pointer-events:none!important;background:transparent!important;
-  border:0!important;box-shadow:none!important;
+  column-gap:4%!important;row-gap:5%!important;
+  overflow:visible!important;pointer-events:none!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
 }
 #deckPanel .table>.chip-rows>.chip-row{display:contents!important}
 #deckPanel .table>.chip-rows .poker-chip{
   display:block!important;position:relative!important;
-  width:78%!important;height:auto!important;aspect-ratio:1/1!important;
+  width:76%!important;height:auto!important;aspect-ratio:1/1!important;
   min-width:0!important;max-width:none!important;flex:none!important;
   border-radius:50%!important;box-sizing:border-box!important;overflow:hidden!important;
   border:2px solid #fff0c2!important;
@@ -537,7 +537,7 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #deckPanel .table>.chip-rows .poker-chip.yellow{background:radial-gradient(circle at 32% 24%,#fffbd0 0%,#ffe34b 38%,#f0a900 75%,#9a5700 100%)!important;border-color:#fff0a8!important}
 </style>
 </head>
-<body data-kabu-build="2026-12-25-O-chips-compact-vertical">
+<body data-kabu-build="2026-12-25-P-chips-3x2-compact">
 <div id="introSplash" aria-label="Главное меню KABU">
  <div class="menu-art-stage">
   <img class="menu-art" src="1798128057226.jpg?v=20261225" alt="Главное меню KABU">
