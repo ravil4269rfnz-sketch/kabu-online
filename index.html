@@ -308,6 +308,27 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
  #drawnCardToast .drawn-toast-card{width:min(86vw,300px)!important;padding:15px 12px!important}
 }
 
+
+/* KABU 2-player layout: opponent profile above a full-size 2x2 hand on the table. */
+#players[data-player-count="2"] .player[data-seat-index="1"]{
+  height:100%!important;
+  z-index:20!important;
+}
+#players[data-player-count="2"] .player[data-seat-index="1"] .seat-profile{
+  position:absolute!important;
+  top:0!important;
+  left:50%!important;
+  width:100%!important;
+  transform:translateX(-50%)!important;
+}
+#players[data-player-count="2"] .player[data-seat-index="1"] .seat-cards{
+  top:18.6%!important;
+  left:50%!important;
+  width:77.1%!important;
+  transform:translateX(-50%) perspective(480px) rotateX(38deg)!important;
+  transform-origin:center top!important;
+  z-index:10!important;
+}
 </style>
 </head>
 <body data-kabu-build="2026-12-25-G">
