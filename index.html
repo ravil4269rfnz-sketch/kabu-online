@@ -179,6 +179,7 @@ $('gameBackMenu').addEventListener('click',()=>{
  closeModal();
  $('settingsPanel').classList.remove('show');
  $('chatPanel').classList.remove('show');
+ placeGamePanels(false);
  document.body.classList.remove('game-active');
  $('introSplash').style.display='flex';
  $('introSplash').classList.remove('dismiss');
@@ -340,7 +341,8 @@ function kabuAnimateInitialDeal(){
  };
  deal();
 }
-async function start(){const bg=$('gameplayBackground');if(bg){if(!bg.complete)await new Promise(resolve=>{bg.addEventListener('load',resolve,{once:true});bg.addEventListener('error',resolve,{once:true})});if(bg.decode)try{await bg.decode()}catch(e){}}document.body.classList.add('game-active');document.getElementById('tableRoom').style.setProperty('display','block','important');gameResultSaved=false;closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;peeked=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Игра началась. Посмотри две нижние карты.';render();document.getElementById('kabuDealLayer')?.remove();document.body.classList.remove('dealing');}
+function placeGamePanels(inGame){const target=inGame?$('tableRoom'):document.body;['chatPanel','settingsPanel'].forEach(id=>target.appendChild($(id)))}
+async function start(){const bg=$('gameplayBackground');if(bg){if(!bg.complete)await new Promise(resolve=>{bg.addEventListener('load',resolve,{once:true});bg.addEventListener('error',resolve,{once:true})});if(bg.decode)try{await bg.decode()}catch(e){}}placeGamePanels(true);document.body.classList.add('game-active');document.getElementById('tableRoom').style.setProperty('display','block','important');gameResultSaved=false;closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;peeked=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';$('msg').textContent='Игра началась. Посмотри две нижние карты.';render();document.getElementById('kabuDealLayer')?.remove();document.body.classList.remove('dealing');}
 function render(){
  $('round').textContent='Раунд '+round;$('deckN').textContent=deck.length+' карт';
  let d=discard.length?discard[discard.length-1]:null;
@@ -579,7 +581,7 @@ body.game-active{height:100vh;min-height:100vh;overflow:hidden;background:#140d0
 body.game-active header,body.game-active main>section:not(#tableRoom),body.game-active .guide-panel{display:none!important}
 body.game-active main{display:block!important;position:relative!important;width:100vw!important;height:100vh!important;max-height:100vh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#140d08!important}
 @supports(height:100dvh){body.game-active main{height:100dvh!important;max-height:100dvh!important}}
-.game-viewport{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#140d08}
+.game-viewport{position:relative;width:100vw;height:100vh;display:none;align-items:center;justify-content:center;overflow:hidden;background:#140d08}body.game-active .game-viewport{display:flex!important}
 @supports(height:100dvh){.game-viewport{height:100dvh}}
 .game-stage,#tableRoom{display:block!important;position:relative!important;inset:auto!important;transform:none!important;width:min(100vw,57.999vh)!important;height:auto!important;aspect-ratio:928/1600!important;max-width:100vw!important;max-height:100vh!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#140d08!important;box-shadow:none!important;isolation:isolate}
 @supports(height:100dvh){.game-stage,#tableRoom{width:min(100vw,57.999dvh)!important;max-height:100dvh!important}}
@@ -639,4 +641,7 @@ body.game-active .kabu-flying-card{position:absolute!important;width:9%!importan
 body.game-active .kabu-dealer-hand{position:absolute!important;font-size:54px!important}
 body.game-active #kabuFx{font-size:48px!important}
 body.game-active .kabu-deal-caption{font-size:11px!important}
+
+body:not(.game-active) #chatPanel,body:not(.game-active) #settingsPanel{position:fixed!important;left:auto!important;top:auto!important;right:10px!important;bottom:66px!important;width:min(350px,calc(100vw - 20px))!important;max-height:62vh!important;z-index:100002!important}
+body:not(.game-active) #settingsPanel #gameBackMenu{display:none!important}
 </style></body></html>
