@@ -1482,7 +1482,67 @@ body.game-active #players.table-seats:before{display:none!important}
  body.game-active #history{display:none!important}
  body.game-active #gameBackMenu{z-index:60!important;top:1%!important;left:2%!important;font-size:8px!important}
 }
-</style></head>
+</style>
+<style id="kabu-felt-cards-no-box">
+@media(max-width:900px){
+ body.game-active #players .player{
+  width:auto!important;min-width:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;backdrop-filter:none!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+ }
+ body.game-active #players .player.active{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  transform:none!important;animation:none!important;
+ }
+ body.game-active #players .player-avatar{
+  width:25px!important;height:25px!important;margin:0 auto 2px!important;
+  border:0!important;border-radius:50%!important;background:transparent!important;
+  box-shadow:none!important;font-size:19px!important;
+ }
+ body.game-active #players .player b,
+ body.game-active #players .player small,
+ body.game-active #players .player .player-personality{
+  display:block!important;padding:0!important;margin:0!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  color:#f8e7c1!important;text-shadow:0 1px 3px #000!important;
+  font-size:8px!important;line-height:1.15!important;
+ }
+ body.game-active #players .seat-cards{
+  display:grid!important;grid-template-columns:repeat(2,16px)!important;
+  grid-template-rows:repeat(2,23px)!important;gap:2px!important;
+  margin:4px auto 0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;
+ }
+ body.game-active #players .seat-card{
+  display:grid!important;width:16px!important;height:23px!important;
+  border:1px solid #e5c477!important;border-radius:3px!important;
+  background:repeating-linear-gradient(45deg,#12375a,#12375a 3px,#28618b 3px,#28618b 6px)!important;
+  box-shadow:0 2px 4px #0009!important;
+ }
+ body.game-active #players .player:first-child .seat-cards{display:none!important}
+ body.game-active #hand{
+  top:67%!important;left:50%!important;transform:translateX(-50%)!important;
+  display:grid!important;grid-template-columns:repeat(2,clamp(34px,10vw,46px))!important;
+  grid-template-rows:repeat(2,clamp(48px,14vw,64px))!important;
+  gap:5px!important;padding:0!important;margin:0!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;
+ }
+ body.game-active #hand .slot,
+ body.game-active #hand .slot .card{
+  width:clamp(34px,10vw,46px)!important;
+  height:clamp(48px,14vw,64px)!important;
+ }
+ body.game-active #hand .slot{background:transparent!important;border:0!important;padding:0!important}
+ body.game-active #hand .card{
+  border:1px solid #e5c477!important;border-radius:4px!important;
+  box-shadow:0 3px 7px #0009!important;
+ }
+}
+</style>
+</head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
  <div class="menu-art-stage">
