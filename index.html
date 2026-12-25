@@ -1543,6 +1543,136 @@ body.game-active #players.table-seats:before{display:none!important}
  }
 }
 </style>
+
+<style id="kabu-exact-table-interaction">
+@media(max-width:900px){
+ body.game-active{overflow:hidden!important;background:#090604!important}
+ body.game-active main{position:relative!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#090604!important}
+ body.game-active main>section:first-child{display:none!important}
+ body.game-active #tableRoom{
+  display:block!important;position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;width:min(100vw,57.99dvh)!important;
+  height:auto!important;aspect-ratio:928/1600!important;overflow:hidden!important;
+  background:#160c07 url("./1798175588518.jpg?v=20261225") center/100% 100% no-repeat!important;
+ }
+ body.game-active #scorePanel,body.game-active #deckPanel,body.game-active #handPanel{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
+ }
+ body.game-active #scorePanel>.row{position:absolute!important;top:1%!important;left:14%!important;width:72%!important;justify-content:center!important;z-index:40!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important}
+ body.game-active #openScore{font-size:7px!important;padding:2px 5px!important;background:#28190dcc!important;color:#f5d995!important;border:1px solid #caa45f!important}
+ body.game-active #round{font-size:7px!important;color:#f5d995!important;text-shadow:0 1px 3px #000!important}
+ body.game-active #players.table-seats{
+  position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;
+  min-height:0!important;margin:0!important;padding:0!important;border:0!important;outline:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ }
+ body.game-active #players.table-seats:before,body.game-active #players.table-seats:after{display:none!important;content:none!important}
+ body.game-active #players .player{
+  position:absolute!important;width:auto!important;min-width:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;backdrop-filter:none!important;display:flex!important;
+  flex-direction:column!important;align-items:center!important;gap:1px!important;
+  transform:translate(-50%,-50%)!important;z-index:5!important;
+ }
+ body.game-active #players .player.active{border:0!important;background:transparent!important;box-shadow:none!important;animation:none!important}
+ /* Identical circular avatar badge for every seat; player face/emoji sits inside it. */
+ body.game-active #players .player-avatar{
+  display:grid!important;place-items:center!important;width:31px!important;height:31px!important;
+  margin:0 auto 2px!important;border:2px solid #e5c477!important;border-radius:50%!important;
+  background:radial-gradient(circle at 35% 25%,#6b5035,#21150e 72%)!important;
+  box-shadow:0 2px 6px #000b,inset 0 0 0 2px #ffffff20!important;
+  font-size:19px!important;line-height:1!important;
+ }
+ body.game-active #players .player b,body.game-active #players .player small,
+ body.game-active #players .player .player-personality{
+  display:block!important;margin:0!important;padding:0!important;border:0!important;
+  background:transparent!important;box-shadow:none!important;color:#ffedc5!important;
+  font-size:7px!important;line-height:1.1!important;text-align:center!important;
+  text-shadow:0 1px 3px #000,0 0 4px #000!important;white-space:nowrap!important;
+ }
+ /* Four real cards on the felt in a strict 2 x 2 arrangement. */
+ body.game-active #players .seat-cards{
+  display:grid!important;grid-template-columns:repeat(2,26px)!important;
+  grid-template-rows:repeat(2,36px)!important;gap:3px!important;
+  width:max-content!important;height:max-content!important;margin:4px auto 0!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+ }
+ body.game-active #players .seat-card{
+  display:grid!important;place-items:center!important;width:26px!important;height:36px!important;
+  border:1px solid #e9c878!important;border-radius:4px!important;
+  background:linear-gradient(135deg,#173f68,#0a2745)!important;
+  box-shadow:0 3px 7px #000b,inset 0 0 0 2px #ffffff16!important;
+  color:#fff!important;font-size:8px!important;visibility:visible!important;opacity:1!important;
+  cursor:pointer!important;
+ }
+ /* Fixed seats follow the oval table, not rectangular player panels. */
+ body.game-active #players .player:nth-child(1){left:50%!important;top:72%!important}
+ body.game-active #players .player:nth-child(2){left:50%!important;top:25%!important}
+ body.game-active #players .player:nth-child(3){left:17%!important;top:48%!important}
+ body.game-active #players .player:nth-child(4){left:83%!important;top:48%!important}
+ body.game-active #players .player:nth-child(5){left:27%!important;top:28%!important}
+ body.game-active #players .player:nth-child(6){left:73%!important;top:28%!important}
+ body.game-active #players .player:first-child .seat-card{cursor:pointer!important}
+ /* Live deck and discard cards sit directly on the two printed plaques. */
+ body.game-active #deckPanel{position:absolute!important;inset:0!important;pointer-events:none!important;z-index:8!important}
+ body.game-active #deckPanel .table{position:absolute!important;inset:0!important;display:block!important;padding:0!important;margin:0!important}
+ body.game-active #deckPanel .pile{position:absolute!important;display:block!important;width:14%!important;height:10%!important;margin:0!important;padding:0!important}
+ body.game-active #deckPanel .pile:first-child{left:28%!important;top:40.5%!important}
+ body.game-active #deckPanel .pile:last-child{left:58%!important;top:40.5%!important}
+ body.game-active #deckPanel .pile .muted{display:none!important}
+ body.game-active #deckPanel .pile .card{
+  display:grid!important;place-items:center!important;width:100%!important;height:100%!important;
+  border:2px solid #d6b46d!important;border-radius:5px!important;
+  box-shadow:0 3px 8px #000b!important;font-size:clamp(14px,4vw,24px)!important;
+ }
+ body.game-active #deckPanel .pile:first-child .card{background:repeating-linear-gradient(45deg,#173f68,#173f68 4px,#24547c 4px,#24547c 8px)!important;color:#fff!important}
+ body.game-active #deckPanel .pile:last-child .card{background:linear-gradient(145deg,#fff8e8,#d8c9a8)!important;color:#20170e!important}
+ body.game-active #deckPanel #msg{position:absolute!important;top:53%!important;left:15%!important;width:70%!important;
+  margin:0!important;padding:3px!important;background:#1a100bd9!important;border:1px solid #b99556!important;
+  border-radius:5px!important;color:#ffedc5!important;text-align:center!important;font-size:7px!important;line-height:1.2!important}
+ /* Hide the duplicate hand: the player's four cards are the four cards on the felt. */
+ body.game-active #handPanel>.row,body.game-active #handPanel .hint,
+ body.game-active #handPanel #hand{display:none!important}
+ body.game-active #drawArea{position:absolute!important;left:50%!important;top:49%!important;
+  transform:translate(-50%,-50%)!important;display:none!important;z-index:30!important;
+  width:34%!important;margin:0!important;padding:5px!important;gap:4px!important;
+  background:#21160eeF!important;border:1px solid #d6b46d!important;border-radius:7px!important}
+ body.game-active #drawArea.show{display:flex!important}
+ body.game-active #drawArea .draw-note{font-size:6px!important;color:#f7dda0!important}
+ body.game-active #drawArea .card{width:34px!important;height:48px!important;font-size:17px!important}
+ body.game-active #drawArea button{font-size:7px!important;padding:4px!important}
+ /* Transparent hit areas activate the five buttons printed in the artwork. */
+ body.game-active #handPanel .btns{position:absolute!important;inset:0!important;display:block!important;
+  margin:0!important;padding:0!important;pointer-events:none!important}
+ body.game-active #handPanel .btns button{
+  position:absolute!important;display:block!important;margin:0!important;padding:0!important;
+  min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:transparent!important;
+  font-size:0!important;line-height:0!important;text-shadow:none!important;
+  opacity:1!important;pointer-events:auto!important;cursor:pointer!important;
+ }
+ body.game-active #handPanel #restart,body.game-active #handPanel #peek{display:none!important}
+ body.game-active #handPanel #draw{left:3.5%!important;top:88.5%!important;width:45%!important;height:6.2%!important}
+ body.game-active #handPanel #take{left:51.5%!important;top:88.5%!important;width:45%!important;height:6.2%!important}
+ body.game-active #handPanel #skipInfiltrate{left:3.5%!important;top:95.5%!important;width:29%!important;height:4.2%!important}
+ body.game-active #handPanel #kabu{left:34.5%!important;top:95.5%!important;width:31%!important;height:4.2%!important}
+ body.game-active #handPanel #infiltrate{left:68%!important;top:95.5%!important;width:29%!important;height:4.2%!important}
+ body.game-active #gameBackMenu{left:2.5%!important;top:4.2%!important;width:7%!important;height:4%!important;
+  padding:0!important;font-size:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ body.game-active #socialDock{position:absolute!important;inset:0!important;z-index:60!important;pointer-events:none!important}
+ body.game-active #socialDock #openSettings,body.game-active #socialDock #openChat{
+  position:absolute!important;top:4.3%!important;width:7%!important;height:4%!important;
+  padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+  color:transparent!important;font-size:0!important;box-shadow:none!important;pointer-events:auto!important
+ }
+ body.game-active #socialDock #openSettings{left:2.5%!important}
+ body.game-active #socialDock #openChat{right:2.5%!important}
+ body.game-active #history{display:none!important}
+}
+</style>
 </head>
 <body>
 <div id="introSplash" aria-label="Главное меню KABU">
@@ -1761,7 +1891,7 @@ function kabuAnimateInitialDeal(){
  const playerEls=[...document.querySelectorAll('#players .player')];
  const seats=players.map((p,i)=>{
    const tableCards=[...(playerEls[i]?.querySelectorAll('.seat-card')||[])].slice(0,4);
-   const handCards=i===0?[...document.querySelectorAll('#hand .slot .card.back')].slice(0,4):[];
+   const handCards=[];
    return Array.from({length:4},(_,card)=>[tableCards[card],handCards[card]].filter(Boolean));
  });
  const ordered=[];
@@ -1822,7 +1952,8 @@ function render(){
  let d=discard.length?discard[discard.length-1]:null;
  $('topDiscard').textContent=d?label(d):'—';$('topDiscard').className='card '+(d&&red(d)?'red':'');
  $('players').innerHTML=players.map((p,i)=>{const seats=[{x:50,y:79},{x:17,y:40},{x:83,y:40},{x:50,y:19},{x:27,y:19},{x:73,y:19}];const {x,y}=seats[i]||seats[0];const avatars=['♛','🦊','🦅','🐺','🦁','🐉'];const profile=i?botProfiles[(i-1)%botProfiles.length]:null;return `<div class="player ${i===turn?'active':''} ${kabuMotion?'deal-in':''}" style="left:${x}%;top:${y}%"><div class="player-avatar avatar-${i%6}" data-react-player="${i}">${avatars[i%6]}</div><b>${p.name}</b>${profile?`<span class="player-personality">${profile.tag}</span>`:''}<small><span class="chip-dot"></span>${p.score} очков</small><div class="seat-cards">${p.cards.map((c,j)=>`<div class="seat-card ${infiltrationMode?'target':''}" data-player="${i}" data-card="${j}" data-position="${j+1}"></div>`).join('')}</div></div>`}).join('');
- $('players').querySelectorAll('.player').forEach(el=>el.onclick=()=>{if(infiltrationMode){openInfiltrationCards(+el.querySelector('.seat-cards .seat-card')?.dataset.player)}});$('players').querySelectorAll('[data-react-player]').forEach(el=>el.onclick=e=>{e.stopPropagation();const i=+el.dataset.reactPlayer;openReactionPicker(i)});
+ $('players').querySelectorAll('.player').forEach(el=>el.onclick=()=>{if(infiltrationMode){openInfiltrationCards(+el.querySelector('.seat-cards .seat-card')?.dataset.player)}});
+ $('players').querySelectorAll('.player:first-child .seat-card').forEach((el,i)=>el.onclick=e=>{e.stopPropagation();if(infiltrationMode&&pendingInfiltration){attemptInfiltration(0,i,pendingInfiltration.card)}else if(drawn){replace(i)}else{selected=i;render()}});$('players').querySelectorAll('[data-react-player]').forEach(el=>el.onclick=e=>{e.stopPropagation();const i=+el.dataset.reactPlayer;openReactionPicker(i)});
  $('handTitle').textContent='Твои карты';
  $('handScore').textContent=players[0]?'4 карты: 2 сверху и 2 снизу':'Очки: —';
  $('hand').innerHTML='';
