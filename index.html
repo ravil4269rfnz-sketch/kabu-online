@@ -455,8 +455,14 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
   transform:translateX(-50%) perspective(620px) rotateX(18deg)!important;
   transform-origin:center bottom!important;z-index:10!important;
 }
-#players[data-player-count="6"] .human-seat{left:50%!important;top:70.8%!important}
+/* Six-player only: lower the bottom avatars 4 mm; keep all card positions unchanged. */
+#players[data-player-count="6"] .player[data-seat-index="4"] .seat-profile,
+#players[data-player-count="6"] .player[data-seat-index="5"] .seat-profile{
+  top:calc(70.8% + 4mm)!important;
+}
+#players[data-player-count="6"] .human-seat{left:50%!important;top:calc(70.8% + 4mm)!important}
 #players[data-player-count="6"] #hand{left:50%!important;top:52.5%!important}
+#tableRoom[data-player-count="6"] #handPanel>#peek.memory-peek-pill{top:calc(51.9% + 3mm)!important}
 
 
 
