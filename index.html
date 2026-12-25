@@ -1974,4 +1974,11 @@ body.game-active #tableRoom{z-index:5!important;}
  body.game-active #kabuFullArtwork{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;z-index:0!important;pointer-events:none!important}
  body.game-active #scorePanel,body.game-active #players,body.game-active #deckPanel,body.game-active #handPanel{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 }
+
+/* Approved 1798175588518.jpg is the actual table background, not a decorative overlay. */
+body.game-active #tableRoom{
+ background-image:url('./1798175588518.jpg?v=kabu-approved-background-20261225')!important;
+ background-position:center!important;background-repeat:no-repeat!important;background-size:100% 100%!important;
+}
+body.game-active #tableRoom>#kabuFullArtwork{display:none!important}
 </style></body></html>
