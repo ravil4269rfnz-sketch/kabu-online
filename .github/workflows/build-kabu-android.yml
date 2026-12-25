@@ -50,7 +50,7 @@ jobs:
           import fs from 'node:fs';
           const p = 'android/app/src/main/AndroidManifest.xml';
           let s = fs.readFileSync(p, 'utf8');
-          const activity = /(<activity\\b[^>]*android:name="[^"]*MainActivity"[^>]*)(>)/;
+          const activity = /(<activity[^>]*android:name="[^"]*MainActivity"[^>]*)(>)/;
           if (!activity.test(s)) throw new Error('MainActivity entry not found in AndroidManifest.xml');
           s = s.replace(activity, (m, start, end) =>
             start.includes('android:screenOrientation=')
