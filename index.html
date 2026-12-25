@@ -496,38 +496,53 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #tableRoom[data-player-count="5"] #handPanel>#peek.memory-peek-pill{top:calc(51.9% + 0mm)!important}
 
 
-/* Six visible, separate chip rows; no basket element or basket artwork. */
+/* Six round, dimensional poker chips arranged three across in two rows. */
 #deckPanel .table{position:relative!important}
 #deckPanel .table>.chip-rows{
   position:absolute!important;left:50%!important;top:42.5%!important;
-  transform:translate(-50%,-50%)!important;width:16%!important;height:27%!important;
+  transform:translate(-50%,-50%)!important;width:23%!important;height:17%!important;
   z-index:9999!important;display:flex!important;flex-direction:column!important;
   align-items:center!important;justify-content:space-between!important;
-  gap:0!important;overflow:visible!important;pointer-events:none!important;
+  gap:8%!important;overflow:visible!important;pointer-events:none!important;
   background:transparent!important;border:0!important;box-shadow:none!important;
 }
 #deckPanel .table>.chip-rows>.chip-row{
-  position:relative!important;display:flex!important;flex:0 0 15%!important;
-  align-items:center!important;justify-content:center!important;
-  width:100%!important;height:15%!important;min-height:0!important;
+  position:relative!important;display:flex!important;flex:0 0 46%!important;
+  align-items:center!important;justify-content:space-evenly!important;
+  width:100%!important;height:46%!important;min-height:0!important;
   margin:0!important;padding:0!important;background:transparent!important;
 }
 #deckPanel .table>.chip-rows .poker-chip{
-  display:block!important;position:relative!important;flex:none!important;
-  width:22%!important;height:100%!important;min-width:0!important;max-width:none!important;
-  aspect-ratio:1!important;border-radius:50%!important;
-  border:2px dashed #f7e8c7!important;
-  box-shadow:inset 0 0 0 2px #ffffff45,inset 0 -2px 3px #0005,0 1px 2px #0009!important;
+  display:block!important;position:relative!important;flex:0 0 auto!important;
+  width:27%!important;height:auto!important;aspect-ratio:1/1!important;
+  border-radius:50%!important;border:3px solid #d8c7a0!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  box-shadow:
+    inset 0 3px 4px #ffffff9c,
+    inset 0 -5px 6px #0009,
+    0 2px 0 #403321,
+    0 4px 7px #000b!important;
 }
-#deckPanel .table>.chip-rows .poker-chip.black{background:radial-gradient(circle at 35% 30%,#666,#171717 65%,#050505)!important;border-color:#c9c9c9!important}
-#deckPanel .table>.chip-rows .poker-chip.white{background:radial-gradient(circle at 35% 30%,#fff,#e5e5e5 65%,#aaa)!important;border-color:#777!important}
-#deckPanel .table>.chip-rows .poker-chip.green{background:radial-gradient(circle at 35% 30%,#8ee0ad,#267b50 65%,#12452e)!important}
-#deckPanel .table>.chip-rows .poker-chip.blue{background:radial-gradient(circle at 35% 30%,#a4d8ff,#286ab0 65%,#153d70)!important}
-#deckPanel .table>.chip-rows .poker-chip.red{background:radial-gradient(circle at 35% 30%,#ff9b8c,#c52d36 65%,#78151f)!important}
-#deckPanel .table>.chip-rows .poker-chip.yellow{background:radial-gradient(circle at 35% 30%,#fff0a8,#d6a63d 65%,#80551b)!important}
+#deckPanel .table>.chip-rows .poker-chip:before{
+  content:""!important;position:absolute!important;inset:12%!important;
+  border-radius:50%!important;border:2px dashed #fff9!important;
+  box-shadow:inset 0 1px 2px #0005,0 1px 1px #fff5!important;
+}
+#deckPanel .table>.chip-rows .poker-chip:after{
+  content:""!important;position:absolute!important;left:12%!important;top:9%!important;
+  width:42%!important;height:22%!important;border-radius:50%!important;
+  background:linear-gradient(180deg,#ffffff85,#ffffff00)!important;
+  transform:rotate(-28deg)!important;filter:blur(.4px)!important;
+}
+#deckPanel .table>.chip-rows .poker-chip.black{background:radial-gradient(circle at 34% 27%,#777 0%,#303030 38%,#111 72%,#050505 100%)!important;border-color:#a9a9a9!important}
+#deckPanel .table>.chip-rows .poker-chip.white{background:radial-gradient(circle at 34% 27%,#fff 0%,#eee 42%,#c8c8c8 76%,#999 100%)!important;border-color:#e4e0d4!important}
+#deckPanel .table>.chip-rows .poker-chip.green{background:radial-gradient(circle at 34% 27%,#a5f0bd 0%,#399b62 42%,#17623a 76%,#0c3b24 100%)!important;border-color:#b4d7b9!important}
+#deckPanel .table>.chip-rows .poker-chip.blue{background:radial-gradient(circle at 34% 27%,#b5e4ff 0%,#438acb 42%,#1d5792 76%,#10365f 100%)!important;border-color:#b4d2e8!important}
+#deckPanel .table>.chip-rows .poker-chip.red{background:radial-gradient(circle at 34% 27%,#ffb2a5 0%,#d84c4b 42%,#9b222d 76%,#5d101b 100%)!important;border-color:#e3b0a6!important}
+#deckPanel .table>.chip-rows .poker-chip.yellow{background:radial-gradient(circle at 34% 27%,#fff4b8 0%,#e4b94e 42%,#b17b25 76%,#704713 100%)!important;border-color:#f0d99b!important}
 </style>
 </head>
-<body data-kabu-build="2026-12-25-J-six-chip-rows">
+<body data-kabu-build="2026-12-25-K-3d-chips-2x3">
 <div id="introSplash" aria-label="Главное меню KABU">
  <div class="menu-art-stage">
   <img class="menu-art" src="1798128057226.jpg?v=20261225" alt="Главное меню KABU">
@@ -568,7 +583,7 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 <div class="mode-row"><label class="muted" for="difficulty">Сложность компьютера</label><select id="difficulty"><option value="easy">Лёгкая</option><option value="normal" selected>Средняя</option><option value="hard">Сложная</option></select></div>
 <div class="mode-row"><div><h2 style="margin:0">Новая партия</h2><div class="muted">Выбери количество участников</div></div><div class="row"><label class="muted">Игроки</label><select id="count"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><button class="gold" id="new">Начать</button></div></div>
 </section>
-<div class="game-viewport" id="gameViewport"><section id="tableRoom" class="game-stage table-stage" aria-label="Игровой стол KABU"><section class="panel" id="scorePanel"><div class="top-hud" aria-label="Панель управления"><button id="btnBackToMenu" class="hud-icon-btn" type="button" aria-label="В меню" title="В меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 7-7m-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="gameOpenSettings" class="hud-icon-btn" type="button" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0-5v2m0 13.6v2m9-8.8h-2m-14 0H3m15.36-6.36-1.42 1.42M7.06 16.94l-1.42 1.42m12.72 0-1.42-1.42M7.06 7.06 5.64 5.64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button id="hudScore" class="score-pill" type="button" aria-label="Открыть счёт" title="Открыть счёт">СЧЁТ · нажмите для просмотра</button><span class="round-pill" id="round">Раунд 1</span><button id="gameOpenChat" class="hud-icon-btn" type="button" aria-label="Чат" title="Чат"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3v-14Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13.5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><button class="score-open" id="openScore" type="button" aria-label="Открыть счёт" tabindex="-1"></button><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section><section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted pile-caption">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="chip-rows" aria-label="Шесть рядов покерных фишек"><div class="chip-row"><span class="poker-chip black"></span></div><div class="chip-row"><span class="poker-chip white"></span></div><div class="chip-row"><span class="poker-chip green"></span></div><div class="chip-row"><span class="poker-chip blue"></span></div><div class="chip-row"><span class="poker-chip red"></span></div><div class="chip-row"><span class="poker-chip yellow"></span></div></div><div class="pile"><span class="muted pile-caption">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
+<div class="game-viewport" id="gameViewport"><section id="tableRoom" class="game-stage table-stage" aria-label="Игровой стол KABU"><section class="panel" id="scorePanel"><div class="top-hud" aria-label="Панель управления"><button id="btnBackToMenu" class="hud-icon-btn" type="button" aria-label="В меню" title="В меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 7-7m-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="gameOpenSettings" class="hud-icon-btn" type="button" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0-5v2m0 13.6v2m9-8.8h-2m-14 0H3m15.36-6.36-1.42 1.42M7.06 16.94l-1.42 1.42m12.72 0-1.42-1.42M7.06 7.06 5.64 5.64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button id="hudScore" class="score-pill" type="button" aria-label="Открыть счёт" title="Открыть счёт">СЧЁТ · нажмите для просмотра</button><span class="round-pill" id="round">Раунд 1</span><button id="gameOpenChat" class="hud-icon-btn" type="button" aria-label="Чат" title="Чат"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3v-14Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13.5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><button class="score-open" id="openScore" type="button" aria-label="Открыть счёт" tabindex="-1"></button><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section><section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted pile-caption">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="chip-rows" aria-label="Шесть круглых покерных фишек в два ряда"><div class="chip-row"><span class="poker-chip black"></span><span class="poker-chip white"></span><span class="poker-chip green"></span></div><div class="chip-row"><span class="poker-chip blue"></span><span class="poker-chip red"></span><span class="poker-chip yellow"></span></div></div><div class="pile"><span class="muted pile-caption">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
 <section class="panel" id="handPanel"><div class="row"><h2 id="handTitle">Твои карты</h2><span class="muted" id="handScore">Очки: —</span></div><div class="hint" id="hint">Твой ход: возьми карту из колоды или открытого сброса. Новая карта из колоды видна только тебе. Затем выбери одну свою карту для замены или сбрось новую карту.</div><button id="peek" class="memory-peek-pill" type="button">Посмотреть нижние 2</button><div class="hand" id="hand"></div><div class="draw-area" id="drawArea"><div class="draw-note">ТВОЯ ВЗЯТАЯ КАРТА — ВИДНА ТОЛЬКО ТЕБЕ</div><div class="card" id="drawnCard">—</div><button class="gold" id="discardDrawnBtn">Сбросить взятую карту</button></div><div class="btns"><button id="restart">Новая игра</button><button id="draw">Взять из колоды</button><button id="take">Взять сброс</button><button class="gold" id="kabu">Объявить KABU</button><button id="infiltrate">Вклиниться</button><button id="skipInfiltrate" disabled>Пропустить</button></div></section>
 <div id="kabuFx" aria-live="polite"></div><div id="particleLayer"></div><div id="drawnCardToast" class="drawn-card-toast" role="status" aria-live="polite" aria-hidden="true"><div class="drawn-toast-card"><span class="drawn-toast-label">ВЗЯТАЯ КАРТА</span><span id="drawnToastPreview" class="drawn-toast-preview">—</span><span id="drawnToastHint" class="drawn-toast-hint">Выбери действие с картой.</span><button id="drawnToastTake" class="gold" type="button">Обменять</button><button id="drawnToastDiscard" type="button">Сбросить</button></div></div><div id="memoryToast" class="memory-toast" role="status" aria-live="polite"><span>Запомните 2 нижние карты</span><button id="rememberBtn" type="button">ЗАПОМНИЛ</button><div class="memory-progress" aria-hidden="true"></div></div><div id="chatPanel" aria-label="Чат игроков"><div class="row"><b style="color:#f3d18a">💬 Чат KABU · офлайн</b><button id="closeChat">✕</button></div><div class="hint" style="font-size:10px">Пиши любые сообщения до 300 символов. Нажми ➤ или Enter для отправки. У каждого компьютера свой характер и манера общения.</div><div class="quick-phrases"><button data-phrase="Хороший ход!">Хороший ход!</button><button data-phrase="Попался!">Попался!</button><button data-phrase="Не повезло!">Не повезло!</button><button data-phrase="Кабу!">Кабу!</button><button data-phrase="Удачи!">Удачи!</button></div><div class="reaction-picker" id="chatEmojis"><button data-emoji="😂">😂</button><button data-emoji="😎">😎</button><button data-emoji="😡">😡</button><button data-emoji="😱">😱</button><button data-emoji="👍">👍</button><button data-emoji="❤️">❤️</button><button data-emoji="🤔">🤔</button><button data-emoji="🔥">🔥</button></div><div id="chatLog" aria-live="polite"><div class="chat-line"><b>KABU:</b> Добро пожаловать за игровой стол!</div></div><div id="chatComposer"><input id="chatInput" type="text" inputmode="text" autocomplete="off" maxlength="300" aria-label="Текст сообщения" placeholder="Напиши своё сообщение…"><button class="gold" id="sendChat">➤</button></div></div>
 <div id="settingsPanel"><div class="row"><b style="color:#f3d18a">⚙️ Настройки эффектов</b><button id="closeSettings">✕</button></div><label>Громкость звуков <input id="sfxVolume" type="range" min="0" max="100" value="75"></label><label>Фоновая музыка <input id="musicVolume" type="range" min="0" max="100" value="65"></label><label>Анимации <input id="motionToggle" type="checkbox" checked></label><button id="soundToggle" type="button">♫ Звук: вкл.</button><button id="gameBackMenu" type="button" aria-label="Вернуться в главное меню">← В МЕНЮ</button><div class="hint">Музыка усилена. Настройки громкости действуют сразу; звук включается после первого касания экрана.</div></div>
