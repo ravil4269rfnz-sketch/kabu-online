@@ -901,7 +901,7 @@ body.game-active #drawArea{background:linear-gradient(145deg,#123b30,#0a211a)!im
 
 /* KABU — clean rebuilt table layout */
 body.game-active{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;margin:0!important;background:#081b15!important;color:#f8e8c6!important}
-body.game-active #introSplash{display:none!important;visibility:hidden!important;pointer-events:none!important}body.game-active header,body.game-active main>section:first-child,body.game-active .guide-panel{display:none!important}
+body.game-active #introSplash{display:none!important;visibility:hidden!important;pointer-events:none!important} body.game-active #deckPanel .table .pile{z-index:2!important}body.game-active header,body.game-active main>section:first-child,body.game-active .guide-panel{display:none!important}
 body.game-active main{position:relative!important;display:block!important;width:100%!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 45%,#176044 0%,#0d4935 58%,#061c16 100%)!important}
 body.game-active main:before{content:"";position:absolute;inset:3.5% 2.5% 4%;border:clamp(7px,1.8vw,14px) solid #49301d;border-radius:48%/43%;box-shadow:inset 0 0 0 2px #d7b66e,inset 0 0 0 7px #80552d,0 8px 25px #000b;background:radial-gradient(ellipse at 50% 43%,#176747 0%,#0c5039 65%,#073525 100%);pointer-events:none}
 body.game-active main:after{content:"";position:absolute;inset:7% 6% 8%;border:1px solid #d8b66c66;border-radius:48%/43%;pointer-events:none}
@@ -1940,13 +1940,18 @@ body.game-active #players .player-personality{display:none!important}
 body.game-active #players .seat-cards{display:grid!important;grid-template-columns:repeat(2,12px)!important;grid-template-rows:repeat(2,16px)!important;justify-content:center!important;gap:2px!important;margin:3px auto 0!important}
 body.game-active #players .seat-card{display:block!important;width:12px!important;height:16px!important;border:1px solid #e2bd79!important;border-radius:3px!important;background:repeating-linear-gradient(45deg,#173f68 0 3px,#28618b 3px 6px)!important}
 body.game-active #deckPanel{z-index:5!important;pointer-events:none!important}
-body.game-active #deckPanel .table{display:flex!important;position:absolute!important;left:50%!important;top:46%!important;transform:translate(-50%,-50%)!important;justify-content:center!important;align-items:center!important;gap:clamp(22px,7vw,58px)!important;width:72%!important;margin:0!important;padding:0!important}
+body.game-active #deckPanel .table{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important}
+ body.game-active #deckPanel .pile{display:grid!important;position:absolute!important;top:49.5%!important;justify-items:center!important;gap:0!important;min-width:0!important;transform:translate(-50%,-50%)!important}
+ body.game-active #deckPanel .pile:first-child{left:35%!important}
+ body.game-active #deckPanel .pile:last-child{left:65%!important}
+ body.game-active #deckPanel .pile .muted{display:none!important}
+ body.game-active #deckPanel .pile .card{width:clamp(42px,12vw,66px)!important;height:clamp(58px,17vw,92px)!important;aspect-ratio:.72!important;border:2px solid #d8b36e!important;border-radius:5px!important;font-size:clamp(12px,2.5vw,20px)!important;box-shadow:0 4px 9px #0009!important}
 body.game-active #deckPanel .pile{display:grid!important;justify-items:center!important;gap:3px!important;min-width:0!important}
 body.game-active #deckPanel .pile .muted{color:#f2d392!important;font:900 clamp(7px,1.2vw,11px) Georgia,serif!important;text-shadow:0 2px 3px #000!important}
 body.game-active #deckPanel .pile .card{display:grid!important;place-items:center!important;width:clamp(38px,10vw,72px)!important;height:auto!important;aspect-ratio:.72!important;border:2px solid #d8b36e!important;border-radius:5px!important;font-size:clamp(12px,2.5vw,20px)!important;box-shadow:0 5px 10px #000b!important}
 body.game-active #deckPanel .pile:first-child .card{background:repeating-linear-gradient(45deg,#173f68 0 4px,#28618b 4px 8px)!important;color:#fff!important}
 body.game-active #deckPanel .pile:last-child .card{background:linear-gradient(145deg,#fff8e8,#d8c9a8)!important;color:#20170e!important}
-body.game-active #deckPanel #msg{position:absolute!important;left:50%!important;top:56%!important;transform:translateX(-50%)!important;width:76%!important;margin:0!important;padding:3px 5px!important;border:1px solid #b99556!important;border-radius:5px!important;background:#24160dcc!important;color:#fff0ca!important;font-size:clamp(8px,1.3vw,12px)!important;text-align:center!important;pointer-events:none!important}
+body.game-active #deckPanel #msg{position:absolute!important;left:50%!important;top:58%!important;transform:translateX(-50%)!important;width:70%!important;margin:0!important;padding:3px 5px!important;border:1px solid #b99556!important;border-radius:5px!important;background:#24160dcc!important;color:#fff0ca!important;font-size:clamp(8px,1.3vw,12px)!important;text-align:center!important;pointer-events:none!important}
 body.game-active #handPanel{z-index:8!important;pointer-events:none!important}
 body.game-active #handPanel>.row,
 body.game-active #handPanel>.hint{display:none!important}
