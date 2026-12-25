@@ -1058,4 +1058,211 @@ body.game-active #tableRoom #players .bot-seat .seat-card .position-token{
  }
  body.game-active #tableRoom #players .player-avatar{width:35px!important;height:35px!important}
 }
+
+/* KABU premium felt/card correction — gameplay only; menu and round logic untouched. */
+body.game-active #tableRoom #deckPanel{overflow:visible!important}
+body.game-active #tableRoom #deckPanel .pile{
+  top:42.2%!important;
+  width:10.2%!important;
+  gap:0!important;
+  overflow:visible!important;
+}
+body.game-active #tableRoom #deckPanel .pile:first-child{left:34%!important}
+body.game-active #tableRoom #deckPanel .pile:last-child{left:66%!important}
+body.game-active #tableRoom #deckPanel .pile>.pile-caption{
+  display:block!important;
+  position:absolute!important;
+  top:calc(100% + 8px)!important;
+  bottom:auto!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:max-content!important;
+  max-width:42vw!important;
+  padding:4px 7px!important;
+  border:1px solid #927342!important;
+  border-radius:5px!important;
+  background:linear-gradient(180deg,#17251d 0%,#09140f 100%)!important;
+  color:#e8d7ad!important;
+  font-size:clamp(7px,1.7vw,10px)!important;
+  font-weight:900!important;
+  line-height:1.2!important;
+  letter-spacing:.055em!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  text-shadow:0 1px 3px #000!important;
+  box-shadow:inset 0 1px 0 #ffffff20,0 3px 7px #000a!important;
+  z-index:12!important;
+  pointer-events:none!important;
+}
+body.game-active #tableRoom #deckPanel #deckN{
+  display:block!important;
+  position:absolute!important;
+  top:-9px!important;
+  right:-9px!important;
+  left:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  width:max-content!important;
+  min-width:0!important;
+  padding:3px 6px!important;
+  border:1px solid #f5d995!important;
+  border-radius:9px!important;
+  background:linear-gradient(145deg,#382812,#120d08)!important;
+  color:#ffe9b5!important;
+  font-size:clamp(7px,1.55vw,9px)!important;
+  font-weight:950!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+  text-shadow:0 1px 3px #000!important;
+  box-shadow:0 2px 0 #8d672f,0 4px 8px #000c,inset 0 1px 0 #fff3!important;
+  z-index:20!important;
+}
+/* Keep the player's 2×2 hand below the piles and their captions. */
+body.game-active #tableRoom #hand{
+  top:63%!important;
+  width:22.5%!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:none!important;
+  grid-auto-rows:auto!important;
+  gap:4px!important;
+  align-items:start!important;
+  justify-items:stretch!important;
+}
+body.game-active #tableRoom #hand .slot{
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:5/7!important;
+  transform:none!important;
+}
+body.game-active #tableRoom #hand .slot .card{
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  height:100%!important;
+  margin:0!important;
+}
+body.game-active #tableRoom #players .human-seat .player-avatar{
+  width:58%!important;
+  max-width:150px!important;
+}
+/* Physical K-backed card: pressed linen texture, gold foil edge and layered card stock. */
+body.game-active #tableRoom .card.back{
+  position:relative!important;
+  border:1px solid #f1d38c!important;
+  background-color:#102b40!important;
+  background-image:
+    radial-gradient(ellipse at 24% 12%,#ffffff22 0%,transparent 42%),
+    repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,#00000008 0 1px,transparent 1px 4px),
+    linear-gradient(145deg,#28516a 0%,#102f49 42%,#081b2c 100%)!important;
+  background-blend-mode:screen,soft-light,soft-light,normal!important;
+  box-shadow:
+    0 1px 0 #e8ca83,
+    0 2px 0 #76552b,
+    0 3px 0 #d6b46e,
+    0 5px 0 #3a2818,
+    0 8px 5px #0009,
+    0 15px 24px #000b,
+    inset 0 1px 0 #fff8,
+    inset 0 0 0 2px #f3d78b55,
+    inset 0 0 16px #020d18aa!important;
+}
+body.game-active #tableRoom .card.back:before{
+  inset:4px!important;
+  border:1px solid #f4d995!important;
+  border-radius:3px!important;
+  background:
+    radial-gradient(circle at 30% 18%,#ffffff12 0 1px,transparent 1.4px),
+    repeating-linear-gradient(45deg,transparent 0 4px,#f1d38b20 4px 5px),
+    linear-gradient(135deg,#ffffff08,transparent 45%,#00000018)!important;
+  box-shadow:inset 0 0 0 1px #071b2b99,0 0 4px #f0d28a33!important;
+}
+body.game-active #tableRoom .card.back:after{
+  text-shadow:0 2px 2px #030a10,0 0 8px #f4d58a88!important;
+  filter:drop-shadow(0 1px 1px #000b)!important;
+}
+/* The discard is a real ivory-faced card, not a floating label or numbered token. */
+body.game-active #tableRoom #topDiscard{
+  overflow:hidden!important;
+  border:1px solid #e4d4b4!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,#ffffff 0%,transparent 54%),
+    linear-gradient(145deg,#fffdf5 0%,#f2ead9 58%,#e8dfcd 100%)!important;
+  color:#201a13!important;
+  box-shadow:
+    0 1px 0 #d5c39d,
+    0 2px 0 #8c7959,
+    0 3px 0 #f7efdd,
+    0 5px 0 #66553c,
+    0 8px 6px #0009,
+    0 15px 24px #000c,
+    inset 0 1px 0 #ffffff!important;
+  filter:drop-shadow(0 0 5px #39b77b55)!important;
+}
+body.game-active #tableRoom #topDiscard:before{
+  inset:4px!important;
+  z-index:1!important;
+  border:1px solid #c9b995!important;
+  border-radius:3px!important;
+  box-shadow:inset 0 0 0 1px #fff9!important;
+}
+body.game-active #tableRoom #topDiscard:after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  background:linear-gradient(118deg,transparent 0 35%,#ffffff35 48%,transparent 61%),linear-gradient(180deg,#ffffff22,transparent 24%,transparent 82%,#b9a98218)!important;
+}
+body.game-active #tableRoom #topDiscard .card-corner,
+body.game-active #tableRoom #topDiscard .card-center{
+  position:relative!important;
+  z-index:2!important;
+  color:inherit!important;
+}
+body.game-active #tableRoom #topDiscard .card-corner{
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-weight:900!important;
+  letter-spacing:-.04em!important;
+  text-shadow:0 1px 0 #ffffff!important;
+}
+body.game-active #tableRoom #topDiscard .card-center{
+  font-family:Georgia,"Times New Roman",serif!important;
+  text-shadow:0 1px 0 #ffffff,0 1px 2px #b8aa8c!important;
+}
+body.game-active #tableRoom #topDiscard.red{color:#a91f2b!important}
+body.game-active #tableRoom #topDiscard .position-token{display:none!important}
+/* Opponent cards receive the same edge highlights, contact shadow and card-stock layers. */
+body.game-active #tableRoom #players .bot-seat .seat-card{
+  border:1px solid #f0d18a!important;
+  box-shadow:
+    0 1px 0 #d5b16b,
+    0 2px 0 #604322,
+    0 3px 0 #c5a15d,
+    0 5px 8px #000b,
+    0 9px 13px #0009,
+    inset 0 1px 0 #fff7,
+    inset 0 0 0 2px #d8b66b55,
+    inset 0 0 10px #061525aa!important;
+}
+body.game-active #tableRoom #players .bot-seat .seat-card:before{
+  border-color:#f5dda0!important;
+  background:
+    radial-gradient(circle at 28% 16%,#ffffff18 0 1px,transparent 1.5px),
+    repeating-linear-gradient(45deg,transparent 0 4px,#f1d38b24 4px 5px),
+    linear-gradient(135deg,#ffffff0a,transparent 55%,#00000022)!important;
+}
+@media(max-width:420px){
+  body.game-active #tableRoom #deckPanel .pile{top:42%!important;width:10.5%!important}
+  body.game-active #tableRoom #hand{top:62.5%!important;width:21.5%!important;gap:3px!important}
+  body.game-active #tableRoom #players .human-seat .player-avatar{width:54%!important}
+  body.game-active #tableRoom #deckPanel .pile>.pile-caption{
+    top:calc(100% + 7px)!important;
+    max-width:43vw!important;
+    padding:3px 5px!important;
+    font-size:clamp(7px,1.65vw,9px)!important;
+  }
+}
 </style></body></html>
