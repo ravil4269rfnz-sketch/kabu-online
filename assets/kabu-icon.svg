@@ -1,20 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".28" stop-color="#d99a27"/><stop offset=".55" stop-color="#fff1a0"/><stop offset=".8" stop-color="#a96612"/><stop offset="1" stop-color="#ffe28a"/></linearGradient>
- <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#102b50"/><stop offset="1" stop-color="#031329"/></linearGradient>
- <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7770"/><stop offset="1" stop-color="#8d0716"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ae"/><stop offset=".32" stop-color="#d99b32"/><stop offset=".58" stop-color="#fff0a0"/><stop offset="1" stop-color="#9b5e16"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#12345c"/><stop offset="1" stop-color="#04152d"/></linearGradient>
+ <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7770"/><stop offset="1" stop-color="#8e1020"/></linearGradient>
 </defs>
-<rect width="512" height="512" rx="82" fill="#020812"/>
-<rect x="13" y="13" width="486" height="486" rx="72" fill="url(#bg)" stroke="url(#gold)" stroke-width="12"/>
-<rect x="29" y="29" width="454" height="454" rx="59" fill="none" stroke="#bd8428" stroke-width="3"/>
-<path d="M76 385 Q38 265 87 153 Q111 108 145 145 Q177 173 206 128 Q256 80 306 128 Q335 173 367 145 Q402 108 425 153 Q474 265 436 385 Q401 454 256 458 Q111 454 76 385Z" fill="#061a33" stroke="url(#gold)" stroke-width="8"/>
-<path d="M114 169 L145 114 L183 155 L222 91 L256 142 L290 91 L329 155 L367 114 L398 169 L382 181 Q256 218 130 181Z" fill="url(#gold)" stroke="#7d4b0e" stroke-width="5" stroke-linejoin="round"/>
-<path d="M145 114 L145 79 L171 111 M222 91 L222 53 L256 91 L290 53 L290 91 M367 114 L367 79 L341 111" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="url(#red)" stroke="#6e1018" stroke-width="3"><path d="M256 111 l13 16 -13 17 -13 -17Z"/><path d="M166 145 l10 12 -10 13 -10 -13Z"/><path d="M346 145 l10 12 -10 13 -10 -13Z"/></g>
-<path d="M102 200 Q256 246 410 200" fill="none" stroke="url(#gold)" stroke-width="6"/>
-<text x="256" y="377" text-anchor="middle" font-family="Georgia,serif" font-size="280" font-weight="bold" fill="#000814" opacity=".6" filter="url(#shadow)">K</text>
-<text x="256" y="367" text-anchor="middle" font-family="Georgia,serif" font-size="280" font-weight="bold" fill="url(#gold)" stroke="#74450e" stroke-width="4" paint-order="stroke">K</text>
-<path d="M210 410 Q256 438 302 410" fill="none" stroke="url(#gold)" stroke-width="5"/>
-<path d="M256 400 l17 22 -17 22 -17 -22Z" fill="url(#red)" stroke="url(#gold)" stroke-width="5"/>
+<rect width="512" height="512" rx="112" fill="url(#b)"/>
+<rect x="15" y="15" width="482" height="482" rx="100" fill="none" stroke="url(#g)" stroke-width="11"/>
+<rect x="31" y="31" width="450" height="450" rx="87" fill="none" stroke="#9b6b28" stroke-width="2"/>
+<path d="M105 398 Q77 321 91 224 Q101 158 145 172 Q174 181 205 145 Q256 103 307 145 Q338 181 367 172 Q411 158 421 224 Q435 321 407 398 Q365 443 256 449 Q147 443 105 398Z" fill="#071a32" stroke="url(#g)" stroke-width="8"/>
+<path d="M150 166 L165 111 L211 151 L256 91 L301 151 L347 111 L362 166 Q256 198 150 166Z" fill="url(#g)" stroke="#855313" stroke-width="5" stroke-linejoin="round"/>
+<path d="M165 111 L165 82 L190 115 M256 91 L256 55 L256 91 M347 111 L347 82 L322 115" fill="none" stroke="url(#g)" stroke-width="11" stroke-linecap="round"/>
+<path d="M256 126 l13 17 -13 17 -13 -17Z M190 143 l9 11 -9 11 -9 -11Z M322 143 l9 11 -9 11 -9 -11Z" fill="url(#r)" stroke="#71301c" stroke-width="3"/>
+<path d="M128 199 Q256 233 384 199" fill="none" stroke="url(#g)" stroke-width="5"/>
+<text x="256" y="367" text-anchor="middle" font-family="Georgia,serif" font-size="248" font-weight="bold" fill="url(#g)" stroke="#75450e" stroke-width="5" paint-order="stroke">K</text>
+<path d="M222 411 L256 390 L290 411 L256 443Z" fill="url(#r)" stroke="url(#g)" stroke-width="5"/>
 </svg>
