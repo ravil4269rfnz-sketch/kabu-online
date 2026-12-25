@@ -728,4 +728,8 @@ body.game-active #hand .card:not(.back){overflow:hidden!important}
 #players .player[data-react-player="0"] .player-avatar{width:72%!important;max-width:188px!important;margin:0 auto!important}
 #players .player[data-react-player="0"] b{position:absolute!important;top:76%!important;left:50%!important;transform:translateX(-50%)!important;white-space:nowrap!important}
 #players .player[data-react-player="0"] small{position:absolute!important;top:86%!important;left:50%!important;transform:translateX(-50%)!important;white-space:nowrap!important}
+
+/* Render exactly one gold K on every card back (the markup's fallback letter is visually suppressed). */
+body.game-active .card.back{font-size:0!important}
+body.game-active .card.back:after{font-size:clamp(16px,2.2vw,23px)!important}
 </style></body></html>
