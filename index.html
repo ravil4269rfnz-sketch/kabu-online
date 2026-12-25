@@ -1804,5 +1804,20 @@ body.game-active main{
  #btnBackToMenu{left:11%!important}
  #hudScore.hitbox-score{font-size:clamp(7px,2vw,9px)!important}
 }
+
+/* Не оставляем внешнюю док-панель поверх стола; чат работает через HUD-hitbox. */
+body.game-active #socialDock{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.game-active #tableRoom #gameOpenChat.hitbox-chat{
+ display:grid!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;z-index:45!important;
+}
+body.game-active #tableRoom #gameOpenSettings.hitbox-settings{
+ display:grid!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;z-index:45!important;
+}
+body.game-active #tableRoom #hudScore.hitbox-score{
+ display:grid!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;z-index:45!important;
+}
 </style>
 </body></html>
