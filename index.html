@@ -48,6 +48,21 @@ body{background:radial-gradient(ellipse at center,#142b3d 0,#071321 78%)}main{ma
 }@media(max-width:390px) and (max-height:760px){
 }@media(max-width:900px){html,body{width:100%;height:100%;margin:0;overflow:hidden}
 }
+
+/* KABU: accessible discard-pile actions and compact top-bar navigation. */
+#deckPanel .pile-caption{pointer-events:none!important}
+#topDiscard.is-interactive{cursor:pointer;touch-action:manipulation;outline:2px solid #f4cc78;outline-offset:3px;box-shadow:0 0 0 4px #f4cc7830,0 0 22px #f4cc7890,0 7px 18px #0009}
+#topDiscard.is-drop-target{border-color:#ffe39a;animation:discardTargetPulse 1.15s ease-in-out infinite}
+#topDiscard.is-interactive:active{transform:translateY(2px) scale(.97)}
+#topDiscard:not(.is-interactive){cursor:default}
+#hand .card.infiltration-selected{outline:3px solid #f4cc78;outline-offset:3px;box-shadow:0 0 18px #f4cc78aa}
+@keyframes discardTargetPulse{0%,100%{box-shadow:0 0 0 3px #f4cc7830,0 0 14px #f4cc7860,0 7px 18px #0009}50%{box-shadow:0 0 0 6px #f4cc7860,0 0 26px #ffe39acc,0 7px 18px #0009}}
+.score-topline{gap:8px;flex-wrap:nowrap!important}
+.round-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto}
+.round-actions #round{white-space:nowrap}
+#btnTopChat,#btnBackToMenu{min-width:34px;min-height:34px;padding:5px 8px!important;border:1px solid #d9b56d88;border-radius:9px;background:linear-gradient(145deg,#243e55,#101e2d);color:#f5d995;font-size:14px;line-height:1}
+#btnBackToMenu{font-size:17px;font-weight:900}
+@media(max-width:390px){.score-topline .score-open{font-size:10px;padding:8px 6px}.round-actions{gap:4px}#btnTopChat,#btnBackToMenu{min-width:31px;min-height:32px;padding:4px 6px!important}#round{font-size:10px}}
 </style>
 
 
@@ -95,7 +110,7 @@ body{background:radial-gradient(ellipse at center,#142b3d 0,#071321 78%)}main{ma
 <div class="mode-row"><label class="muted" for="difficulty">Сложность компьютера</label><select id="difficulty"><option value="easy">Лёгкая</option><option value="normal" selected>Средняя</option><option value="hard">Сложная</option></select></div>
 <div class="mode-row"><div><h2 style="margin:0">Новая партия</h2><div class="muted">Выбери количество участников</div></div><div class="row"><label class="muted">Игроки</label><select id="count"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><button class="gold" id="new">Начать</button></div></div>
 </section>
-<div class="game-viewport" id="gameViewport"><section id="tableRoom" class="game-stage" aria-label="Игровой стол KABU"><img id="gameplayBackground" src="./1798175588518.jpg?v=kabu-approved-canvas-20261225-4" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:0;pointer-events:none"><section class="panel" id="scorePanel"><div class="row"><button class="gold score-open" id="openScore" type="button">📊 СЧЁТ · нажми, чтобы посмотреть</button><span class="muted" id="round">Раунд 1</span></div><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section><section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted pile-caption">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="pile"><span class="muted pile-caption">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
+<div class="game-viewport" id="gameViewport"><section id="tableRoom" class="game-stage" aria-label="Игровой стол KABU"><img id="gameplayBackground" src="./1798175588518.jpg?v=kabu-approved-canvas-20261225-4" alt="" aria-hidden="true" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:0;pointer-events:none"><section class="panel" id="scorePanel"><div class="row score-topline"><button class="gold score-open" id="openScore" type="button">📊 СЧЁТ · нажми, чтобы посмотреть</button><div class="round-actions"><span class="muted" id="round">Раунд 1</span><button id="btnTopChat" type="button" aria-label="Открыть чат" title="Чат">💬</button><button id="btnBackToMenu" type="button" aria-label="Вернуться в главное меню" title="В меню">←</button></div></div><div class="players table-seats" id="players"></div><div class="history" id="history"></div></section><section class="panel" id="deckPanel"><div class="table"><div class="pile"><span class="muted pile-caption">ЗАКРЫТАЯ КОЛОДА</span><div class="card back">K</div><span class="muted" id="deckN">54 карты</span></div><div class="pile"><span class="muted pile-caption">ОТКРЫТЫЙ СБРОС</span><div class="card" id="topDiscard">—</div><span class="muted">Верхняя карта</span></div></div><div class="msg" id="msg">Нажми «Новая игра».</div></section>
 <section class="panel" id="handPanel"><div class="row"><h2 id="handTitle">Твои карты</h2><span class="muted" id="handScore">Очки: —</span></div><div class="hint" id="hint">Твой ход: возьми карту из колоды или открытого сброса. Новая карта из колоды видна только тебе. Затем выбери одну свою карту для замены или сбрось новую карту.</div><div class="hand" id="hand"></div><div class="draw-area" id="drawArea"><div class="draw-note">ТВОЯ ВЗЯТАЯ КАРТА — ВИДНА ТОЛЬКО ТЕБЕ</div><div class="card" id="drawnCard">—</div><button class="gold" id="discardDrawnBtn">Сбросить взятую карту</button></div><div class="btns"><button id="restart">Новая игра</button><button id="peek">Посмотреть нижние 2</button><button id="draw">Взять из колоды</button><button id="take">Взять сброс</button><button class="gold" id="kabu">Объявить KABU</button><button id="infiltrate">Вклиниться</button><button id="skipInfiltrate" disabled>Пропустить</button></div></section>
 <div id="kabuFx" aria-live="polite"></div><div id="particleLayer"></div><div id="memoryToast" class="memory-toast" role="status" aria-live="polite"><span>Запомните 2 нижние карты</span><button id="rememberBtn" type="button">ЗАПОМНИЛ</button><div class="memory-progress" aria-hidden="true"></div></div><button id="gameOpenSettings" type="button" aria-label="Настройки"></button><button id="gameOpenChat" type="button" aria-label="Чат"></button>
 <div id="chatPanel" aria-label="Чат игроков"><div class="row"><b style="color:#f3d18a">💬 Чат KABU · офлайн</b><button id="closeChat">✕</button></div><div class="hint" style="font-size:10px">Пиши любые сообщения до 300 символов. Нажми ➤ или Enter для отправки. У каждого компьютера свой характер и манера общения.</div><div class="quick-phrases"><button data-phrase="Хороший ход!">Хороший ход!</button><button data-phrase="Попался!">Попался!</button><button data-phrase="Не повезло!">Не повезло!</button><button data-phrase="Кабу!">Кабу!</button><button data-phrase="Удачи!">Удачи!</button></div><div class="reaction-picker" id="chatEmojis"><button data-emoji="😂">😂</button><button data-emoji="😎">😎</button><button data-emoji="😡">😡</button><button data-emoji="😱">😱</button><button data-emoji="👍">👍</button><button data-emoji="❤️">❤️</button><button data-emoji="🤔">🤔</button><button data-emoji="🔥">🔥</button></div><div id="chatLog" aria-live="polite"><div class="chat-line"><b>KABU:</b> Добро пожаловать за игровой стол!</div></div><div id="chatComposer"><input id="chatInput" type="text" inputmode="text" autocomplete="off" maxlength="300" aria-label="Текст сообщения" placeholder="Напиши своё сообщение…"><button class="gold" id="sendChat">➤</button></div></div>
@@ -164,19 +179,26 @@ function closeRulesBook(){$('rulesBook').classList.remove('show');$('rulesBook')
 $('closeRules').addEventListener('click',closeRulesBook);$('rulesDone').addEventListener('click',closeRulesBook);
 $('introCount').addEventListener('change',e=>{$('count').value=e.target.value});
 $('introEnter').addEventListener('click',()=>{$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';start();window.scrollTo({top:0,behavior:'auto'})},950)});
-$('gameBackMenu').addEventListener('click',()=>{
- if(document.body.classList.contains('game-active') && players.length && !confirm('Вернуться в главное меню? Текущая партия будет прервана.')) return;
- ++kabuGameRunId;kabuCancelInitialDeal();kabuCancelPeek();kabuCancelTurnTimers();clearInfiltrationTimer();pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;phase='setup';drawn=null;drawnSource=null;
- closeModal();
- $('settingsPanel').classList.remove('show');
- $('chatPanel').classList.remove('show');
- placeGamePanels(false);
- document.body.classList.remove('game-active');
- $('introSplash').style.display='flex';
- $('introSplash').classList.remove('dismiss');
- window.scrollTo({top:0,behavior:'instant'});
- startAmbientMusic();
-});$('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
+function returnToMainMenu(){
+ if(document.body.classList.contains('game-active')&&players.length&&!confirm('Вернуться в главное меню? Текущая партия будет прервана.'))return;
+ ++kabuGameRunId;kabuCancelInitialDeal();kabuCancelPeek();kabuCancelTurnTimers();clearInfiltrationTimer();
+ if(typeof leaveOnlineRoom==='function'){try{leaveOnlineRoom()}catch(e){console.warn('leaveOnlineRoom:',e)}}
+ if(typeof stopMenuMusicBeforeOnline==='function'){try{stopMenuMusicBeforeOnline()}catch(e){}}
+ if(typeof KabuMenuSynth!=='undefined'&&KabuMenuSynth&&typeof KabuMenuSynth.stop==='function'){try{KabuMenuSynth.stop()}catch(e){}}
+ if(typeof stopAmbientMusic==='function')stopAmbientMusic();
+ if(typeof kabuClearScheduledWork==='function')kabuClearScheduledWork();
+ pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;selectedInfiltrationSlot=null;actionLock=false;
+ phase='setup';drawn=null;drawnSource=null;selected=-1;
+ closeModal();$('settingsPanel').classList.remove('show');$('chatPanel').classList.remove('show');
+ placeGamePanels(false);document.body.classList.remove('game-active');
+ $('introSplash').style.display='flex';$('introSplash').classList.remove('dismiss');
+ window.scrollTo({top:0,behavior:'instant'});startAmbientMusic();
+}
+$('btnBackToMenu').addEventListener('click',returnToMainMenu);
+$('btnTopChat').addEventListener('click',()=>$('gameOpenChat').click());
+$('topDiscard').addEventListener('click',handleDiscardPileClick);
+$('topDiscard').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&$('topDiscard').classList.contains('is-interactive')){e.preventDefault();handleDiscardPileClick()}});
+$('gameBackMenu').addEventListener('click',returnToMainMenu);;$('backToStart').addEventListener('click',()=>{closeModal();$('introSplash').style.display='flex';requestAnimationFrame(()=>$('introSplash').classList.remove('dismiss'));startAmbientMusic()});
 $('startComputer').addEventListener('click',()=>{document.querySelectorAll('.menu-option,.mode-option').forEach(x=>x.classList.remove('selected','chosen'));$('modeComputer').classList.add('selected');$('count').value=$('introCount').value;startAmbientMusic();$('introSplash').classList.add('dismiss');setTimeout(()=>{$('introSplash').style.display='none';start();window.scrollTo({top:0,behavior:'auto'})},300)});
 $('startFriends').addEventListener('click', () => {
  showModal('Локальная игра · выбор игроков', 'Выбери количество участников от 2 до 6. После выбора сразу начнётся партия против компьютеров.', [2,3,4,5,6].map(n => ({
@@ -223,7 +245,7 @@ document.addEventListener('pointerdown',()=>{if(!kabuMuted&&$('introSplash').sty
 document.addEventListener('click',e=>{if(e.target.closest('button,.hand .card,.seat-card')&&!e.target.closest('#introMute,#introEnter,#soundToggle'))kabuSound('tap')},{passive:true});
 
 const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-let deck=[],discard=[],players=[],turn=0,round=1,selected=-1,drawn=null,drawnSource=null,peeked=false,phase='setup',lastRound=null,actionLock=false,infiltrationUsed=false,pendingInfiltration=null,infiltrationMode=false,infiltrationTarget=-1,historyLog=[],botDifficulty='normal';
+let deck=[],discard=[],players=[],turn=0,round=1,selected=-1,drawn=null,drawnSource=null,peeked=false,phase='setup',lastRound=null,actionLock=false,infiltrationUsed=false,pendingInfiltration=null,infiltrationMode=false,infiltrationTarget=-1,selectedInfiltrationSlot=null,historyLog=[],botDifficulty='normal';
 const KABU_STATS_KEY='kabu_career_stats_v1';
 let gameResultSaved=false,kabuCallerIndex=null,infiltrationTimer=null;const kabuTurnTimers=new Set();let kabuGameRunId=0;
 let peekVisible=false,peekTimer=null,peekRunId=0,kabuDealState=null,kabuOnlineLeaving=false;
@@ -373,6 +395,7 @@ function syncActionButtonsByPhase(state){
  setBtn('skipInfiltrate',offer&&!!canSkip,true);
  setBtn('kabu',active&&!!canKabu);
  setBtn('infiltrate',offer&&!!canInfiltrate,true);
+ setBtn('discardDrawnBtn',active&&!!state.canDiscardDrawn,true);
 }
 function render(){
  $('round').textContent='Раунд '+round;$('deckN').textContent=deck.length+' карт';
@@ -384,8 +407,8 @@ function render(){
  $('handTitle').textContent='Твои карты';
  $('handScore').textContent=players[0]?'4 карты: 2 сверху и 2 снизу':'Очки: —';
  $('hand').innerHTML='';
- if(players.length){players[0].cards.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='';let e=document.createElement('div');const faceUp=phase==='peek'&&peekVisible&&i>=2;e.className='card '+(!faceUp?'back ':'')+(selected===i?'pick ':'')+(kabuMotion?'deal-in':'');e.innerHTML=faceUp?faceMarkup(c):'';if(!c){e.className='card empty-slot';e.setAttribute('aria-label','Пустое место '+(i+1));slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot);return;}e.setAttribute('aria-label','Закрытая карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){attemptInfiltration(0,i,pendingInfiltration.card)}else if(drawn){replace(i)}else{selected=i;render()}};slot.appendChild(num);slot.appendChild(e);let token=document.createElement('span');token.className='position-token hand-token';token.textContent=String(i+1);slot.appendChild(token);$('hand').appendChild(slot)})}
- if(turn===0&&players[0]&&(players[0].penalties||[]).length){players[0].penalties.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='Штрафная '+(i+1);let e=document.createElement('div');e.className='card back';e.textContent='!';e.setAttribute('aria-label','Закрытая штрафная карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration)attemptInfiltration(0,4+i,pendingInfiltration.card);else if(drawn)replace(4+i);};slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot)})}
+ if(players.length){players[0].cards.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='';let e=document.createElement('div');const faceUp=phase==='peek'&&peekVisible&&i>=2;e.className='card '+(!faceUp?'back ':'')+(selected===i?'pick ':'')+(selectedInfiltrationSlot===i?'infiltration-selected ':'')+(kabuMotion?'deal-in':'');e.innerHTML=faceUp?faceMarkup(c):'';if(!c){e.className='card empty-slot';e.setAttribute('aria-label','Пустое место '+(i+1));slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot);return;}e.setAttribute('aria-label','Закрытая карта '+(i+1));e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){selectedInfiltrationSlot=i;render();say('Карта выбрана. Нажми на открытый сброс, чтобы подтвердить вклинивание.')}else if(drawn){replace(i)}else{selected=i;render()}};slot.appendChild(num);slot.appendChild(e);let token=document.createElement('span');token.className='position-token hand-token';token.textContent=String(i+1);slot.appendChild(token);$('hand').appendChild(slot)})}
+ if(turn===0&&players[0]&&(players[0].penalties||[]).length){players[0].penalties.forEach((c,i)=>{let slot=document.createElement('div');slot.className='slot';let num=document.createElement('small');num.textContent='Штрафная '+(i+1);let e=document.createElement('div');e.className='card back';e.textContent='!';e.setAttribute('aria-label','Закрытая штрафная карта '+(i+1));e.classList.toggle('infiltration-selected',selectedInfiltrationSlot===4+i);e.onclick=()=>{if(actionLock&&!infiltrationMode)return;if(infiltrationMode&&pendingInfiltration){selectedInfiltrationSlot=4+i;render();say('Штрафная карта выбрана. Нажми на открытый сброс, чтобы подтвердить вклинивание.')}else if(drawn)replace(4+i);};slot.appendChild(num);slot.appendChild(e);$('hand').appendChild(slot)})}
  const area=$('drawArea');if(drawn&&turn===0){$('drawnCard').textContent=label(drawn);$('drawnCard').className='card'+(red(drawn)?' red':'');area.classList.add('show')}else{area.classList.remove('show')}$('discardDrawnBtn').classList.toggle('can-discard',!!(drawn&&turn===0&&drawnSource==='deck'));$('discardDrawnBtn').disabled=!(drawn&&turn===0&&drawnSource==='deck')||actionLock;
  $('peek').disabled=turn!==0||peeked||phase!=='peek';
  syncActionButtonsByPhase({
@@ -395,9 +418,32 @@ function render(){
    canDrawDiscard:!actionLock&&!drawn&&discard.length>0,
    canSkip:!!pendingInfiltration,
    canKabu:!actionLock&&!drawn,
-   canInfiltrate:!!pendingInfiltration&&!infiltrationMode
+   canInfiltrate:!!pendingInfiltration&&!infiltrationMode,
+   canDiscardDrawn:!!(drawn&&drawnSource==='deck'&&turn===0&&!actionLock)
  });
+ syncDiscardPileAffordance();
  $('infiltrate').textContent=infiltrationMode?'Выбери карту…':'Вклиниться'; $('hand').style.pointerEvents=infiltrationMode?'auto':'auto';
+}
+function syncDiscardPileAffordance(){
+ const pile=$('topDiscard');if(!pile)return;
+ const canDrop=phase==='play'&&turn===0&&!!drawn&&drawnSource==='deck'&&!actionLock;
+ const canTake=phase==='play'&&turn===0&&!drawn&&!actionLock&&discard.length>0;
+ const canConfirm=phase==='play'&&!!pendingInfiltration&&infiltrationMode&&selectedInfiltrationSlot!==null;
+ const active=canDrop||canTake||canConfirm;
+ pile.classList.toggle('is-interactive',active);
+ pile.classList.toggle('is-drop-target',canDrop||canConfirm);
+ pile.setAttribute('aria-label',canDrop?'Сбросить взятую карту':canTake?'Взять верхнюю карту сброса':canConfirm?'Подтвердить вклинивание':'Открытый сброс');
+ pile.setAttribute('role','button');pile.setAttribute('tabindex',active?'0':'-1');
+}
+function handleDiscardPileClick(){
+ if(phase!=='play'||turn!==0||actionLock)return;
+ if(pendingInfiltration&&infiltrationMode){
+  if(selectedInfiltrationSlot===null)return;
+  const slot=selectedInfiltrationSlot;selectedInfiltrationSlot=null;
+  attemptInfiltration(0,slot,pendingInfiltration.card);return;
+ }
+ if(drawn&&drawnSource==='deck'){discardDrawn();return;}
+ if(!drawn&&discard.length){takeDiscard();return;}
 }
 function peekOwn(){
  if(turn!==0||peeked||phase!=='peek'||!players.length||kabuOnlineLeaving)return;
@@ -507,7 +553,7 @@ function offerInfiltration(card,done){
  if(!players.length){done();return}
  clearInfiltrationTimer();pendingInfiltration={card,done};infiltrationMode=false;infiltrationTarget=-1;
  say('На столе сброшена '+label(card)+'. Если хочешь вклиниться — нажми отдельную кнопку. Решение доступно 15 секунд.');render();
- infiltrationTimer=setTimeout(()=>{if(!pendingInfiltration)return;const fn=pendingInfiltration.done;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;infiltrationTimer=null;closeModal();render();say('Время для вклинивания истекло. Ход продолжается.');fn()},15000);
+ infiltrationTimer=setTimeout(()=>{if(!pendingInfiltration)return;const fn=pendingInfiltration.done;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;selectedInfiltrationSlot=null;infiltrationTimer=null;closeModal();render();say('Время для вклинивания истекло. Ход продолжается.');fn()},15000);
 }
 function skipInfiltration(){if(!pendingInfiltration)return;clearInfiltrationTimer();const fn=pendingInfiltration.done;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;render();fn()}
 function startInfiltrationPick(){if(!pendingInfiltration)return;infiltrationMode=true;infiltrationTarget=-1;say('Сначала выбери игрока на столе, затем закрытую карту.');render()}
@@ -536,7 +582,7 @@ function attemptInfiltration(pi,index,card){
  const chosen=penaltyIndex>=0?(target.penalties||[])[penaltyIndex]:target.cards[index];if(!chosen)return;
  const pending=pendingInfiltration,top=discard[discard.length-1];
  // Consume the pending window exactly once, before any further interaction.
- const finish=()=>{clearInfiltrationTimer();pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;closeModal();render();pending.done();};
+ const finish=()=>{clearInfiltrationTimer();pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;selectedInfiltrationSlot=null;closeModal();render();pending.done();};
  if(!top||top!==pending.card){say('Сброс изменился. Вклинивание отменено.');finish();return;}
  const sameRank=(a,b)=>a&&b&&a.s!=='JOKER'&&b.s!=='JOKER'&&String(a.r).trim()===String(b.r).trim();
  if(sameRank(chosen,top)){
@@ -557,7 +603,7 @@ function attemptInfiltration(pi,index,card){
  }else{
   const penalty=deck.length?deck.pop():{r:'2',s:'♣'};if(!human.penalties)human.penalties=[];human.penalties.push(penalty);
   logAction('Неудачное вклинивание: '+target.name+', карта №'+(index+1)+'. Получена штрафная карта.');showKabuFx(false);
-  clearInfiltrationTimer();pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;render();
+  clearInfiltrationTimer();pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;selectedInfiltrationSlot=null;render();
   showModal('Ошибка вклинивания','В сбросе: '+label(top)+'. Выбрана карта: '+label(chosen)+'. Добавлена закрытая штрафная карта.',[{label:'Понятно',gold:true,run:pending.done}]);
  }
 }
