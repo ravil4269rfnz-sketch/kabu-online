@@ -336,16 +336,17 @@ body.has-kabu-modal #tableRoom,body.has-kabu-modal #tableRoom *,body.has-modal #
 #players[data-player-count="2"] .player[data-seat-index="1"] .seat-cards > .seat-card:nth-child(-n+2){grid-row:2!important}
 #players[data-player-count="2"] .player[data-seat-index="1"] .seat-cards > .seat-card:nth-child(n+3){grid-row:1!important}
 
-/* KABU 4-player layout: human alone at the near/bottom side;
-   all three computers share the opposite side in one evenly spaced row. */
+
+/* FINAL 4-player seat override: all bots on the far/top edge, human alone below.
+   Kept at the end of the final stylesheet so older seat coordinates cannot override it. */
 #players[data-player-count="4"] .player[data-seat-index="1"],
 #players[data-player-count="4"] .player[data-seat-index="2"],
 #players[data-player-count="4"] .player[data-seat-index="3"]{
   top:0!important;width:24%!important;height:100%!important;z-index:20!important;
 }
-#players[data-player-count="4"] .player[data-seat-index="1"]{left:17%!important}
-#players[data-player-count="4"] .player[data-seat-index="2"]{left:50%!important}
-#players[data-player-count="4"] .player[data-seat-index="3"]{left:83%!important}
+#players[data-player-count="4"] .player[data-seat-index="1"]{left:17%!important;top:0!important}
+#players[data-player-count="4"] .player[data-seat-index="2"]{left:50%!important;top:0!important}
+#players[data-player-count="4"] .player[data-seat-index="3"]{left:83%!important;top:0!important}
 #players[data-player-count="4"] .player[data-seat-index="1"] .seat-profile,
 #players[data-player-count="4"] .player[data-seat-index="2"] .seat-profile,
 #players[data-player-count="4"] .player[data-seat-index="3"] .seat-profile{
