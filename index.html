@@ -269,6 +269,97 @@ body.has-kabu-modal #tableRoom{pointer-events:none!important}
 body.has-kabu-modal #tableRoom{pointer-events:none!important}
 @media(max-width:390px){#handPanel .btns{left:4%!important;right:4%!important;top:82.1%!important;height:13.2%!important;gap:4px 3px!important}#players .human-seat{top:69.5%!important}}
 
+
+/* KABU action hitboxes: coordinates are percentages of the 9:16 artwork stage. */
+#tableRoom{
+ --kabu-hit-draw-x:3.5%;
+ --kabu-hit-draw-y:84.5%;
+ --kabu-hit-draw-w:45%;
+ --kabu-hit-draw-h:6.3%;
+ --kabu-hit-take-x:51.5%;
+ --kabu-hit-take-y:84.5%;
+ --kabu-hit-take-w:45%;
+ --kabu-hit-take-h:6.3%;
+ --kabu-hit-skip-x:3.5%;
+ --kabu-hit-skip-y:92%;
+ --kabu-hit-skip-w:29%;
+ --kabu-hit-skip-h:6.5%;
+ --kabu-hit-kabu-x:35.5%;
+ --kabu-hit-kabu-y:92%;
+ --kabu-hit-kabu-w:29%;
+ --kabu-hit-kabu-h:6.5%;
+ --kabu-hit-infiltrate-x:67.5%;
+ --kabu-hit-infiltrate-y:92%;
+ --kabu-hit-infiltrate-w:29%;
+ --kabu-hit-infiltrate-h:6.5%;
+}
+#tableRoom>.btns{
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ margin:0!important;
+ padding:0!important;
+ display:block!important;
+ z-index:84!important;
+ pointer-events:none!important;
+}
+#tableRoom>.btns #restart{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#tableRoom>.btns button:not(#restart){
+ position:absolute!important;
+ display:block!important;
+ min-width:0!important;
+ min-height:0!important;
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:10px!important;
+ background:transparent!important;
+ color:transparent!important;
+ font-size:0!important;
+ line-height:0!important;
+ text-shadow:none!important;
+ box-shadow:none!important;
+ opacity:1!important;
+ z-index:84!important;
+ cursor:pointer;
+ touch-action:manipulation;
+ transition:filter .08s ease,transform .08s ease,box-shadow .08s ease;
+}
+#tableRoom>.btns #draw{
+ left:var(--kabu-hit-draw-x)!important;top:var(--kabu-hit-draw-y)!important;
+ width:var(--kabu-hit-draw-w)!important;height:var(--kabu-hit-draw-h)!important;
+}
+#tableRoom>.btns #take{
+ left:var(--kabu-hit-take-x)!important;top:var(--kabu-hit-take-y)!important;
+ width:var(--kabu-hit-take-w)!important;height:var(--kabu-hit-take-h)!important;
+}
+#tableRoom>.btns #skipInfiltrate{
+ left:var(--kabu-hit-skip-x)!important;top:var(--kabu-hit-skip-y)!important;
+ width:var(--kabu-hit-skip-w)!important;height:var(--kabu-hit-skip-h)!important;
+}
+#tableRoom>.btns #kabu{
+ left:var(--kabu-hit-kabu-x)!important;top:var(--kabu-hit-kabu-y)!important;
+ width:var(--kabu-hit-kabu-w)!important;height:var(--kabu-hit-kabu-h)!important;
+}
+#tableRoom>.btns #infiltrate{
+ left:var(--kabu-hit-infiltrate-x)!important;top:var(--kabu-hit-infiltrate-y)!important;
+ width:var(--kabu-hit-infiltrate-w)!important;height:var(--kabu-hit-infiltrate-h)!important;
+}
+#tableRoom>.btns button:not(#restart):not(:disabled){pointer-events:auto;cursor:pointer}
+#tableRoom>.btns button:not(#restart):disabled{pointer-events:none;cursor:default;filter:brightness(.62) saturate(.75)!important}
+#tableRoom>.btns button:not(#restart):not(:disabled):active{
+ transform:scale(.985)!important;
+ filter:brightness(1.16)!important;
+ box-shadow:inset 0 0 0 2px rgba(255,231,174,.48),0 0 14px rgba(255,207,111,.35)!important;
+}
+#tableRoom.debug-hitboxes>.btns button:not(#restart){
+ outline:2px dashed #00ff88!important;
+ outline-offset:-2px!important;
+ background:rgba(0,255,136,.18)!important;
+}
+body.has-kabu-modal .table-stage,
+body.has-kabu-modal .table-stage *{pointer-events:none!important}
 </style>
 </head>
 <body>
@@ -601,7 +692,14 @@ function kabuAnimateInitialDeal(){
  };
  return deal();
 }
-function placeGamePanels(){kabuPortalOverlays()}
+function kabuPortalActionButtons(){
+ const stage=$('tableRoom');
+ const panel=$('handPanel');
+ const controls=panel?.querySelector('.btns');
+ if(!stage||!panel||!controls)return;
+ if(controls.parentElement!==stage)stage.appendChild(controls);
+}
+function placeGamePanels(){kabuPortalOverlays();kabuPortalActionButtons()}
 placeGamePanels();
 async function start(){const run=++kabuGameRunId;kabuCancelTurnTimers();clearInfiltrationTimer();pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;selectedInfiltrationSlot=null;actionLock=false;kabuCancelInitialDeal();kabuCancelPeek();if(kabuOnlineLeaving)return;if(run!==kabuGameRunId||kabuOnlineLeaving)return;placeGamePanels();document.body.classList.add('game-active');const tableStage=document.getElementById('tableRoom');if(tableStage)tableStage.style.setProperty('display','block','important');gameResultSaved=false;kabuCallerIndex=null;clearInfiltrationTimer();closeModal();document.querySelectorAll('.peek-cards').forEach(x=>x.remove());botDifficulty=$('difficulty').value;let n=+$('count').value;deck=newDeck();discard=[];players=Array.from({length:n},(_,i)=>({name:i===0?'Ты':'Компьютер '+i,cards:deck.splice(0,4),penalties:[],score:0,personality:i===0?'Ты':botProfiles[(i-1)%botProfiles.length].tag}));const stageEl=$('tableRoom');if(stageEl)stageEl.dataset.playerCount=String(players.length);const playersEl=$('players');if(playersEl)playersEl.dataset.playerCount=String(players.length);discard.push(deck.pop());turn=0;round=1;selected=-1;drawn=null;drawnSource=null;peeked=false;peekVisible=false;phase='peek';lastRound=null;infiltrationUsed=false;pendingInfiltration=null;infiltrationMode=false;infiltrationTarget=-1;actionLock=false;historyLog=[];$('history').innerHTML='';$('drawArea').classList.remove('show');$('hand').innerHTML='';const statusEl=$('msg');if(statusEl)statusEl.textContent='Игра началась. Посмотри две нижние карты.';render();document.body.classList.remove('dealing');await kabuAnimateInitialDeal();if(run===kabuGameRunId&&!kabuOnlineLeaving&&phase==='peek')peekOwn();}
 
